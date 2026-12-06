@@ -129,9 +129,9 @@ export default function PriceReductionPage() {
   });
 
   return (
-    <div className="wos-page h-full overflow-auto p-4">
+    <div className="wos-page h-full overflow-auto p-[10px]">
       <div className="flex items-center justify-between mb-3">
-        <h1 className="text-xl font-bold" data-testid="text-page-title">약가인하상품</h1>
+        <h1 className="text-[21px] font-semibold" data-testid="text-page-title">약가인하상품</h1>
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-sm text-[#232426]" data-testid="text-estimate-notice">
             <Info className="h-4 w-4 shrink-0" />
@@ -139,7 +139,7 @@ export default function PriceReductionPage() {
           </span>
           <Button
             size="sm"
-            className={`h-8 px-4 text-sm text-white ${viewMode === "estimate" ? "bg-orange-500 hover:bg-orange-600" : "bg-blue-600 hover:bg-blue-700"}`}
+            className={`h-[27px] px-3 text-[13px] text-white ${viewMode === "estimate" ? "bg-orange-500 hover:bg-orange-600" : "bg-[#d90000] hover:bg-[#b80000]"}`}
             onClick={() => setViewMode(v => v === "normal" ? "estimate" : "normal")}
             data-testid="button-estimate-2month"
           >
@@ -148,7 +148,7 @@ export default function PriceReductionPage() {
         </div>
       </div>
       {/* Search bar */}
-      <div className="flex flex-col gap-2 mb-3 border rounded-md px-4 py-2.5 bg-[#e8e8e8]">
+      <div className="flex flex-col gap-2 mb-[10px] border border-[#e9e9e9] rounded-lg px-3 py-2.5 bg-[#f9fafb]">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm text-gray-600 font-medium whitespace-nowrap">보험가 변경일</span>
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
@@ -180,7 +180,7 @@ export default function PriceReductionPage() {
           />
           <Button
             size="sm"
-            className="h-8 px-5 text-sm bg-[#1e3a6e] hover:bg-[#162d57] text-white"
+            className="h-[27px] px-4 text-[13px] bg-[#d90000] hover:bg-[#b80000] text-white"
             data-testid="button-search"
           >
             <Search className="h-3.5 w-3.5 mr-1.5" />
@@ -225,7 +225,7 @@ export default function PriceReductionPage() {
         </div>
       </div>
       {/* Table */}
-      <div className="bg-white rounded border border-gray-200">
+      <div className="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.08)] overflow-hidden [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
         {viewMode === "normal" ? (
           <Table>
             <TableHeader>

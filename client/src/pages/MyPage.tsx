@@ -63,31 +63,31 @@ export default function MyPage() {
   );
 
   return (
-    <div className="wos-page h-full overflow-auto p-5">
+    <div className="wos-page h-full overflow-auto p-[10px]">
       {/* Welcome */}
       <p className="text-sm text-gray-700 mb-4" data-testid="text-welcome">
         새봄약국(OOO)님 환영합니다.
       </p>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-4 gap-[10px] mb-[10px]">
         {[
           { label: "전월잔고", value: "120,108,650원" },
           { label: "거래금액", value: "23,132,631원" },
           { label: "결제금액", value: "0원" },
           { label: "당월잔고", value: "143,241,281원" },
         ].map((card) => (
-          <Card key={card.label} className="rounded-sm">
-            <CardContent className="p-4 text-center">
+          <Card key={card.label} className="rounded-lg border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+            <CardContent className="h-[72px] p-0 flex flex-col items-center justify-center text-center">
               <p className="text-xs text-gray-500 mb-2">{card.label}</p>
-              <p className="text-lg font-bold text-gray-900" data-testid={`text-${card.label}`}>{card.value}</p>
+              <p className="text-[19px] font-semibold text-[#e33622]" data-testid={`text-${card.label}`}>{card.value}</p>
             </CardContent>
           </Card>
         ))}
       </div>
 
       {/* 최근 주문내역 */}
-      <div className="bg-white border border-gray-200 rounded-sm mb-5">
+      <div className="bg-white rounded-lg overflow-hidden mb-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
         <div className="flex items-center justify-between px-4 py-2.5 border-b">
           <div className="flex items-center gap-3">
             <span className="text-sm font-semibold text-gray-800">최근 주문내역</span>
@@ -125,18 +125,18 @@ export default function MyPage() {
       </div>
 
       {/* 다빈도 주문상품 / 관심상품 */}
-      <div className="bg-white border border-gray-200 rounded-sm mb-5">
+      <div className="bg-white rounded-lg overflow-hidden mb-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
         <div className="flex items-center justify-between px-4 py-2.5 border-b">
           <div className="flex items-center gap-2">
             <button
-              className={`h-8 px-4 text-sm rounded border ${activeTab === "frequent" ? "bg-red-500 text-white border-red-500 font-medium" : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"}`}
+              className={`h-8 px-4 text-sm rounded border ${activeTab === "frequent" ? "bg-[#d90000] text-white border-[#d90000] font-medium" : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"}`}
               onClick={() => setActiveTab("frequent")}
               data-testid="button-tab-frequent"
             >
               다빈도 주문상품
             </button>
             <button
-              className={`h-8 px-4 text-sm rounded border ${activeTab === "wishlist" ? "bg-red-500 text-white border-red-500 font-medium" : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"}`}
+              className={`h-8 px-4 text-sm rounded border ${activeTab === "wishlist" ? "bg-[#d90000] text-white border-[#d90000] font-medium" : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"}`}
               onClick={() => setActiveTab("wishlist")}
               data-testid="button-tab-wishlist"
             >

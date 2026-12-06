@@ -186,14 +186,14 @@ export default function TaxInvoicePage() {
   };
 
   return (
-    <div className="wos-page h-full overflow-auto p-6">
-      <h1 className="text-xl font-bold mb-5" data-testid="text-page-title">세금계산서</h1>
+    <div className="wos-page h-full overflow-auto p-[10px]">
+      <h1 className="text-[21px] font-semibold mb-[10px]" data-testid="text-page-title">세금계산서</h1>
 
       {/* Search bar */}
-      <div className="bg-[#e8f4fd] rounded-md px-5 py-4 mb-5 flex items-center gap-3 flex-wrap">
+      <div className="bg-[#f9fafb] border border-[#e9e9e9] rounded-lg px-3 py-2.5 mb-[10px] flex items-center gap-3 flex-wrap">
         <Button
           size="sm"
-          className="h-9 px-5 text-sm bg-[#4da6d9] hover:bg-[#3a90c0] text-white border-0"
+          className="h-[27px] px-4 text-[13px] bg-[#d90000] hover:bg-[#b80000] text-white border-0"
           onClick={() => applyPeriodShortcut("today")}
           data-testid="button-period-today"
         >
@@ -201,7 +201,7 @@ export default function TaxInvoicePage() {
         </Button>
         <Button
           size="sm"
-          className="h-9 px-5 text-sm bg-[#4da6d9] hover:bg-[#3a90c0] text-white border-0"
+          className="h-[27px] px-4 text-[13px] bg-[#d90000] hover:bg-[#b80000] text-white border-0"
           onClick={() => applyPeriodShortcut("week")}
           data-testid="button-period-week"
         >
@@ -209,7 +209,7 @@ export default function TaxInvoicePage() {
         </Button>
         <Button
           size="sm"
-          className="h-9 px-5 text-sm bg-[#4da6d9] hover:bg-[#3a90c0] text-white border-0"
+          className="h-[27px] px-4 text-[13px] bg-[#d90000] hover:bg-[#b80000] text-white border-0"
           onClick={() => applyPeriodShortcut("month")}
           data-testid="button-period-month"
         >
@@ -218,7 +218,7 @@ export default function TaxInvoicePage() {
 
         {/* Start date */}
         <button
-          className="flex items-center gap-2 h-9 px-3 bg-white border border-gray-200 rounded text-sm"
+          className="flex items-center gap-2 h-[30px] px-3 bg-white border border-[#e9e9e9] rounded text-[14px]"
           onClick={() => openCalendar("start")}
           data-testid="button-open-start-date"
         >
@@ -230,7 +230,7 @@ export default function TaxInvoicePage() {
 
         {/* End date */}
         <button
-          className="flex items-center gap-2 h-9 px-3 bg-white border border-gray-200 rounded text-sm"
+          className="flex items-center gap-2 h-[30px] px-3 bg-white border border-[#e9e9e9] rounded text-[14px]"
           onClick={() => openCalendar("end")}
           data-testid="button-open-end-date"
         >
@@ -240,7 +240,7 @@ export default function TaxInvoicePage() {
 
         <Button
           size="sm"
-          className="h-9 px-5 text-sm bg-[#4da6d9] hover:bg-[#3a90c0] text-white border-0"
+          className="h-[27px] px-4 text-[13px] bg-[#d90000] hover:bg-[#b80000] text-white border-0"
           data-testid="button-search"
         >
           <Search className="h-4 w-4 mr-1.5" />
@@ -249,7 +249,7 @@ export default function TaxInvoicePage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded border border-gray-200">
+      <div className="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.08)] overflow-hidden [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
         <Table>
           <TableHeader>
             <TableRow className="h-10 bg-white border-b">
@@ -287,7 +287,7 @@ export default function TaxInvoicePage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-7 px-3 text-xs bg-[#5c8bb8] hover:bg-[#4a77a0] text-white border-0"
+                      className="h-7 px-3 text-xs bg-[#d90000] hover:bg-[#b80000] text-white border-0"
                       data-testid={`button-detail-${invoice.no}`}
                     >
                       내역보기

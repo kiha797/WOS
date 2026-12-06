@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -17,8 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ChevronLeft, ChevronRight, CalendarIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PaymentRecord {
   no: number;
@@ -33,198 +30,153 @@ interface PaymentRecord {
 }
 
 const mockData: PaymentRecord[] = [
-  { no: 6, orderNo: "0402C8255749", paymentDate: "2026-04-04 09:52", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 1465178, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
-  { no: 5, orderNo: "0402C8254303", paymentDate: "2026-04-03 09:07", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 7000000, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
-  { no: 4, orderNo: "", paymentDate: "2026-04-02 20:00", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 15265660, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "한도소진" },
-  { no: 3, orderNo: "", paymentDate: "2026-04-02 14:25", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 70450823, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "전화문의요망" },
-  { no: 2, orderNo: "", paymentDate: "2026-04-01 14:15", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 4750000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "카드번호 오류" },
-  { no: 1, orderNo: "", paymentDate: "2026-04-01 13:20", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 3000000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "유효기간 오류" },
+  { no: 6, orderNo: "0402C8255749", paymentDate: "2026-04-04 09:52", tradeName: "OOO_새봄약국", paymentAmount: 1465178, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
+  { no: 5, orderNo: "0402C8254303", paymentDate: "2026-04-03 09:07", tradeName: "OOO_새봄약국", paymentAmount: 7000000, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
+  { no: 4, orderNo: "", paymentDate: "2026-04-02 20:00", tradeName: "OOO_새봄약국", paymentAmount: 15265660, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "한도소진" },
+  { no: 3, orderNo: "", paymentDate: "2026-04-02 14:25", tradeName: "OOO_새봄약국", paymentAmount: 70450823, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "전화문의요망" },
+  { no: 2, orderNo: "", paymentDate: "2026-04-01 14:15", tradeName: "OOO_새봄약국", paymentAmount: 4750000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "카드번호 오류" },
+  { no: 1, orderNo: "", paymentDate: "2026-04-01 13:20", tradeName: "OOO_새봄약국", paymentAmount: 3000000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "유효기간 오류" },
 ];
 
+const fmt = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const shift = (iso: string, days: number) => {
+  const d = new Date(iso + "T00:00:00");
+  d.setDate(d.getDate() + days);
+  return fmt(d);
+};
+const diffDays = (a: string, b: string) =>
+  Math.round((new Date(b + "T00:00:00").getTime() - new Date(a + "T00:00:00").getTime()) / 86400000);
+
 export default function DepositHistoryPage() {
-  const [startDate, setStartDate] = useState("2026-03-01");
-  const [endDate, setEndDate] = useState("2026-05-28");
+  const today = new Date();
+  // 처음에는 이번 달 1일부터 오늘까지 보여 준다.
+  const [startDate, setStartDate] = useState(fmt(new Date(today.getFullYear(), today.getMonth(), 1)));
+  const [endDate, setEndDate] = useState(fmt(today));
   const [periodSelect, setPeriodSelect] = useState("오늘");
-  const [data] = useState<PaymentRecord[]>(mockData);
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 1;
+  const [applied, setApplied] = useState({ s: startDate, e: endDate });
+
+  const apply = (s: string, e: string) => setApplied({ s, e });
 
   const handlePeriodChange = (value: string) => {
     setPeriodSelect(value);
-    const today = new Date();
-    const fmt = (d: Date) =>
-      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    if (value === "오늘") {
-      setStartDate(fmt(today)); setEndDate(fmt(today));
-    } else if (value === "1주일") {
-      const s = new Date(today); s.setDate(today.getDate() - 7);
-      setStartDate(fmt(s)); setEndDate(fmt(today));
-    } else if (value === "1개월") {
-      const s = new Date(today); s.setMonth(today.getMonth() - 1);
-      setStartDate(fmt(s)); setEndDate(fmt(today));
-    } else if (value === "3개월") {
-      const s = new Date(today); s.setMonth(today.getMonth() - 3);
-      setStartDate(fmt(s)); setEndDate(fmt(today));
-    }
+    const t = new Date();
+    let s = fmt(t);
+    if (value === "1주일") s = shift(fmt(t), -7);
+    if (value === "1개월") { const d = new Date(t); d.setMonth(t.getMonth() - 1); s = fmt(d); }
+    if (value === "3개월") { const d = new Date(t); d.setMonth(t.getMonth() - 3); s = fmt(d); }
+    setStartDate(s);
+    setEndDate(fmt(t));
+    apply(s, fmt(t));
   };
 
+  // 화살표: 지금 보는 기간 길이만큼 앞/뒤로 옮긴다.
+  const move = (dir: -1 | 1) => {
+    const len = diffDays(startDate, endDate) + 1;
+    const s = shift(startDate, dir * len);
+    const e = shift(endDate, dir * len);
+    setStartDate(s);
+    setEndDate(e);
+    apply(s, e);
+  };
+
+  const data = mockData.filter((r) => {
+    const d = r.paymentDate.slice(0, 10);
+    return d >= applied.s && d <= applied.e;
+  });
+
+  const dateBox = "h-[30px] w-[118px] bg-transparent text-center text-[14px] outline-none";
+
   return (
-    <div className="wos-page flex flex-col h-full overflow-y-auto bg-gray-50">
-      <div className="p-4 space-y-3">
-        {/* Page header */}
-        <div className="flex items-baseline gap-3">
-          <h1 className="text-base font-bold text-gray-900" data-testid="text-page-title">결제내역 조회</h1>
-          <span className="text-xs text-gray-400">결제내역을 조회할 수 있습니다.</span>
+    <div className="wos-page flex h-full flex-col overflow-y-auto bg-[#f3f3f3] p-[10px]">
+      <div className="rounded-lg bg-white p-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+        <div className="mb-[10px] flex items-baseline gap-3 border-b border-[#eee] pb-1">
+          <h1 className="text-[21px] font-semibold text-[#222]" data-testid="text-page-title">결제내역 조회</h1>
+          <span className="text-[13px] text-[#999]">결제내역을 조회할 수 있습니다.</span>
         </div>
 
-        {/* Search filter bar */}
-        <Card className="border border-gray-200">
-          <CardContent className="py-3 px-4">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-medium text-gray-600 shrink-0">조회기간</span>
-              <div className="flex items-center gap-1">
-                <div className="relative">
-                  <Input
-                    type="text"
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                    className="h-7 w-28 text-xs pr-7"
-                    data-testid="input-start-date"
-                  />
-                  <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400 pointer-events-none" />
-                </div>
-                <span className="text-xs text-gray-400">~</span>
-                <div className="relative">
-                  <Input
-                    type="text"
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                    className="h-7 w-28 text-xs pr-7"
-                    data-testid="input-end-date"
-                  />
-                  <CalendarIcon className="absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400 pointer-events-none" />
-                </div>
-              </div>
-
-              <Select value={periodSelect} onValueChange={handlePeriodChange}>
-                <SelectTrigger className="h-7 w-24 text-xs" data-testid="select-period">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="오늘">기간선택</SelectItem>
-                  <SelectItem value="오늘">오늘</SelectItem>
-                  <SelectItem value="1주일">1주일</SelectItem>
-                  <SelectItem value="1개월">1개월</SelectItem>
-                  <SelectItem value="3개월">3개월</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-7 px-3 text-xs"
-                onClick={() => handlePeriodChange("오늘")}
-                data-testid="button-today"
-              >
-                오늘
-              </Button>
-
-              <Button
-                size="sm"
-                className="h-7 px-4 text-xs bg-gray-700 hover:bg-gray-800 text-white"
-                data-testid="button-search"
-              >
-                검색
-              </Button>
+        <div className="mb-[10px] flex flex-wrap items-center gap-3 rounded-lg border border-[#eee] bg-[#f9fafb] px-[17px] py-[10px]">
+          <span className="text-[15px] text-[#555]">조회기간</span>
+          <div className="flex h-[46px] items-center rounded border border-[#e0e0e0] bg-white">
+            <button className="h-full w-[48px] border-r border-[#e0e0e0] text-[#666] hover:bg-[#f5f5f5]" onClick={() => move(-1)} aria-label="이전 기간" data-testid="button-date-prev">
+              <ChevronLeft className="mx-auto h-4 w-4" />
+            </button>
+            <div className="flex items-center px-2">
+              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={dateBox} aria-label="시작일" data-testid="input-start-date" />
+              <span className="text-[#666]">~</span>
+              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={dateBox} aria-label="종료일" data-testid="input-end-date" />
             </div>
-          </CardContent>
-        </Card>
-
-        {/* Table */}
-        <Card className="border border-gray-200">
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader className="bg-gray-50">
-                <TableRow className="h-9">
-                  <TableHead className="h-9 py-1 text-xs text-center font-semibold text-gray-700 w-12">번호</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-semibold text-gray-700 w-32">주문번호</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-semibold text-gray-700 w-36">결제일자</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-left font-semibold text-gray-700">거래명</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-right font-semibold text-gray-700 w-28">결제금액</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-semibold text-gray-700 w-20">결제수단</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-semibold text-gray-700 w-20">결제사명</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-semibold text-gray-700 w-28">결제상태</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {data.map((row) => (
-                  <TableRow key={row.no} className="h-10 border-b hover:bg-gray-50" data-testid={`row-payment-${row.no}`}>
-                    <TableCell className="py-2 text-xs text-center text-gray-600">{row.no}</TableCell>
-                    <TableCell className="py-2 text-xs text-center text-gray-700">{row.orderNo}</TableCell>
-                    <TableCell className="py-2 text-xs text-center text-gray-700 whitespace-nowrap">{row.paymentDate}</TableCell>
-                    <TableCell className="py-2 text-xs text-left text-gray-700">{row.tradeName}</TableCell>
-                    <TableCell className="py-2 text-xs text-right text-gray-800 font-medium">{row.paymentAmount.toLocaleString()}</TableCell>
-                    <TableCell className="py-2 text-xs text-center text-gray-700">{row.paymentMethod}</TableCell>
-                    <TableCell className="py-2 text-xs text-center text-gray-700">{row.cardCompany}</TableCell>
-                    <TableCell className="py-2 text-xs text-center">
-                      {row.status === "정상" ? (
-                        <span className="text-blue-600 font-medium" data-testid={`status-${row.no}`}>정상</span>
-                      ) : (
-                        <div className="flex flex-col items-center">
-                          <span className="text-red-500 font-medium" data-testid={`status-${row.no}`}>결제오류</span>
-                          {row.statusDetail && (
-                            <span className="text-[10px] text-red-400">({row.statusDetail})</span>
-                          )}
-                        </div>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                ))}
-                {data.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={8} className="py-8 text-center text-sm text-gray-400">
-                      조회된 결제내역이 없습니다.
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        {/* Pagination */}
-        <div className="flex items-center justify-center gap-1 py-2">
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-7 w-7"
-            disabled={currentPage <= 1}
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            data-testid="button-prev-page"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" />
+            <button className="h-full w-[48px] border-l border-[#e0e0e0] text-[#666] hover:bg-[#f5f5f5]" onClick={() => move(1)} aria-label="다음 기간" data-testid="button-date-next">
+              <ChevronRight className="mx-auto h-4 w-4" />
+            </button>
+          </div>
+          <span className="mx-1 h-6 w-px bg-[#ddd]" />
+          <span className="text-[15px] text-[#555]">기간선택</span>
+          <Select value={periodSelect} onValueChange={handlePeriodChange}>
+            <SelectTrigger className="h-[46px] w-[181px] bg-white text-[15px]" data-testid="select-period">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="오늘">오늘</SelectItem>
+              <SelectItem value="1주일">1주일</SelectItem>
+              <SelectItem value="1개월">1개월</SelectItem>
+              <SelectItem value="3개월">3개월</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button className="h-[40px] bg-[#d90000] px-4 text-[14px] font-semibold hover:bg-[#b80000]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
+            검색
           </Button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-            <Button
-              key={page}
-              variant={currentPage === page ? "default" : "outline"}
-              size="sm"
-              className={cn("h-7 w-7 text-xs", currentPage === page && "bg-gray-700 text-white")}
-              onClick={() => setCurrentPage(page)}
-              data-testid={`button-page-${page}`}
-            >
-              {page}
-            </Button>
-          ))}
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-7 w-7"
-            disabled={currentPage >= totalPages}
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            data-testid="button-next-page"
-          >
-            <ChevronRight className="h-3.5 w-3.5" />
+        </div>
+
+        <div className="overflow-hidden rounded-lg border border-[#eee]">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-[#f7f7f7] hover:bg-[#f7f7f7]">
+                {["번호", "주문번호", "결제일자", "거래명", "결제금액", "결제수단", "결제사명", "결제상태"].map((h) => (
+                  <TableHead key={h} className="h-[52px] text-center text-[15px] font-bold text-[#222]">{h}</TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.map((row) => (
+                <TableRow key={row.no} className="h-[50px] hover:bg-[#fafafa]" data-testid={`row-payment-${row.no}`}>
+                  <TableCell className="text-center text-[14px] text-[#555]">{row.no}</TableCell>
+                  <TableCell className="text-center text-[14px]">{row.orderNo || "-"}</TableCell>
+                  <TableCell className="whitespace-nowrap text-center text-[14px]">{row.paymentDate}</TableCell>
+                  <TableCell className="text-center text-[14px]">{row.tradeName}</TableCell>
+                  <TableCell className="text-right text-[14px] font-semibold">{row.paymentAmount.toLocaleString()}</TableCell>
+                  <TableCell className="text-center text-[14px]">{row.paymentMethod}</TableCell>
+                  <TableCell className="text-center text-[14px]">{row.cardCompany || "-"}</TableCell>
+                  <TableCell className="text-center text-[14px]">
+                    {row.status === "정상" ? (
+                      <span className="font-medium text-blue-600" data-testid={`status-${row.no}`}>정상</span>
+                    ) : (
+                      <div className="flex flex-col items-center">
+                        <span className="font-medium text-[#d90000]" data-testid={`status-${row.no}`}>결제오류</span>
+                        {row.statusDetail && <span className="text-[12px] text-[#d90000]/80">({row.statusDetail})</span>}
+                      </div>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+              {data.length === 0 && (
+                <TableRow className="h-[57px] bg-[#f9fafb] hover:bg-[#f9fafb]">
+                  <TableCell colSpan={8} className="text-center text-[15px] italic text-[#888]" data-testid="text-empty">
+                    결제 내역이 없습니다.
+                    <button className="ml-3 not-italic text-[#d90000] underline" onClick={() => handlePeriodChange("3개월")}>최근 3개월 보기</button>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+
+        <div className="flex items-center justify-center gap-1 py-[14px]">
+          <Button variant="outline" size="icon" className="h-[46px] w-[48px]" disabled aria-label="이전 쪽" data-testid="button-prev-page">
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="icon" className="h-[46px] w-[48px]" disabled aria-label="다음 쪽" data-testid="button-next-page">
+            <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
       </div>

@@ -168,20 +168,20 @@ export default function OnlineOrdersPage() {
 
   return (
     <div className="wos-page h-full overflow-auto bg-white">
-      <div className="p-6">
-        <h1 className="text-2xl font-bold mb-4" data-testid="text-page-title">주문내역 조회</h1>
+      <div className="p-[10px]">
+        <h1 className="text-[21px] font-semibold mb-[10px]" data-testid="text-page-title">주문내역 조회</h1>
 
-        <div className="border-b mb-6">
+        <div className="border-b-2 border-[#d90000] mb-[10px]">
           <div className="flex">
             <button
-              className={`px-16 py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === "list" ? "border-blue-500 text-blue-600" : "border-transparent text-gray-500 hover:text-gray-700"}`}
+              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "list" ? "bg-[#d90000] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
               onClick={() => setActiveTab("list")}
               data-testid="tab-order-list"
             >
               주문목록
             </button>
             <button
-              className={`px-16 py-3 text-sm font-medium border-b-2 transition-colors ${activeTab === "cancel" ? "border-blue-500 text-blue-600" : "border-transparent text-gray-500 hover:text-gray-700"}`}
+              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "cancel" ? "bg-[#d90000] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
               onClick={() => setActiveTab("cancel")}
               data-testid="tab-order-cancel"
             >
@@ -190,12 +190,12 @@ export default function OnlineOrdersPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 mb-6 flex-wrap">
+        <div className="flex items-center gap-2 mb-[10px] flex-wrap border border-[#e9e9e9] bg-[#f9fafb] rounded-lg px-3 py-2.5">
           <div className="flex items-center border rounded overflow-hidden shrink-0">
             {["당월", "전월", "3개월", "6개월", "1년", "2년", "3년"].map((label, idx) => (
               <button
                 key={label}
-                className={`h-9 px-4 text-sm whitespace-nowrap ${idx < 6 ? "border-r" : ""} ${activePeriod === label ? "bg-blue-600 text-white font-semibold" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                className={`h-[30px] px-3 text-[14px] whitespace-nowrap ${idx < 6 ? "border-r" : ""} ${activePeriod === label ? "bg-[#d90000] text-white font-semibold" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                 onClick={() => handlePeriodClick(label)}
                 data-testid={`button-period-${label}`}
               >
@@ -204,7 +204,7 @@ export default function OnlineOrdersPage() {
             ))}
           </div>
 
-          <div className="flex items-center border rounded h-9">
+          <div className="flex items-center border rounded h-[30px] bg-white">
             <button
               className="px-2 h-full hover:bg-gray-50 text-gray-500"
               onClick={() => navigateDates("prev")}
@@ -230,7 +230,7 @@ export default function OnlineOrdersPage() {
           </div>
 
           <Select defaultValue="order">
-            <SelectTrigger className="h-9 w-20 text-sm" data-testid="select-order-type">
+            <SelectTrigger className="h-[30px] w-20 text-sm bg-white" data-testid="select-order-type">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -241,7 +241,7 @@ export default function OnlineOrdersPage() {
           <div className="flex items-center gap-1">
             <span className="text-sm text-gray-600">전표구분</span>
             <Select defaultValue="normal">
-              <SelectTrigger className="h-9 w-20 text-sm" data-testid="select-slip-type">
+              <SelectTrigger className="h-[30px] w-20 text-sm bg-white" data-testid="select-slip-type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -252,31 +252,31 @@ export default function OnlineOrdersPage() {
 
           <Input
             placeholder="제품명을 입력하세요"
-            className="h-9 w-52 text-sm"
+            className="h-[30px] w-52 text-sm bg-white"
             data-testid="input-product-search"
           />
 
-          <Button className="h-9 px-5 bg-blue-500 hover:bg-blue-600 text-sm" data-testid="button-search">
+          <Button className="h-[27px] px-4 bg-[#d90000] hover:bg-[#b80000] text-[13px]" data-testid="button-search">
             <Search className="h-4 w-4 mr-1" />
             검색
           </Button>
         </div>
 
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-bold" data-testid="text-section-title">주문 목록</h2>
+          <h2 className="text-[17px] font-semibold" data-testid="text-section-title">주문 목록</h2>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="h-9 px-4 text-sm" data-testid="button-excel-download">
+            <Button variant="outline" size="sm" className="h-[27px] px-3 text-[13px]" data-testid="button-excel-download">
               <Download className="h-4 w-4 mr-1" />
               엑셀 다운로드
             </Button>
-            <Button variant="outline" size="sm" className="h-9 px-4 text-sm" data-testid="button-print">
+            <Button variant="outline" size="sm" className="h-[27px] px-3 text-[13px]" data-testid="button-print">
               <Printer className="h-4 w-4 mr-1" />
               출력하기
             </Button>
           </div>
         </div>
 
-        <div className="border rounded-sm overflow-hidden">
+        <div className="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.08)] overflow-hidden [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-50 h-10">

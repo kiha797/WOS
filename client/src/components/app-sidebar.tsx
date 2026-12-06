@@ -97,10 +97,10 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                           <SidebarMenuButton 
                             tooltip={item.title}
                             data-testid={`sidebar-menu-${item.title}`}
-                            className="h-10 px-3 py-2 hover:bg-sidebar-accent group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-1"
+                            className="h-[42px] px-3 py-2 hover:bg-sidebar-accent group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-1"
                           >
                             <item.icon className="h-5 w-5 shrink-0 group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6" />
-                            <span className="font-medium group-data-[collapsible=icon]:text-[11px] group-data-[collapsible=icon]:text-center group-data-[collapsible=icon]:leading-tight text-[16px]">{item.title}</span>
+                            <span className="font-medium group-data-[collapsible=icon]:text-[11px] group-data-[collapsible=icon]:text-center group-data-[collapsible=icon]:leading-tight text-[15px] font-bold">{item.title}</span>
                             <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]/collapsible:hidden group-data-[collapsible=icon]:hidden" />
                             <ChevronUp className="ml-auto h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=closed]/collapsible:hidden group-data-[collapsible=icon]:hidden" />
                           </SidebarMenuButton>
@@ -115,7 +115,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                                     asChild 
                                     isActive={isSubActive}
                                     data-testid={`sidebar-submenu-${subItem.title}`}
-                                    className="h-10 pl-14 pr-3 py-2 text-[15px]"
+                                    className="h-10 pl-14 pr-3 py-2 text-[14px] font-bold"
                                   >
                                     <Link href={subItem.url}>
                                       <span>{subItem.title}</span>
@@ -139,7 +139,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                         asChild
                         tooltip={item.title}
                         data-testid={`sidebar-menu-${item.title}`}
-                        className="h-[53px] justify-center rounded-lg text-white hover-elevate group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-1"
+                        className="h-11 justify-center rounded-lg text-white hover-elevate group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-1"
                         style={{ backgroundColor: selectedColor || "#2563eb" }}
                       >
                         <Link href={item.url!}>
@@ -158,7 +158,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                       isActive={isActive}
                       tooltip={item.title}
                       data-testid={`sidebar-menu-${item.title}`}
-                      className="h-10 px-3 py-2 hover:bg-sidebar-accent group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-1 text-[16px] font-bold"
+                      className="h-[42px] px-3 py-2 hover:bg-sidebar-accent group-data-[collapsible=icon]:h-auto group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-1 text-[16px] font-bold"
                     >
                       <Link href={item.url!}>
                         <item.icon className="h-5 w-5 shrink-0 group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6" />

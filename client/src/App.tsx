@@ -176,7 +176,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
       data-testid="header-main"
     >
       {/* ── Main nav bar ── */}
-      <div className={`relative flex items-center px-2 gap-1 sm:px-3 sm:gap-3 ${isHome ? "min-h-[64px] max-md:flex-wrap max-md:gap-y-2 max-md:py-2 md:h-[64px]" : "h-[64px]"}`}>
+      <div className={`relative flex items-center px-2 gap-1 sm:px-3 sm:gap-3 ${isHome ? "min-h-[57px] max-md:flex-wrap max-md:gap-y-2 max-md:py-2 md:h-[57px]" : "h-[57px]"}`}>
 
         {/* LEFT */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -503,7 +503,7 @@ export default function App() {
   const companyOrder = useCompanyOrder(ORDER_COMPANIES);
   const [location] = useLocation();
   const style = {
-    "--sidebar-width": "16rem",
+    "--sidebar-width": "230px",
     "--sidebar-width-icon": "5rem",
   };
 

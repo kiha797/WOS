@@ -555,7 +555,7 @@ export default function SerialNumberPage() {
       {/* Page header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-4">
-          <h1 className="text-lg font-semibold" data-testid="text-page-title">품목수불</h1>
+          <h1 className="text-lg font-semibold" data-testid="text-page-title">일련번호 조회</h1>
           <span className="text-[14px] text-gray-500">최근 {periodOptions.find(o => o.id === activePeriod)?.label ?? ""} 기준</span>
         </div>
         <div className="flex items-center gap-3">

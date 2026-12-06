@@ -64,22 +64,10 @@ export interface TodoItem {
 // 홈 「오늘 확인할 일」 예시. 실제로는 내 구매이력과 고시·반품조건·일련번호를 자동 대조해 만든다.
 export const todayTodos: TodoItem[] = [
   {
-    id: "recall", kind: "recall", tone: "red",
-    title: "회수·판매중지 의약품", badge: "내 구매 3건 해당",
-    detail: "최근 6개월 내 구매한 품목·제조번호와 대조한 예시입니다",
-    action: "제조번호 확인", href: "/orders/returns",
-  },
-  {
     id: "price", kind: "priceCut", tone: "blue",
     title: "약가인하 예정", badge: "12품목 · 다음 달 적용",
     detail: "내 재고 기준 예상 보상금·손실액을 미리 볼 수 있습니다",
     action: "예상금액 보기", href: "/orders/price-reduction",
-  },
-  {
-    id: "return", kind: "returnDue", tone: "amber",
-    title: "반품 가능 기한 임박", badge: "4건 · 7일 이내",
-    detail: "제약사별 반품조건으로 계산한 예시입니다",
-    action: "반품 등록", href: "/returns/register",
   },
   {
     id: "serial", kind: "serial", tone: "gray",

@@ -51,7 +51,8 @@ const menuItems = [
     title: "매출원장",
     icon: FileText,
     items: [
-      { title: "매출원장", url: "/orders/sales" },
+      { title: "전표별 거래내역", url: "/orders/sales" },
+      { title: "상품별 구매내역", url: "/orders/sales-product" },
       { title: "일련번호 조회", url: "/orders/serial" },
     ],
   },

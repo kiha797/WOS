@@ -101,6 +101,7 @@ function Router({
       </Route>
       <Route path="/orders/online" component={OnlineOrdersPage} />
       <Route path="/orders/sales" component={SalesLedgerPage} />
+      <Route path="/orders/sales-product" component={SalesLedgerPage} />
       <Route path="/orders/returns" component={RecalledMedicinesPage} />
       <Route path="/orders/serial" component={SerialNumberPage} />
       <Route path="/orders/tax" component={TaxInvoicePage} />

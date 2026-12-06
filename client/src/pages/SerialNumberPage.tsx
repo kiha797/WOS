@@ -551,288 +551,97 @@ export default function SerialNumberPage() {
     return 0;
   };
 
+  const splitSpec = (name: string) => {
+    const m = name.match(/^(.*\S)\s+(\S*\d\S*)$/);
+    return m ? { base: m[1], spec: m[2] } : { base: name, spec: "-" };
+  };
+  const serialRows = mockData
+    .map((row, idx) => ({ row, idx }))
+    .filter(({ row }) => row.hasDetail)
+    .filter(({ row }) => !appliedKeyword.trim() || row.productName.toLowerCase().includes(appliedKeyword.trim().toLowerCase()));
+  const shiftDates = (dir: 1 | -1) => {
+    const days = differenceInDays(endDate, startDate) + 1;
+    setStartDate(new Date(startDate.getTime() + dir * days * 86400000));
+    setEndDate(new Date(endDate.getTime() + dir * days * 86400000));
+  };
+
   return (
     <div className="wos-page h-full overflow-auto p-4">
-      <LedgerTabs className="mb-3" />
-      {/* Page header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-4">
-          <h1 className="text-lg font-semibold" data-testid="text-page-title">일련번호 조회</h1>
-          <span className="text-[14px] text-gray-500">최근 {periodOptions.find(o => o.id === activePeriod)?.label ?? ""} 기준</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Bell className="h-4 w-4 text-blue-600" />
-            <span className="font-medium">공지사항</span>
-            <span className="text-gray-500">타사이트를 통한 주문 관련 공...</span>
-            <div className="flex items-center gap-1 text-gray-400 text-[13px]">
-              <span>①</span>
-              <span>②</span>
-            </div>
-          </div>
-          <div className="flex items-center border rounded overflow-hidden shrink-0">
-            {periodOptions.map((option, index) => (
-              <button
-                key={option.id}
-                className={`h-7 px-2.5 text-[13px] whitespace-nowrap ${index < periodOptions.length - 1 ? "border-r" : ""} ${activePeriod === option.id ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
-                onClick={() => applyPeriod(option.id)}
-                data-testid={`button-period-${option.id}`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* 요약 */}
-      <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="summary-cards">
-        <Card className="rounded-lg"><CardContent className="px-4 py-3">
-          <div className="text-[13px] text-gray-500">수불 건수</div>
-          <div className="mt-0.5 text-2xl font-extrabold tabular-nums">{totalCount.toLocaleString()}건</div>
-        </CardContent></Card>
-        <Card className="rounded-lg"><CardContent className="px-4 py-3">
-          <div className="text-[13px] text-gray-500">수불 금액</div>
-          <div className="mt-0.5 text-2xl font-extrabold tabular-nums text-blue-600">{totalAmount.toLocaleString()}원</div>
-        </CardContent></Card>
-        <Card className={cn("rounded-lg", needsCheckCount > 0 ? "border-amber-300 bg-amber-50/60" : "")}><CardContent className="flex items-center justify-between gap-2 px-4 py-3">
-          <div>
-            <div className="text-[13px] text-gray-600">일련번호 확인 필요 <span className="text-gray-400">(예시)</span></div>
-            <div className="mt-0.5 text-2xl font-extrabold tabular-nums text-amber-700">{needsCheckCount}건</div>
-          </div>
-          <Button
-            variant={onlyNeedsCheck ? "default" : "outline"}
-            className="h-9 px-3 text-[14px] font-semibold"
-            aria-pressed={onlyNeedsCheck}
-            onClick={() => { setOnlyNeedsCheck(v => !v); setCurrentPage(1); }}
-            data-testid="button-filter-needs-check"
-          >
-            {onlyNeedsCheck ? "전체 보기" : "필터로 보기 ›"}
-          </Button>
-        </CardContent></Card>
-      </div>
-      <Card className="rounded-sm">
-        <CardContent className="p-4">
-          {/* Filter checkboxes */}
-          <div className="flex items-center gap-3 mb-3">
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterAll} onCheckedChange={(v) => setFilterAll(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-all" />
-              <span className="text-[13px]">전체</span>
-            </label>
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterJeonmun} onCheckedChange={(v) => setFilterJeonmun(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-jeonmun" />
-              <span className="text-[13px]">전문</span>
-            </label>
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterIlban} onCheckedChange={(v) => setFilterIlban(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-ilban" />
-              <span className="text-[13px]">일반</span>
-            </label>
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterGeupyeo} onCheckedChange={(v) => setFilterGeupyeo(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-geupyeo" />
-              <span className="text-[13px]">급여</span>
-            </label>
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterBigeupyeo} onCheckedChange={(v) => setFilterBigeupyeo(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-bigeupyeo" />
-              <span className="text-[13px]">비급여</span>
-            </label>
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterBigyo} onCheckedChange={(v) => setFilterBigyo(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-bigyo" />
-              <span className="text-[13px]">비교세</span>
-            </label>
-            <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterSugeup} onCheckedChange={(v) => setFilterSugeup(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-sugeup" />
-              <span className="text-[13px]">수급할인</span>
-            </label>
+      <Card className="rounded-xl">
+        <CardContent className="p-5">
+          <div className="flex items-end gap-4 pb-3 border-b mb-4">
+            <h1 className="text-[26px] font-extrabold leading-none" data-testid="text-page-title">일련번호조회</h1>
+            <span className="text-[14px] text-gray-500">상품 선택 시 일련번호를 조회하실 수 있습니다.</span>
           </div>
 
-          {/* Search row */}
-          <div className="flex items-center gap-2 mb-4">
-            <Select value={searchCategory} onValueChange={setSearchCategory}>
-              <SelectTrigger className="h-8 w-20 text-[13px]" data-testid="select-search-category">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">전체</SelectItem>
-                <SelectItem value="product">품목</SelectItem>
-                <SelectItem value="insurance">보험코드</SelectItem>
-              </SelectContent>
-            </Select>
-            <Input
-              placeholder="품목/보험/표준코드 입력"
-              value={searchKeyword}
-              onChange={(e) => setSearchKeyword(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); } }}
-              className="h-8 text-[13px] w-44"
-              data-testid="input-search-keyword"
-            />
-            <Input
-              placeholder="제약회사명 입력"
-              value={searchManufacturer}
-              onChange={(e) => setSearchManufacturer(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); } }}
-              className="h-8 text-[13px] w-36"
-              data-testid="input-search-manufacturer"
-            />
+          <LedgerTabs />
 
-            {/* Date range */}
-            <div className="flex items-center border rounded h-8">
-              <button
-                className="flex items-center gap-1.5 px-2 text-[13px] hover:bg-gray-50 h-full"
-                onClick={handleOpenCalendar}
-                data-testid="button-open-calendar"
-              >
-                <span>{format(startDate, "yyyy-MM-dd")}</span>
-                <CalendarIcon className="h-3.5 w-3.5 text-gray-400" />
+          <div className="flex items-center gap-3 rounded border bg-[#f7f7f7] px-4 py-2.5">
+            <span className="text-[16px] text-gray-600">조회기간</span>
+            <div className="flex items-center rounded border bg-white h-10">
+              <button className="px-3 h-full hover:bg-gray-50 text-gray-500 border-r" onClick={() => shiftDates(-1)} data-testid="button-date-prev" aria-label="이전 기간">
+                <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="text-gray-400 text-[13px] px-1">~</span>
-              <button
-                className="flex items-center gap-1.5 px-2 text-[13px] hover:bg-gray-50 h-full"
-                onClick={handleOpenCalendar}
-                data-testid="button-open-calendar-end"
-              >
-                <span>{format(endDate, "yyyy-MM-dd")}</span>
-                <CalendarIcon className="h-3.5 w-3.5 text-gray-400" />
+              <button className="flex items-center gap-2 px-3 text-[16px] hover:bg-gray-50 h-full" onClick={handleOpenCalendar} data-testid="button-open-calendar">
+                <span>{format(startDate, "yyyy.MM.dd.")} ~ {format(endDate, "yyyy.MM.dd.")}</span>
+                <CalendarIcon className="h-4 w-4 text-gray-400" />
+              </button>
+              <button className="px-3 h-full hover:bg-gray-50 text-gray-500 border-l" onClick={() => shiftDates(1)} data-testid="button-date-next" aria-label="다음 기간">
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-
-            <Button size="sm" className="h-8 px-3 text-[13px] bg-blue-600 hover:bg-blue-700 text-white" data-testid="button-search" onClick={() => { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); }}>
-              <Search className="h-3.5 w-3.5 mr-1" />
-              조회
-            </Button>
-
-            <div className="flex-1" />
-
-            <Button variant="outline" size="sm" className="h-8 px-2 text-[13px]" data-testid="button-print">
-              <Printer className="h-3.5 w-3.5 mr-1" />
-              출력
-            </Button>
-            <Button variant="outline" size="sm" className="h-8 px-2 text-[13px]" data-testid="button-excel">
-              <FileSpreadsheet className="h-3.5 w-3.5 mr-1" />
-              엑셀
-            </Button>
+            <div className="flex items-center gap-1 ml-2">
+              <Search className="h-6 w-6 text-gray-500" aria-hidden="true" />
+              <Input
+                value={searchKeyword}
+                onChange={(e) => setSearchKeyword(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") setAppliedKeyword(searchKeyword); }}
+                placeholder="상품명"
+                className="h-10 w-72 text-[16px] bg-white"
+                data-testid="input-product-query"
+              />
+            </div>
+            <Button className="h-8 px-4 rounded text-[15px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]" onClick={() => setAppliedKeyword(searchKeyword)} data-testid="button-search">검색</Button>
           </div>
 
-          {/* Table */}
-          <Table>
-            <TableHeader className="bg-gray-50 sticky top-0 z-10">
-              <TableRow className="h-10">
-                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-28 whitespace-nowrap">일자</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-20 whitespace-nowrap">전표번호</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-16 whitespace-nowrap">종류</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-left font-semibold">품목 및 규격 · 제약회사</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-right font-semibold w-16 whitespace-nowrap">수량</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-right font-semibold w-24 whitespace-nowrap">단가</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-right font-semibold w-28 whitespace-nowrap">금액</TableHead>
-                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-44 whitespace-nowrap">일련번호</TableHead>
+          <Table className="mt-3">
+            <TableHeader className="bg-[#f3f3f3]">
+              <TableRow className="h-12">
+                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">전표일자</TableHead>
+                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-28">전표번호</TableHead>
+                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">제조사</TableHead>
+                <TableHead className="text-[16px] text-center font-bold text-gray-900">상품명</TableHead>
+                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">규격</TableHead>
+                <TableHead className="text-[16px] text-right font-bold text-gray-900 w-28">판매가</TableHead>
+                <TableHead className="text-[16px] text-right font-bold text-gray-900 w-28">주문수량</TableHead>
+                <TableHead className="text-[16px] text-right font-bold text-gray-900 w-32">주문금액</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredData.map((row, idx) => {
-                const originalIdx = mockData.indexOf(row);
-                const isNegative = row.amount < 0;
-                const status = serialStatus(row, originalIdx);
-                const statusStyle = serialStatusStyle[status];
+              {serialRows.length === 0 ? (
+                <TableRow><TableCell colSpan={8} className="py-3 text-center text-[15px] italic text-gray-600 bg-[#f7f7f7]">상품 정보가 없습니다.</TableCell></TableRow>
+              ) : serialRows.map(({ row, idx }) => {
+                const { base, spec } = splitSpec(row.productName);
                 return (
-                  <TableRow
-                    key={originalIdx}
-                    className={cn("h-[52px]", selectedDetailIdx === originalIdx && isDetailOpen ? "bg-blue-50" : "")}
-                    data-testid={`row-stock-${idx}`}
-                  >
-                    <TableCell className="py-1 text-[14px] text-center whitespace-nowrap tabular-nums">{row.date}</TableCell>
-                    <TableCell className="py-1 text-[14px] text-center tabular-nums">{row.approvalNo}</TableCell>
-                    <TableCell className="py-1 text-center">
-                      {row.type === "매출" ? (
-                        <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-blue-50 text-blue-700 border-blue-200 font-semibold">
-                          매출
-                        </Badge>
-                      ) : (
-                        <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-red-50 text-red-700 border-red-200 font-semibold">
-                          반품
-                        </Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="py-1 text-left">
-                      <div className="flex items-center gap-1 flex-wrap">
-                        {row.category.map((cat) => (
-                          <CategoryBadge key={cat} cat={cat} />
-                        ))}
-                        <span className={cn("text-[15px] font-bold leading-snug", isNegative ? "text-red-600" : "")}>{row.productName}</span>
-                      </div>
-                      <div className="mt-0.5 text-[13px] text-gray-500">{row.manufacturer}</div>
-                    </TableCell>
-                    <TableCell className="py-1 text-[14px] text-right tabular-nums">{row.qty > 0 ? row.qty : ""}</TableCell>
-                    <TableCell className="py-1 text-[14px] text-right tabular-nums">
-                      {row.unitPrice > 0 ? row.unitPrice.toLocaleString() : ""}
-                    </TableCell>
-                    <TableCell className={`py-1 text-[15px] text-right font-bold tabular-nums ${isNegative ? "text-red-600" : ""}`}>
-                      {row.amount.toLocaleString()}
-                    </TableCell>
-                    <TableCell className="py-1 text-center whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className={cn("rounded-full border px-2 py-0.5 text-[13px] font-bold", statusStyle.className)} data-testid={`status-serial-${idx}`}>
-                          {statusStyle.label}
-                        </span>
-                        {row.hasDetail && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-8 px-2.5 text-[13px] font-semibold"
-                            data-testid={`button-detail-${idx}`}
-                            onClick={() => openDetail(originalIdx)}
-                          >
-                            상세
-                          </Button>
-                        )}
-                      </span>
-                    </TableCell>
+                  <TableRow key={idx} className="h-11 cursor-pointer hover:bg-gray-50" onClick={() => openDetail(idx)} data-testid={`row-serial-${idx}`}>
+                    <TableCell className="text-[15px] text-center whitespace-nowrap tabular-nums">{row.date}</TableCell>
+                    <TableCell className="text-[15px] text-center tabular-nums">{row.approvalNo}</TableCell>
+                    <TableCell className="text-[15px] text-center">{row.manufacturer}</TableCell>
+                    <TableCell className="text-[15px] text-left font-medium text-blue-700">{base}</TableCell>
+                    <TableCell className="text-[15px] text-center">{spec}</TableCell>
+                    <TableCell className="text-[15px] text-right tabular-nums">{row.unitPrice.toLocaleString()}</TableCell>
+                    <TableCell className="text-[15px] text-right tabular-nums">{row.qty}</TableCell>
+                    <TableCell className="text-[15px] text-right tabular-nums">{row.amount.toLocaleString()}</TableCell>
                   </TableRow>
                 );
               })}
-              {filteredData.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={8} className="py-10 text-center text-[15px] text-gray-400">조건에 맞는 내역이 없습니다.</TableCell>
-                </TableRow>
-              )}
             </TableBody>
           </Table>
+          <p className="mt-2 text-[13px] text-gray-500">예시 자료입니다. 상품을 누르면 제조번호·유효기간·일련번호가 오른쪽에 나옵니다.</p>
 
-          {/* Pagination */}
-          <div className="flex items-center justify-between mt-4">
-            <div className="flex items-center gap-2 text-[13px] text-gray-600">
-              <span>페이지당</span>
-              <Select defaultValue="15">
-                <SelectTrigger className="h-6 w-14 text-[13px]" data-testid="select-page-size">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="15">15</SelectItem>
-                  <SelectItem value="30">30</SelectItem>
-                  <SelectItem value="50">50</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex items-center gap-2 text-[13px] text-gray-600">
-              <span>
-                {totalCount.toLocaleString()}건 {(currentPage - 1) * pageSize + 1}-{Math.min(currentPage * pageSize, totalCount)}
-              </span>
-              <div className="flex items-center border rounded overflow-hidden">
-                <button
-                  className="px-2 h-6 hover:bg-gray-50 text-gray-500 border-r"
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  disabled={currentPage === 1}
-                  data-testid="button-page-prev"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  className="px-2 h-6 hover:bg-gray-50 text-gray-500"
-                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  disabled={currentPage === totalPages}
-                  data-testid="button-page-next"
-                >
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
+          <div className="flex justify-center gap-1.5 mt-4">
+            <button className="h-10 w-10 rounded border bg-white flex items-center justify-center hover:bg-gray-50" aria-label="이전 페이지" data-testid="button-page-prev"><ChevronLeft className="h-5 w-5" /></button>
+            <button className="h-10 w-10 rounded border bg-white flex items-center justify-center hover:bg-gray-50" aria-label="다음 페이지" data-testid="button-page-next"><ChevronRight className="h-5 w-5" /></button>
           </div>
         </CardContent>
       </Card>

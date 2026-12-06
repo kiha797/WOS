@@ -567,71 +567,71 @@ export default function SerialNumberPage() {
 
   return (
     <div className="wos-page h-full overflow-auto p-4">
-      <Card className="rounded-xl">
-        <CardContent className="p-5">
-          <div className="flex items-end gap-4 pb-3 border-b mb-4">
-            <h1 className="text-[26px] font-extrabold leading-none" data-testid="text-page-title">일련번호조회</h1>
-            <span className="text-[14px] text-gray-500">상품 선택 시 일련번호를 조회하실 수 있습니다.</span>
+      <Card className="border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-lg">
+        <CardContent className="p-3">
+          <div className="flex items-end gap-3 pb-[5px] border-b mb-[10px]">
+            <h1 className="text-[21px] font-semibold leading-none text-[#333]" data-testid="text-page-title">일련번호조회</h1>
+            <span className="text-[14px] text-[#666]">상품 선택 시 일련번호를 조회하실 수 있습니다.</span>
           </div>
 
           <LedgerTabs />
 
-          <div className="flex items-center gap-3 rounded border bg-[#f7f7f7] px-4 py-2.5">
-            <span className="text-[16px] text-gray-600">조회기간</span>
-            <div className="flex items-center rounded border bg-white h-10">
-              <button className="px-3 h-full hover:bg-gray-50 text-gray-500 border-r" onClick={() => shiftDates(-1)} data-testid="button-date-prev" aria-label="이전 기간">
+          <div className="flex items-center gap-3 rounded-[4px] border border-[#e9e9e9] bg-[#f9fafb] px-[11px] py-2 text-[14px]">
+            <span className="text-[14px] text-[#555]">조회기간</span>
+            <div className="flex items-center rounded border border-[#d9dde3] bg-white h-[30px]">
+              <button className="w-8 h-full text-xl hover:bg-gray-50 text-gray-500" onClick={() => shiftDates(-1)} data-testid="button-date-prev" aria-label="이전 기간">
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <button className="flex items-center gap-2 px-3 text-[16px] hover:bg-gray-50 h-full" onClick={handleOpenCalendar} data-testid="button-open-calendar">
+              <button className="flex items-center justify-center gap-2 w-[201px] text-[13px] hover:bg-gray-50 h-full" onClick={handleOpenCalendar} data-testid="button-open-calendar">
                 <span>{format(startDate, "yyyy.MM.dd.")} ~ {format(endDate, "yyyy.MM.dd.")}</span>
                 <CalendarIcon className="h-4 w-4 text-gray-400" />
               </button>
-              <button className="px-3 h-full hover:bg-gray-50 text-gray-500 border-l" onClick={() => shiftDates(1)} data-testid="button-date-next" aria-label="다음 기간">
+              <button className="w-8 h-full text-xl hover:bg-gray-50 text-gray-500" onClick={() => shiftDates(1)} data-testid="button-date-next" aria-label="다음 기간">
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
             <div className="flex items-center gap-1 ml-2">
-              <Search className="h-6 w-6 text-gray-500" aria-hidden="true" />
+              <Search className="h-5 w-5 text-gray-500" aria-hidden="true" />
               <Input
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") setAppliedKeyword(searchKeyword); }}
                 placeholder="상품명"
-                className="h-10 w-72 text-[16px] bg-white"
+                className="h-8 w-[200px] text-[14px] bg-white"
                 data-testid="input-product-query"
               />
             </div>
-            <Button className="h-8 px-4 rounded text-[15px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]" onClick={() => setAppliedKeyword(searchKeyword)} data-testid="button-search">검색</Button>
+            <Button className="h-[27px] w-[44px] px-0 rounded text-[13px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]" onClick={() => setAppliedKeyword(searchKeyword)} data-testid="button-search">검색</Button>
           </div>
 
-          <Table className="mt-3">
-            <TableHeader className="bg-[#f3f3f3]">
-              <TableRow className="h-12">
-                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">전표일자</TableHead>
-                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-28">전표번호</TableHead>
-                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">제조사</TableHead>
-                <TableHead className="text-[16px] text-center font-bold text-gray-900">상품명</TableHead>
-                <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">규격</TableHead>
-                <TableHead className="text-[16px] text-right font-bold text-gray-900 w-28">판매가</TableHead>
-                <TableHead className="text-[16px] text-right font-bold text-gray-900 w-28">주문수량</TableHead>
-                <TableHead className="text-[16px] text-right font-bold text-gray-900 w-32">주문금액</TableHead>
+          <Table className="mt-2 table-fixed w-full">
+            <TableHeader className="bg-[#f7f7f7]">
+              <TableRow className="h-[35px]">
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[129px]">전표일자</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[168px]">전표번호</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[129px]">제조사</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900">상품명</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[116px]">규격</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[116px]">판매가</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[103px]">주문수량</TableHead>
+                <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[116px]">주문금액</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {serialRows.length === 0 ? (
-                <TableRow><TableCell colSpan={8} className="py-3 text-center text-[15px] italic text-gray-600 bg-[#f7f7f7]">상품 정보가 없습니다.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="py-[3px] text-center text-[14px] italic text-gray-600 bg-[#f7f7f7]">상품 정보가 없습니다.</TableCell></TableRow>
               ) : serialRows.map(({ row, idx }) => {
                 const { base, spec } = splitSpec(row.productName);
                 return (
-                  <TableRow key={idx} className="h-11 cursor-pointer hover:bg-gray-50" onClick={() => openDetail(idx)} data-testid={`row-serial-${idx}`}>
-                    <TableCell className="text-[15px] text-center whitespace-nowrap tabular-nums">{row.date}</TableCell>
-                    <TableCell className="text-[15px] text-center tabular-nums">{row.approvalNo}</TableCell>
-                    <TableCell className="text-[15px] text-center">{row.manufacturer}</TableCell>
-                    <TableCell className="text-[15px] text-left font-medium text-blue-700">{base}</TableCell>
-                    <TableCell className="text-[15px] text-center">{spec}</TableCell>
-                    <TableCell className="text-[15px] text-right tabular-nums">{row.unitPrice.toLocaleString()}</TableCell>
-                    <TableCell className="text-[15px] text-right tabular-nums">{row.qty}</TableCell>
-                    <TableCell className="text-[15px] text-right tabular-nums">{row.amount.toLocaleString()}</TableCell>
+                  <TableRow key={idx} className="h-[38px] cursor-pointer hover:bg-gray-50" onClick={() => openDetail(idx)} data-testid={`row-serial-${idx}`}>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-center whitespace-nowrap tabular-nums">{row.date}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-center tabular-nums">{row.approvalNo}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-center">{row.manufacturer}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-left font-medium text-blue-700">{base}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-center">{spec}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.unitPrice.toLocaleString()}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.qty}</TableCell>
+                    <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.amount.toLocaleString()}</TableCell>
                   </TableRow>
                 );
               })}
@@ -639,9 +639,9 @@ export default function SerialNumberPage() {
           </Table>
           <p className="mt-2 text-[13px] text-gray-500">예시 자료입니다. 상품을 누르면 제조번호·유효기간·일련번호가 오른쪽에 나옵니다.</p>
 
-          <div className="flex justify-center gap-1.5 mt-4">
-            <button className="h-10 w-10 rounded border bg-white flex items-center justify-center hover:bg-gray-50" aria-label="이전 페이지" data-testid="button-page-prev"><ChevronLeft className="h-5 w-5" /></button>
-            <button className="h-10 w-10 rounded border bg-white flex items-center justify-center hover:bg-gray-50" aria-label="다음 페이지" data-testid="button-page-next"><ChevronRight className="h-5 w-5" /></button>
+          <div className="flex justify-center gap-1.5 mt-3">
+            <button className="h-8 w-8 rounded border bg-white flex items-center justify-center hover:bg-gray-50" aria-label="이전 페이지" data-testid="button-page-prev"><ChevronLeft className="h-4 w-4" /></button>
+            <button className="h-8 w-8 rounded border bg-white flex items-center justify-center hover:bg-gray-50" aria-label="다음 페이지" data-testid="button-page-next"><ChevronRight className="h-4 w-4" /></button>
           </div>
         </CardContent>
       </Card>

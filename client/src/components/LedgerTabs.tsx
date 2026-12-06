@@ -11,13 +11,13 @@ const tabs = [
 export default function LedgerTabs({ className }: { className?: string }) {
   const [location, navigate] = useLocation();
   return (
-    <div className={cn("flex items-end gap-0.5 pl-6", className)} role="tablist">
+    <div className={cn("flex items-end gap-0.5 pl-[15px]", className)} role="tablist">
       {tabs.map((t) => (
         <button
           key={t.url}
           role="tab"
           aria-selected={location === t.url}
-          className={cn("h-11 px-8 text-[17px] font-bold rounded-t", location === t.url ? "bg-[#d90000] text-white" : "bg-[#f0f0f0] text-gray-600 hover:bg-gray-200")}
+          className={cn("h-[35px] px-5 text-[14px] font-semibold rounded-t whitespace-nowrap", location === t.url ? "bg-[#d90000] text-white" : "bg-[#f5f5f5] text-[#666] hover:bg-gray-200")}
           onClick={() => navigate(t.url)}
           data-testid={t.testId}
         >{t.label}</button>

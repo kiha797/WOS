@@ -252,76 +252,76 @@ export default function SalesLedgerPage() {
   const prevBalance = currentBalance - totalTrade;
 
   const dateBar = (
-    <div className="flex items-center rounded border bg-white h-10">
-      <button className="px-3 h-full hover:bg-gray-50 text-gray-500 border-r" onClick={() => navigateDates("prev")} data-testid="button-date-prev" aria-label="이전 기간">
+    <div className="flex items-center rounded border border-[#d9dde3] bg-white h-[30px]">
+      <button className="w-8 h-full text-xl hover:bg-gray-50 text-gray-500" onClick={() => navigateDates("prev")} data-testid="button-date-prev" aria-label="이전 기간">
         <ChevronLeft className="h-4 w-4" />
       </button>
-      <button className="flex items-center gap-2 px-3 text-[16px] hover:bg-gray-50 h-full" onClick={handleOpenCalendar} data-testid="button-open-calendar">
+      <button className="flex items-center justify-center gap-2 w-[201px] text-[13px] hover:bg-gray-50 h-full" onClick={handleOpenCalendar} data-testid="button-open-calendar">
         <span>{format(startDate, "yyyy.MM.dd.")} ~ {format(endDate, "yyyy.MM.dd.")}</span>
         <CalendarIcon className="h-4 w-4 text-gray-400" />
       </button>
-      <button className="px-3 h-full hover:bg-gray-50 text-gray-500 border-l" onClick={() => navigateDates("next")} data-testid="button-date-next" aria-label="다음 기간">
+      <button className="w-8 h-full text-xl hover:bg-gray-50 text-gray-500" onClick={() => navigateDates("next")} data-testid="button-date-next" aria-label="다음 기간">
         <ChevronRight className="h-4 w-4" />
       </button>
     </div>
   );
-  const redBtn = "h-8 px-4 rounded text-[15px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]";
+  const redBtn = "h-[27px] w-[44px] px-0 rounded text-[13px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]";
 
   return (
     <div className="wos-page h-full overflow-auto p-4">
-      <Card className="rounded-xl">
-        <CardContent className="p-5">
-          <div className="flex items-end gap-4 pb-3 border-b mb-4">
-            <h1 className="text-[26px] font-extrabold leading-none" data-testid="text-page-title">매출원장조회</h1>
-            <span className="text-[14px] text-gray-500">한 번에 조회 가능한 기간은 최대 12개월이며, 전체 매출원장은 최대 60개월 전까지 확인하실 수 있습니다.</span>
+      <Card className="border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-lg">
+        <CardContent className="p-3">
+          <div className="flex items-end gap-3 pb-[5px] border-b mb-[10px]">
+            <h1 className="text-[21px] font-semibold leading-none text-[#333]" data-testid="text-page-title">매출원장조회</h1>
+            <span className="text-[14px] text-[#666]">한 번에 조회 가능한 기간은 최대 12개월이며, 전체 매출원장은 최대 60개월 전까지 확인하실 수 있습니다.</span>
           </div>
 
           <LedgerTabs />
 
           {criteriaMode === "voucher" ? (
             <>
-              <div className="flex items-center gap-3 rounded border bg-[#f7f7f7] px-4 py-2.5">
-                <span className="text-[16px] text-gray-600">조회기간</span>
+              <div className="flex items-center gap-3 rounded-[4px] border border-[#e9e9e9] bg-[#f9fafb] px-[11px] py-2 text-[14px]">
+                <span className="text-[14px] text-[#555]">조회기간</span>
                 {dateBar}
                 <Button className={redBtn} data-testid="button-search">검색</Button>
               </div>
 
-              <div className="grid grid-cols-4 rounded border mt-3 text-center" data-testid="summary-ledger">
+              <div className="grid grid-cols-4 rounded-[4px] border border-[#ddd] mt-2 text-center h-[72px]" data-testid="summary-ledger">
                 {[
                   { label: "전월잔고", value: prevBalance, red: false },
                   { label: "거래금액", value: totalTrade, red: false },
                   { label: "결제금액", value: 0, red: false },
                   { label: "당월잔고", value: currentBalance, red: true },
                 ].map((c, i) => (
-                  <div key={c.label} className={cn("py-3", i > 0 && "border-l")}>
-                    <div className="text-[16px] text-gray-600">{c.label}</div>
-                    <div className={cn("text-[26px] font-medium leading-tight tabular-nums", c.red && "text-[#d90000]")}>{c.value.toLocaleString()}</div>
+                  <div key={c.label} className={cn("py-3", i > 0 && "border-l border-[#ddd]")}>
+                    <div className="text-[14px] font-medium text-[#666]">{c.label}</div>
+                    <div className={cn("text-[19px] font-semibold text-[#333] leading-tight tabular-nums", c.red && "text-[#e33622]")}>{c.value.toLocaleString()}</div>
                   </div>
                 ))}
               </div>
 
-              <Table className="mt-4">
-                <TableHeader className="bg-[#f3f3f3]">
-                  <TableRow className="h-12">
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">전표일자</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900">상품명</TableHead>
-                    <TableHead className="text-[16px] text-right font-bold text-gray-900 w-36">거래금액</TableHead>
-                    <TableHead className="text-[16px] text-right font-bold text-gray-900 w-36">결제금액</TableHead>
-                    <TableHead className="text-[16px] text-right font-bold text-gray-900 w-40">미결제 잔액</TableHead>
+              <Table className="mt-3 table-fixed w-full">
+                <TableHeader className="bg-[#f7f7f7]">
+                  <TableRow className="h-[35px]">
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[156px]">전표일자</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900">상품명</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[195px]">거래금액</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[195px]">결제금액</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[195px]">미결제 잔액</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {sampleData.map((row) => (
-                    <TableRow key={row.id} className="h-11">
-                      <TableCell className="text-[15px] text-center whitespace-nowrap">{row.date}</TableCell>
+                    <TableRow key={row.id} className="h-[38px]">
+                      <TableCell className="px-2 py-[5px] text-[14px] text-center whitespace-nowrap">{row.date}</TableCell>
                       <TableCell
-                        className="text-[15px] text-left text-blue-700 cursor-pointer hover:underline"
+                        className="px-2 py-[5px] text-[14px] text-left text-blue-700 cursor-pointer hover:underline"
                         onClick={() => { setSelectedVoucher({ date: row.date, amount: row.salesAmount, description: row.description }); setIsDetailOpen(true); }}
                         data-testid={`cell-description-${row.id}`}
                       >{row.description}{row.itemCount ? ` ${row.itemCount}` : ""}</TableCell>
-                      <TableCell className="text-[15px] text-right tabular-nums">{row.salesAmount}</TableCell>
-                      <TableCell className="text-[15px] text-right tabular-nums">{row.depositAmount}</TableCell>
-                      <TableCell className="text-[15px] text-right tabular-nums font-medium">{row.balance}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.salesAmount}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.depositAmount}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums font-medium">{row.balance}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -330,61 +330,61 @@ export default function SalesLedgerPage() {
             </>
           ) : (
             <>
-              <div className="flex items-center gap-3 rounded border bg-[#f7f7f7] px-4 py-2.5">
-                <span className="text-[16px] text-gray-600">조회기간</span>
+              <div className="flex items-center gap-3 rounded-[4px] border border-[#e9e9e9] bg-[#f9fafb] px-[11px] py-2 text-[14px]">
+                <span className="text-[14px] text-[#555]">조회기간</span>
                 {dateBar}
                 <div className="flex items-center gap-1 ml-2">
-                  <Search className="h-6 w-6 text-gray-500" aria-hidden="true" />
+                  <Search className="h-5 w-5 text-gray-500" aria-hidden="true" />
                   <Input
                     value={productQuery}
                     onChange={(e) => setProductQuery(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") setAppliedQuery(productQuery); }}
                     placeholder="상품명"
-                    className="h-10 w-72 text-[16px] bg-white"
+                    className="h-8 w-[200px] text-[14px] bg-white"
                     data-testid="input-product-query"
                   />
                 </div>
                 <Button className={redBtn} onClick={() => setAppliedQuery(productQuery)} data-testid="button-search">검색</Button>
                 <div className="ml-auto flex items-center gap-2">
-                  <Button variant="outline" className="h-9 px-4 text-[15px] bg-white" data-testid="button-excel">엑셀 다운로드</Button>
-                  <Button variant="outline" className="h-9 px-4 text-[15px] bg-white" data-testid="button-pdf">PDF 다운로드</Button>
+                  <Button variant="outline" className="h-[27px] px-3 text-[13px] bg-white" data-testid="button-excel">엑셀 다운로드</Button>
+                  <Button variant="outline" className="h-[27px] px-3 text-[13px] bg-white" data-testid="button-pdf">PDF 다운로드</Button>
                 </div>
               </div>
 
-              <Table className="mt-3">
-                <TableHeader className="bg-[#f3f3f3]">
-                  <TableRow className="h-12">
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">전표일자</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-28">제조사</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900">상품명</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-32">규격</TableHead>
-                    <TableHead className="text-[16px] text-right font-bold text-gray-900 w-24">판매가</TableHead>
-                    <TableHead className="text-[16px] text-right font-bold text-gray-900 w-24">주문수량</TableHead>
-                    <TableHead className="text-[16px] text-right font-bold text-gray-900 w-28">주문금액</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-28">제조번호</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-28">유효기간</TableHead>
-                    <TableHead className="text-[16px] text-center font-bold text-gray-900 w-24">상세</TableHead>
+              <Table className="mt-2 table-fixed w-full">
+                <TableHeader className="bg-[#f7f7f7]">
+                  <TableRow className="h-[35px]">
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-32">전표일자</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[117px]">제조사</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900">상품명</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[104px]">규격</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[117px]">판매가</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[91px]">주문수량</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[117px]">주문금액</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[91px]">제조번호</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[91px]">유효기간</TableHead>
+                    <TableHead className="px-2 h-[35px] text-[14px] text-center font-bold text-gray-900 w-[91px]">상세</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {visibleProducts.length === 0 ? (
-                    <TableRow><TableCell colSpan={10} className="py-3 text-center text-[15px] italic text-gray-600 bg-[#f7f7f7]">매출원장 정보가 없습니다.</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={10} className="py-[3px] text-center text-[14px] italic text-gray-600 bg-[#f7f7f7]">매출원장 정보가 없습니다.</TableCell></TableRow>
                   ) : visibleProducts.map((row) => (
-                    <TableRow key={row.id} className="h-11">
-                      <TableCell className="text-[15px] text-center whitespace-nowrap">{row.date}</TableCell>
-                      <TableCell className="text-[15px] text-center">{row.manufacturer}</TableCell>
-                      <TableCell className="text-[15px] text-left font-medium">{row.name}</TableCell>
-                      <TableCell className="text-[15px] text-center">{row.spec}</TableCell>
-                      <TableCell className="text-[15px] text-right tabular-nums">{row.price}</TableCell>
-                      <TableCell className="text-[15px] text-right tabular-nums">{row.qty}</TableCell>
-                      <TableCell className={cn("text-[15px] text-right tabular-nums", (row.category === "반품" || row.category === "약가보상") && "text-red-600")}>
+                    <TableRow key={row.id} className="h-[38px]">
+                      <TableCell className="px-2 py-[5px] text-[14px] text-center whitespace-nowrap">{row.date}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-center">{row.manufacturer}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-left font-medium">{row.name}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-center">{row.spec}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.price}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-right tabular-nums">{row.qty}</TableCell>
+                      <TableCell className={cn("px-2 py-[5px] text-[14px] text-right tabular-nums", (row.category === "반품" || row.category === "약가보상") && "text-red-600")}>
                         {(row.category === "반품" || row.category === "약가보상") ? `-${row.amount}` : row.amount}
                       </TableCell>
-                      <TableCell className="text-[15px] text-center">{row.lotNo}</TableCell>
-                      <TableCell className="text-[15px] text-center">{row.expiry}</TableCell>
-                      <TableCell className="text-center">
+                      <TableCell className="px-2 py-[5px] text-[14px] text-center">{row.lotNo}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-[14px] text-center">{row.expiry}</TableCell>
+                      <TableCell className="px-2 py-[5px] text-center">
                         <Button
-                          variant="outline" size="sm" className="h-8 px-3 text-[14px]"
+                          variant="outline" size="sm" className="h-[27px] px-3 text-[13px]"
                           onClick={() => { setSelectedVoucher({ date: row.date, amount: row.amount, description: row.name }); setIsDetailOpen(true); }}
                           data-testid={`button-product-detail-${row.id}`}
                         >상세보기</Button>

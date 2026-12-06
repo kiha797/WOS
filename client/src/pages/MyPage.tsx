@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -11,8 +10,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Plus, ShoppingCart, Star } from "lucide-react";
+import { useLocation } from "wouter";
 
+// 아래 표 자료는 모두 예시입니다.
 const recentOrders = [
   { orderNo: "2026030619002794", orderDate: "2026-03-06 19:00", note: "진코액스정80mg 외 1종", orderAmt: 259500, approvedAmt: 259500, status: "승인완료" },
   { orderNo: "2026030614120763", orderDate: "2026-03-06 14:12", note: "마운자로프리필드펜주2.5mg", orderAmt: 1390500, approvedAmt: 1390500, status: "승인완료" },
@@ -56,200 +56,178 @@ function TagBadge({ tag }: { tag: string }) {
   return null;
 }
 
+const TABLE = "[&_th]:h-[52px] [&_th]:bg-[#f7f7f7] [&_th]:text-[15px] [&_th]:font-bold [&_th]:text-[#222] [&_td]:text-[14px]";
+const BOX = "mb-[18px] rounded-xl bg-white px-[30px] pb-[28px] pt-[26px] shadow-[0_1px_4px_rgba(0,0,0,0.08)]";
+
 export default function MyPage() {
+  const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState<"frequent" | "wishlist">("frequent");
   const [orderQtys, setOrderQtys] = useState<Record<number, string>>(
     Object.fromEntries(freqProducts.map((_, i) => [i, "0"]))
   );
+  const extra = [
+    { totalQty: "1,245", orderCount: "12", avgQty: "104" },
+    { totalQty: "890", orderCount: "9", avgQty: "99" },
+    { totalQty: "2,310", orderCount: "20", avgQty: "115" },
+    { totalQty: "655", orderCount: "7", avgQty: "94" },
+    { totalQty: "120", orderCount: "11", avgQty: "11" },
+  ];
+  const summary = [
+    { label: "전월잔고", value: 120108650 },
+    { label: "거래금액", value: 23132631 },
+    { label: "결제금액", value: 0 },
+    { label: "당월잔고", value: 143241281 },
+  ];
+  const wishlist: FreqProduct[] = [];
+  const list = activeTab === "frequent" ? freqProducts : wishlist;
 
   return (
-    <div className="wos-page h-full overflow-auto p-[10px]">
-      {/* Welcome */}
-      <p className="text-sm text-gray-700 mb-4" data-testid="text-welcome">
-        새봄약국(OOO)님 환영합니다.
-      </p>
-
-      {/* Summary cards */}
-      <div className="grid grid-cols-4 gap-[10px] mb-[10px]">
-        {[
-          { label: "전월잔고", value: "120,108,650원" },
-          { label: "거래금액", value: "23,132,631원" },
-          { label: "결제금액", value: "0원" },
-          { label: "당월잔고", value: "143,241,281원" },
-        ].map((card) => (
-          <Card key={card.label} className="rounded-lg border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-            <CardContent className="h-[72px] p-0 flex flex-col items-center justify-center text-center">
-              <p className="text-xs text-gray-500 mb-2">{card.label}</p>
-              <p className="text-[19px] font-semibold text-[#e33622]" data-testid={`text-${card.label}`}>{card.value}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* 최근 주문내역 */}
-      <div className="bg-white rounded-lg overflow-hidden mb-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
-        <div className="flex items-center justify-between px-4 py-2.5 border-b">
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-semibold text-gray-800">최근 주문내역</span>
-            <span className="text-xs text-gray-400">| 1주일</span>
-          </div>
-          <button className="w-6 h-6 flex items-center justify-center border border-gray-300 rounded text-gray-500 hover:bg-gray-50" data-testid="button-order-expand">
-            <Plus className="h-3.5 w-3.5" />
-          </button>
+    <div className="wos-page h-full overflow-auto bg-[#f3f3f3] p-[10px]">
+      <div className="rounded-lg bg-white p-[18px] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+        <div className="mb-[10px] border-b border-[#eee] pb-1">
+          <h1 className="text-[26px] font-semibold text-[#222]" data-testid="text-page-title">내 거래현황</h1>
+          <p className="sr-only" data-testid="text-welcome">새봄약국(OOO)님 환영합니다.</p>
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow className="h-9 bg-gray-50">
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center w-52">주문번호(주문일)</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-left">적요</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-28">주문금액</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-28">승인금액</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center w-24">주문상태</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {recentOrders.map((order, i) => (
-              <TableRow key={i} className="h-11 border-b last:border-0" data-testid={`row-order-${i}`}>
-                <TableCell className="py-1.5 text-xs text-center">
-                  <div className="font-medium text-gray-800">{order.orderNo}</div>
-                  <div className="text-gray-400">{order.orderDate}</div>
-                </TableCell>
-                <TableCell className="py-1.5 text-sm text-left">{order.note}</TableCell>
-                <TableCell className="py-1.5 text-sm text-right">{order.orderAmt.toLocaleString()}</TableCell>
-                <TableCell className="py-1.5 text-sm text-right">{order.approvedAmt.toLocaleString()}</TableCell>
-                <TableCell className="py-1.5 text-xs text-center text-gray-600">{order.status}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
 
-      {/* 다빈도 주문상품 / 관심상품 */}
-      <div className="bg-white rounded-lg overflow-hidden mb-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_th]:h-[35px] [&_th]:bg-[#f7f7f7] [&_th]:text-[14px] [&_th]:text-[#333] [&_td]:text-[14px] [&_td]:py-[5px]">
-        <div className="flex items-center justify-between px-4 py-2.5 border-b">
-          <div className="flex items-center gap-2">
-            <button
-              className={`h-8 px-4 text-sm rounded border ${activeTab === "frequent" ? "bg-[#d90000] text-white border-[#d90000] font-medium" : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"}`}
-              onClick={() => setActiveTab("frequent")}
-              data-testid="button-tab-frequent"
-            >
-              다빈도 주문상품
-            </button>
-            <button
-              className={`h-8 px-4 text-sm rounded border ${activeTab === "wishlist" ? "bg-[#d90000] text-white border-[#d90000] font-medium" : "bg-white text-gray-600 border-gray-300 hover:bg-gray-50"}`}
-              onClick={() => setActiveTab("wishlist")}
-              data-testid="button-tab-wishlist"
-            >
-              관심상품
-            </button>
-          </div>
-          <button className="w-6 h-6 flex items-center justify-center border border-gray-300 rounded text-gray-500 hover:bg-gray-50" data-testid="button-freq-expand">
-            <Plus className="h-3.5 w-3.5" />
-          </button>
+        <div className="mb-[30px] grid grid-cols-4 gap-[22px]">
+          {summary.map((c) => (
+            <div key={c.label} className="flex h-[118px] flex-col items-center justify-center rounded-xl border border-[#eee] bg-[#f9fafb] shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+              <span className="text-[16px] text-[#333]">{c.label}</span>
+              <span className="mt-1 text-[#222]" data-testid={`text-${c.label}`}>
+                <b className="text-[28px] font-bold">{c.value.toLocaleString()}</b><span className="text-[16px]">원</span>
+              </span>
+            </div>
+          ))}
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow className="h-9 bg-gray-50">
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center w-24">제조사명</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-left">상품명</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center w-20">규격</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-20">판매가</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-16">재고</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-16">총수량</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-16">주문횟수</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-right w-16">평균수량</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center w-20">주문수량</TableHead>
-              <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center w-28">비고</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {freqProducts.map((product, i) => (
-              <TableRow key={i} className="h-10 border-b last:border-0" data-testid={`row-freq-${i}`}>
-                <TableCell className="py-1.5 text-xs text-center text-gray-600">{product.manufacturer}</TableCell>
-                <TableCell className="py-1.5 text-xs text-left">
-                  <div className="flex items-center gap-1 flex-wrap">
-                    {product.tags.map((tag) => <TagBadge key={tag} tag={tag} />)}
-                    <span>{product.productName}</span>
-                  </div>
-                </TableCell>
-                <TableCell className="py-1.5 text-xs text-center">{product.spec}</TableCell>
-                <TableCell className="py-1.5 text-xs text-right">{product.price.toLocaleString()}</TableCell>
-                <TableCell className="py-1.5 text-xs text-right">{product.stock}</TableCell>
-                <TableCell className="py-1.5 text-xs text-right">{product.totalQty}</TableCell>
-                <TableCell className="py-1.5 text-xs text-right">{product.orderCount}</TableCell>
-                <TableCell className="py-1.5 text-xs text-right">{product.avgQty}</TableCell>
-                <TableCell className="py-1.5 text-xs text-center">
-                  <Input
-                    type="number"
-                    value={orderQtys[i]}
-                    onChange={(e) => setOrderQtys((prev) => ({ ...prev, [i]: e.target.value }))}
-                    className="h-6 w-14 text-xs text-center px-1 mx-auto"
-                    data-testid={`input-qty-${i}`}
-                  />
-                </TableCell>
-                <TableCell className="py-1.5 text-xs text-center">
-                  <div className="flex items-center justify-center gap-1">
-                    <Button variant="outline" size="sm" className="h-6 px-2 text-[10px]" data-testid={`button-wishlist-${i}`}>
-                      관심
-                    </Button>
-                    <Button size="sm" className="h-6 w-6 p-0 bg-red-500 hover:bg-red-600 text-white border-0" data-testid={`button-cart-${i}`}>
-                      <ShoppingCart className="h-3 w-3" />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
 
-      {/* Bottom row */}
-      <div className="grid grid-cols-2 gap-4">
-        {/* 나의 상담현황 */}
-        <div className="bg-white border border-gray-200 rounded-sm">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b">
-            <span className="text-sm font-semibold text-gray-800">나의 상담현황</span>
+        <section className={BOX} data-testid="section-recent-orders">
+          <div className="mb-[24px] flex items-baseline justify-between">
+            <h2 className="text-[20px] font-semibold text-[#222]">최근 주문내역 <span className="text-[14px] font-normal text-[#999]">| 1주일</span></h2>
+            <button className="text-[14px] text-[#666] hover:underline" onClick={() => setLocation("/orders/online")} data-testid="button-order-more">더보기 &gt;</button>
           </div>
-          <Table>
-            <TableHeader>
-              <TableRow className="h-9 bg-gray-50">
-                <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center">구분</TableHead>
-                <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center">답변대기</TableHead>
-                <TableHead className="h-9 py-1.5 text-xs font-semibold text-gray-700 text-center">답변완료</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {[
-                { type: "1:1문의", waiting: 0, done: 0 },
-                { type: "주문문의", waiting: 0, done: 0 },
-              ].map((row) => (
-                <TableRow key={row.type} className="h-9 border-b last:border-0" data-testid={`row-consult-${row.type}`}>
-                  <TableCell className="py-1.5 text-xs text-center">{row.type}</TableCell>
-                  <TableCell className="py-1.5 text-xs text-center">{row.waiting}</TableCell>
-                  <TableCell className="py-1.5 text-xs text-center">{row.done}</TableCell>
+          <div className={`overflow-hidden border-b border-[#ddd] ${TABLE}`}>
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-[#f7f7f7]">
+                  <TableHead className="w-[320px] text-center">주문번호(주문일)</TableHead>
+                  <TableHead className="text-center">적요</TableHead>
+                  <TableHead className="w-[200px] text-center">주문금액</TableHead>
+                  <TableHead className="w-[200px] text-center">승인금액</TableHead>
+                  <TableHead className="w-[200px] text-center">주문상태</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {recentOrders.map((o, i) => (
+                  <TableRow key={i} className="h-[64px]" data-testid={`row-order-${i}`}>
+                    <TableCell className="text-center">
+                      <div className="font-medium text-[#222]">{o.orderNo}</div>
+                      <div className="text-[13px] text-[#999]">{o.orderDate}</div>
+                    </TableCell>
+                    <TableCell className="text-center">{o.note}</TableCell>
+                    <TableCell className="text-center">{o.orderAmt.toLocaleString()}</TableCell>
+                    <TableCell className="text-center">{o.approvedAmt.toLocaleString()}</TableCell>
+                    <TableCell className="text-center">{o.status}</TableCell>
+                  </TableRow>
+                ))}
+                {recentOrders.length === 0 && (
+                  <TableRow className="h-[118px] hover:bg-transparent"><TableCell colSpan={5} className="text-center text-[15px] text-[#999]">주문하신 내역이 없습니다.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </section>
 
-        {/* 공지사항 */}
-        <div className="bg-white border border-gray-200 rounded-sm">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b">
-            <span className="text-sm font-semibold text-gray-800">공지사항</span>
-            <button className="w-6 h-6 flex items-center justify-center border border-gray-300 rounded text-gray-500 hover:bg-gray-50" data-testid="button-notice-expand">
-              <Plus className="h-3.5 w-3.5" />
-            </button>
+        <section className={BOX} data-testid="section-frequent">
+          <div className="mb-[24px] flex items-center justify-between">
+            <div className="flex gap-2">
+              {([["frequent", "다빈도 주문상품"], ["wishlist", "관심상품"]] as const).map(([k, label]) => (
+                <button
+                  key={k}
+                  onClick={() => setActiveTab(k)}
+                  className={`h-[53px] rounded-full border px-[24px] text-[16px] ${activeTab === k ? "border-[#d90000] bg-[#d90000] font-semibold text-white" : "border-[#ddd] bg-white text-[#666] hover:bg-[#fafafa]"}`}
+                  data-testid={`button-tab-${k}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <button className="text-[14px] text-[#666] hover:underline" onClick={() => setLocation("/order")} data-testid="button-freq-more">더보기 &gt;</button>
           </div>
-          <div className="divide-y">
-            {notices.map((notice, i) => (
-              <div key={i} className="flex items-center justify-between px-4 py-2.5 hover:bg-gray-50 cursor-pointer" data-testid={`row-notice-${i}`}>
-                <span className="text-xs text-gray-700 truncate flex-1">{notice.text}</span>
-                <span className="text-xs text-gray-400 ml-3 shrink-0">{notice.date}</span>
-              </div>
-            ))}
+          <div className={`overflow-hidden border-b border-[#ddd] ${TABLE}`}>
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-[#f7f7f7]">
+                  {["제조사명", "상품명", "규격", "판매가", "재고", "총수량", "주문횟수", "평균수량", "주문수량", "비고"].map((h) => (
+                    <TableHead key={h} className="h-[52px] text-center">{h}</TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {list.map((p, i) => (
+                  <TableRow key={i} className="h-[56px]" data-testid={`row-freq-${i}`}>
+                    <TableCell className="text-center text-[#555]">{p.manufacturer}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap items-center justify-center gap-1">
+                        {p.tags.map((t) => <TagBadge key={t} tag={t} />)}
+                        <span className="font-medium">{p.productName}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-center">{p.spec}</TableCell>
+                    <TableCell className="text-center">{p.price.toLocaleString()}</TableCell>
+                    <TableCell className="text-center">{p.stock}</TableCell>
+                    <TableCell className="text-center">{extra[i]?.totalQty}</TableCell>
+                    <TableCell className="text-center">{extra[i]?.orderCount}</TableCell>
+                    <TableCell className="text-center">{extra[i]?.avgQty}</TableCell>
+                    <TableCell className="text-center">
+                      <Input
+                        value={orderQtys[i] ?? "0"}
+                        onChange={(e) => setOrderQtys((q) => ({ ...q, [i]: e.target.value.replace(/[^0-9]/g, "") }))}
+                        inputMode="numeric"
+                        aria-label={`${p.productName} 주문수량`}
+                        className="mx-auto h-[34px] w-[64px] text-center text-[14px]"
+                        data-testid={`input-qty-${i}`}
+                      />
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <Button size="sm" className="h-[30px] bg-[#d90000] px-3 text-[13px] hover:bg-[#b80000]" onClick={() => setLocation("/order")} data-testid={`button-order-${i}`}>주문하기</Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {list.length === 0 && (
+                  <TableRow className="h-[56px] hover:bg-transparent">
+                    <TableCell colSpan={10} className="text-center text-[15px] text-[#999]" data-testid="text-empty-products">
+                      {activeTab === "frequent" ? "등록된 다빈도 주문상품이 없습니다." : "등록된 관심상품이 없습니다."}
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
           </div>
-        </div>
+        </section>
+
+        <section className={BOX} data-testid="section-inquiry">
+          <h2 className="mb-[24px] text-[20px] font-semibold text-[#222]">나의 상담현황</h2>
+          <div className={`overflow-hidden border-b border-[#ddd] ${TABLE}`}>
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-[#f7f7f7]">
+                  <TableHead className="text-center">구분</TableHead>
+                  <TableHead className="text-center">답변대기</TableHead>
+                  <TableHead className="text-center">답변완료</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {[["1:1문의", 0, 0], ["주문문의", 0, 0]].map(([k, w, d]) => (
+                  <TableRow key={k as string} className="h-[64px]">
+                    <TableCell className="text-center">{k}</TableCell>
+                    <TableCell className="text-center font-medium">{w}</TableCell>
+                    <TableCell className="text-center font-medium">{d}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -171,17 +171,17 @@ export default function OnlineOrdersPage() {
       <div className="p-[10px]">
         <h1 className="text-[21px] font-semibold mb-[10px]" data-testid="text-page-title">주문내역 조회</h1>
 
-        <div className="border-b-2 border-[#d90000] mb-[10px]">
+        <div className="border-b-2 border-[#3a3a3a] mb-[10px]">
           <div className="flex">
             <button
-              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "list" ? "bg-[#d90000] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
+              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "list" ? "bg-[#3a3a3a] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
               onClick={() => setActiveTab("list")}
               data-testid="tab-order-list"
             >
               주문목록
             </button>
             <button
-              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "cancel" ? "bg-[#d90000] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
+              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "cancel" ? "bg-[#3a3a3a] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
               onClick={() => setActiveTab("cancel")}
               data-testid="tab-order-cancel"
             >
@@ -195,7 +195,7 @@ export default function OnlineOrdersPage() {
             {["당월", "전월", "3개월", "6개월", "1년", "2년", "3년"].map((label, idx) => (
               <button
                 key={label}
-                className={`h-[30px] px-3 text-[14px] whitespace-nowrap ${idx < 6 ? "border-r" : ""} ${activePeriod === label ? "bg-[#d90000] text-white font-semibold" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                className={`h-[30px] px-3 text-[14px] whitespace-nowrap ${idx < 6 ? "border-r" : ""} ${activePeriod === label ? "bg-[#3a3a3a] text-white font-semibold" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                 onClick={() => handlePeriodClick(label)}
                 data-testid={`button-period-${label}`}
               >
@@ -256,7 +256,7 @@ export default function OnlineOrdersPage() {
             data-testid="input-product-search"
           />
 
-          <Button className="h-[27px] px-4 bg-[#d90000] hover:bg-[#b80000] text-[13px]" data-testid="button-search">
+          <Button className="h-[27px] px-4 bg-[#3a3a3a] hover:bg-[#222222] text-[13px]" data-testid="button-search">
             <Search className="h-4 w-4 mr-1" />
             검색
           </Button>

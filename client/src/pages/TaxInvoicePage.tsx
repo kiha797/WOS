@@ -85,7 +85,7 @@ export default function TaxInvoicePage() {
               <ChevronRight className="mx-auto h-4 w-4" />
             </button>
           </div>
-          <Button className="h-[45px] bg-[#d90000] px-[26px] text-[16px] font-semibold hover:bg-[#b80000]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
+          <Button className="h-[45px] bg-[#3a3a3a] px-[26px] text-[16px] font-semibold hover:bg-[#222222]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
             검색
           </Button>
         </div>
@@ -165,7 +165,7 @@ export default function TaxInvoicePage() {
             </dl>
           )}
           <DialogFooter>
-            <Button className="bg-[#d90000] hover:bg-[#b80000]" onClick={() => setDetail(null)}>닫기</Button>
+            <Button className="bg-[#3a3a3a] hover:bg-[#222222]" onClick={() => setDetail(null)}>닫기</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

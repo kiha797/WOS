@@ -134,7 +134,7 @@ const COMPANIES = COMPANY_NAMES;
 const COMPANY_META: Record<string, { color: string; hex: string; hexDark: string; initial: string; logoLabel: string; logoImg?: string; headerLogoImg?: string }> = {
   "동원약품":     { color: "bg-[#B30000]",  hex: "#B30000", hexDark: "#800000", initial: "동", logoLabel: "동원약품",    logoImg: dongwonLogoImg, headerLogoImg: dongwonLogoWhiteImg },
   "신덕약품":     { color: "bg-blue-600",   hex: "#2563eb", hexDark: "#1e40af", initial: "신", logoLabel: "신덕약품(주)", logoImg: sindukLogoImg },
-  "보덕메디팜":   { color: "bg-gray-800",   hex: "#1f2937", hexDark: "#111827", initial: "보", logoLabel: "보덕메디팜", logoImg: bodukLogoImg },
+  "보덕메디팜":   { color: "bg-gray-800",   hex: "#222222", hexDark: "#111827", initial: "보", logoLabel: "보덕메디팜", logoImg: bodukLogoImg },
   "아이팜코리아": { color: "bg-[#00B3B3]",  hex: "#00B3B3", hexDark: "#007a7a", initial: "아", logoLabel: "ipharmkorea", logoImg: ipharmLogoImg },
   "인천약품":     { color: "bg-orange-500", hex: "#f97316", hexDark: "#c2530d", initial: "인", logoLabel: "(주)인천약품", logoImg: incheonLogoImg },
   "신덕팜":       { color: "bg-purple-600", hex: "#9333ea", hexDark: "#6b21a8", initial: "신", logoLabel: "(주)신덕팜" },
@@ -155,7 +155,8 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
   const pendingOrders = 5;
 
   const selectedMeta = COMPANY_META[selectedCompany];
-  const headerBg = selectedMeta.hex;
+  // 동원약품은 버튼과 같은 밝은 빨강으로 맞춘다. 다른 회사는 자기 회사색.
+  const headerBg = selectedMeta.hex.toLowerCase() === "#b30000" ? "#d90000" : selectedMeta.hex;
   const companyLogos = useCompanyLogos();
   const [companyMenuOpen, setCompanyMenuOpen] = useState(false);
   const [editingLogo, setEditingLogo] = useState<{ company: string; variant: "standard" | "header" } | null>(null);
@@ -173,7 +174,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
   return (
     <header
       className="shrink-0 z-50 transition-all duration-500"
-      style={{ background: "linear-gradient(180deg, #38414f 0%, #272e39 100%)" }}
+      style={{ background: headerBg }}
       data-testid="header-main"
     >
       {/* ── Main nav bar ── */}

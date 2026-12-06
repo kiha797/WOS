@@ -462,7 +462,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <Button variant="outline" size="sm" className="h-[27px] px-2.5 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-smart-wos">
               스마트WOS
             </Button>
-            <Button size="sm" className="h-[27px] px-2.5 text-[14px] font-medium rounded-sm text-white hover-elevate" data-testid="button-frequent-order" onClick={() => setIsFrequentOrderOpen(true)} style={{ backgroundColor: selectedColor || "#ef4444" }}>다빈도주문</Button>
+            <Button size="sm" className="h-[27px] px-2.5 text-[14px] font-medium rounded-sm text-white hover-elevate" data-testid="button-frequent-order" onClick={() => setIsFrequentOrderOpen(true)} style={{ backgroundColor: "#3a3a3a" }}>다빈도주문</Button>
           </div>
         </CardHeader>
         
@@ -483,7 +483,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
               <Checkbox id="soldout" className="h-4 w-4" data-testid="checkbox-soldout" />
               <label htmlFor="soldout" className="text-[14px] whitespace-nowrap">품절제외</label>
             </div>
-            <Button className="h-8 px-6 text-[15px] font-bold rounded-sm text-white shrink-0 hover-elevate" style={{ backgroundColor: selectedColor || "#d90000" }} data-testid="button-search">
+            <Button className="h-8 px-6 text-[15px] font-bold rounded-sm text-white shrink-0 hover-elevate" style={{ backgroundColor: "#3a3a3a" }} data-testid="button-search">
               검색
             </Button>
           </div>
@@ -673,7 +673,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <Button
               size="sm"
               className="h-[27px] px-3 text-[14px] rounded-sm text-white hover-elevate"
-              style={{ backgroundColor: selectedColor || "#d90000" }}
+              style={{ backgroundColor: "#3a3a3a" }}
               onClick={(e) => e.stopPropagation()}
               data-testid="button-delete-selected"
             >
@@ -801,7 +801,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                 />
                 <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[12px] text-gray-400 pointer-events-none">50/50</span>
               </div>
-              <Button className="h-10 px-6 text-[17px] font-bold text-white rounded hover-elevate" style={{ backgroundColor: selectedColor || "#d90000" }} data-testid="button-order-submit">
+              <Button className="h-10 px-6 text-[17px] font-bold text-white rounded hover-elevate" style={{ backgroundColor: !selectedColor || selectedColor.toLowerCase() === "#b30000" ? "#d90000" : selectedColor }} data-testid="button-order-submit">
                 주문하기 &gt;
               </Button>
             </div>
@@ -971,33 +971,33 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <div className="flex items-center gap-1 shrink-0">
               <div className="flex items-center border rounded overflow-hidden shrink-0">
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("thisMonth")}
                   data-testid="button-history-this-month"
                 >
                   당월
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("lastMonth")}
                   data-testid="button-history-last-month"
                 >3개월</button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("6months")}
                   data-testid="button-history-6months"
                 >
                   6개월
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("1year")}
                   data-testid="button-history-1year"
                 >
                   1년
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("2years")}
                   data-testid="button-history-2years"
                 >더보기</button>

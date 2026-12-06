@@ -123,7 +123,7 @@ export default function DepositHistoryPage() {
               <SelectItem value="3개월">3개월</SelectItem>
             </SelectContent>
           </Select>
-          <Button className="h-[40px] bg-[#d90000] px-4 text-[14px] font-semibold hover:bg-[#b80000]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
+          <Button className="h-[40px] bg-[#3a3a3a] px-4 text-[14px] font-semibold hover:bg-[#222222]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
             검색
           </Button>
         </div>
@@ -163,7 +163,7 @@ export default function DepositHistoryPage() {
                 <TableRow className="h-[57px] bg-[#f9fafb] hover:bg-[#f9fafb]">
                   <TableCell colSpan={8} className="text-center text-[15px] italic text-[#888]" data-testid="text-empty">
                     결제 내역이 없습니다.
-                    <button className="ml-3 not-italic text-[#d90000] underline" onClick={() => handlePeriodChange("3개월")}>최근 3개월 보기</button>
+                    <button className="ml-3 not-italic text-[#3a3a3a] underline" onClick={() => handlePeriodChange("3개월")}>최근 3개월 보기</button>
                   </TableCell>
                 </TableRow>
               )}

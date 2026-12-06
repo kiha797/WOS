@@ -139,7 +139,7 @@ export default function PriceReductionPage() {
           </span>
           <Button
             size="sm"
-            className={`h-[27px] px-3 text-[13px] text-white ${viewMode === "estimate" ? "bg-orange-500 hover:bg-orange-600" : "bg-[#d90000] hover:bg-[#b80000]"}`}
+            className={`h-[27px] px-3 text-[13px] text-white ${viewMode === "estimate" ? "bg-orange-500 hover:bg-orange-600" : "bg-[#3a3a3a] hover:bg-[#222222]"}`}
             onClick={() => setViewMode(v => v === "normal" ? "estimate" : "normal")}
             data-testid="button-estimate-2month"
           >
@@ -180,7 +180,7 @@ export default function PriceReductionPage() {
           />
           <Button
             size="sm"
-            className="h-[27px] px-4 text-[13px] bg-[#d90000] hover:bg-[#b80000] text-white"
+            className="h-[27px] px-4 text-[13px] bg-[#3a3a3a] hover:bg-[#222222] text-white"
             data-testid="button-search"
           >
             <Search className="h-3.5 w-3.5 mr-1.5" />

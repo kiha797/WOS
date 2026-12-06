@@ -30,8 +30,8 @@ const won = (n: number) => n.toLocaleString() + "원";
 
 function SectionTitle({ icon: Icon, children }: { icon: typeof Wallet; children: string }) {
   return (
-    <div className="flex items-center gap-2 border-b-2 border-[#d90000] pb-3">
-      <Icon className="h-[22px] w-[22px] text-[#d90000]" aria-hidden="true" />
+    <div className="flex items-center gap-2 border-b-2 border-[#3a3a3a] pb-3">
+      <Icon className="h-[22px] w-[22px] text-[#3a3a3a]" aria-hidden="true" />
       <h2 className="text-[19px] font-semibold text-[#222]">{children}</h2>
     </div>
   );
@@ -121,7 +121,7 @@ export default function BalancePaymentPage() {
                     checked={selected === row.id}
                     onChange={() => pickRow(row.id, row.amount)}
                     aria-label={row.label}
-                    className="h-[22px] w-[22px] accent-[#d90000]"
+                    className="h-[22px] w-[22px] accent-[#3a3a3a]"
                     data-testid={`radio-balance-${row.id}`}
                   />
                 </span>
@@ -158,7 +158,7 @@ export default function BalancePaymentPage() {
         <section className="mt-[30px] rounded-xl border border-[#eee] px-[30px] pb-[30px] pt-[26px]" data-testid="section-method">
           <SectionTitle icon={CreditCard}>결제 수단 선택</SectionTitle>
           <div className="mt-[26px] flex border-b border-[#ddd]">
-            <span className="-mb-px rounded-t-lg border border-b-white border-[#ddd] bg-white px-8 py-[17px] text-[15px] font-semibold text-[#d90000]">
+            <span className="-mb-px rounded-t-lg border border-b-white border-[#ddd] bg-white px-8 py-[17px] text-[15px] font-semibold text-[#3a3a3a]">
               신용카드(신용, 체크)
             </span>
           </div>
@@ -269,7 +269,7 @@ export default function BalancePaymentPage() {
           </DialogHeader>
           <p className="text-[15px] text-[#444]">시연용 화면이라 실제 결제는 이루어지지 않았습니다.</p>
           <DialogFooter>
-            <Button className="bg-[#d90000] hover:bg-[#b80000]" onClick={() => setDoneOpen(false)}>확인</Button>
+            <Button className="bg-[#3a3a3a] hover:bg-[#222222]" onClick={() => setDoneOpen(false)}>확인</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

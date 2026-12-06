@@ -152,13 +152,13 @@ main button:not([data-slot="sidebar-menu-button"]):not([data-slot="sidebar-menu-
 
 [data-slot="sidebar-menu-button"] {
   min-height: 2.55rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 550;
 }
 
 [data-slot="sidebar-menu-sub-button"] {
-  min-height: 2.3rem;
-  font-size: 0.8125rem;
+  min-height: 2.25rem;
+  font-size: 0.9375rem;
   color: hsl(213 14% 43%);
 }
 

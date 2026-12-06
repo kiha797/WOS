@@ -12,3 +12,6 @@ vite.config.ts.*
 .config/
 .local/
 .upm/
+접속비밀번호.txt
+.wrangler/
+.dev.vars

@@ -354,13 +354,13 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                       <UserCircle2 className="h-3.5 w-3.5 text-blue-500" />
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <span className="text-[12px] font-semibold text-gray-800">최상섭</span>
+                      <span className="text-[12px] font-semibold text-gray-800">담당자 OOO</span>
                       <a
-                        href="tel:010-2667-4100"
+                        href="tel:010-OOOO-OOOO"
                         className="text-[12px] text-blue-600 font-medium hover:text-blue-700 transition-colors"
                         data-testid="link-manager-phone"
                       >
-                        010-2667-4100
+                        010-OOOO-OOOO
                       </a>
                     </div>
                   </div>
@@ -407,7 +407,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                   </AvatarFallback>
                 </Avatar>
                 <div className="hidden sm:flex flex-col items-start leading-none gap-0.5">
-                  <span className="text-[12px] font-semibold text-white leading-none">김은영 약사</span>
+                  <span className="text-[12px] font-semibold text-white leading-none">OOO 약사</span>
                   <span className="text-[10px] text-white/80 leading-none">새봄약국</span>
                 </div>
                 <ChevronDown className="h-3 w-3 max-[380px]:h-2.5 max-[380px]:w-2.5 text-white/80 group-hover:text-white transition-colors" />
@@ -427,7 +427,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col">
-                    <span className="text-[13px] font-semibold text-white">김은영 약사</span>
+                    <span className="text-[13px] font-semibold text-white">OOO 약사</span>
                     <span className="text-[11px] text-blue-100/70">새봄약국 · dongwon@example.com</span>
                   </div>
                 </div>

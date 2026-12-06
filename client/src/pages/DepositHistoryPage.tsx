@@ -33,12 +33,12 @@ interface PaymentRecord {
 }
 
 const mockData: PaymentRecord[] = [
-  { no: 6, orderNo: "0402C8255749", paymentDate: "2026-04-04 09:52", tradeName: "김희진_009007_서울테스트약국", paymentAmount: 1465178, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
-  { no: 5, orderNo: "0402C8254303", paymentDate: "2026-04-03 09:07", tradeName: "김희진_009007_서울테스트약국", paymentAmount: 7000000, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
-  { no: 4, orderNo: "", paymentDate: "2026-04-02 20:00", tradeName: "김희진_009007_서울테스트약국", paymentAmount: 15265660, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "한도소진" },
-  { no: 3, orderNo: "", paymentDate: "2026-04-02 14:25", tradeName: "김희진_009007_서울테스트약국", paymentAmount: 70450823, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "전화문의요망" },
-  { no: 2, orderNo: "", paymentDate: "2026-04-01 14:15", tradeName: "김희진_009007_서울테스트약국", paymentAmount: 4750000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "카드번호 오류" },
-  { no: 1, orderNo: "", paymentDate: "2026-04-01 13:20", tradeName: "김희진_009007_서울테스트약국", paymentAmount: 3000000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "유효기간 오류" },
+  { no: 6, orderNo: "0402C8255749", paymentDate: "2026-04-04 09:52", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 1465178, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
+  { no: 5, orderNo: "0402C8254303", paymentDate: "2026-04-03 09:07", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 7000000, paymentMethod: "일반카드", cardCompany: "비씨카드", status: "정상" },
+  { no: 4, orderNo: "", paymentDate: "2026-04-02 20:00", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 15265660, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "한도소진" },
+  { no: 3, orderNo: "", paymentDate: "2026-04-02 14:25", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 70450823, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "전화문의요망" },
+  { no: 2, orderNo: "", paymentDate: "2026-04-01 14:15", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 4750000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "카드번호 오류" },
+  { no: 1, orderNo: "", paymentDate: "2026-04-01 13:20", tradeName: "OOO_009007_서울테스트약국", paymentAmount: 3000000, paymentMethod: "일반카드", cardCompany: "", status: "결제오류", statusDetail: "유효기간 오류" },
 ];
 
 export default function DepositHistoryPage() {

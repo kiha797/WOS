@@ -129,9 +129,13 @@ main [data-slot="select-trigger"]:focus-visible {
   box-shadow: 0 0 0 3px hsl(var(--wos-accent) / 0.12);
 }
 
-main button:not([data-slot="sidebar-menu-button"]):not([data-slot="sidebar-menu-sub-button"]) {
+main button:not([data-slot="sidebar-menu-button"]):not([data-slot="sidebar-menu-sub-button"]):not([role="checkbox"]) {
   border-radius: 0.5rem;
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+main button[role="checkbox"] {
+  border-radius: 3px;
 }
 
 [data-slot="sidebar-container"] {

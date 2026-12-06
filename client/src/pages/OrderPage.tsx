@@ -685,8 +685,8 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <Table>
               <TableHeader className="bg-[#f7f7f7] sticky top-0">
                 <TableRow className="h-[34px]">
-                  <TableHead className="h-[34px] py-1 w-[43px] text-center">
-                    <Checkbox className="h-3 w-3" data-testid="checkbox-cart-all" />
+                  <TableHead className="h-[34px] py-1 px-2 w-[43px] text-center">
+                    <Checkbox className="mx-auto block h-4 w-4 rounded-[3px]" data-testid="checkbox-cart-all" />
                   </TableHead>
                   <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold min-w-[255px]">품목 및 규격</TableHead>
                   <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold w-[128px]">제약회사</TableHead>
@@ -706,9 +706,9 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                 ) : (
                   mainCart.map((item) => (
                     <TableRow key={item.id} className="h-[38px]">
-                      <TableCell className="py-0.5 px-2 w-6 text-center">
+                      <TableCell className="py-0.5 px-2 w-[43px] text-center">
                         <Checkbox
-                          className="h-3 w-3"
+                          className="mx-auto block h-4 w-4 rounded-[3px]"
                           checked={cartChecked.has(item.id)}
                           onCheckedChange={(checked) => {
                             setCartChecked(prev => {

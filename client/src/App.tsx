@@ -207,7 +207,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                 className="flex items-center gap-1.5 h-8 px-2 max-[400px]:gap-1 max-[400px]:px-1 rounded border border-white/50 bg-black/20 hover:bg-black/30 transition-colors"
                 data-testid="button-company-select"
               >
-                <span className="text-[13px] max-[400px]:text-[11px] font-semibold text-white">주문회사 이동</span>
+                <span className="text-[14px] max-[400px]:text-[11px] font-bold text-white">{isHome ? "주문회사 이동" : selectedCompany}</span>
                 <ChevronDown className="h-3 w-3 text-white shrink-0" />
               </button>
             </DropdownMenuTrigger>
@@ -249,70 +249,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
               })}
             </DropdownMenuContent>
           </DropdownMenu>
-          <div
-            role="status"
-            aria-live="polite"
-            className="flex items-center gap-1 text-[11px] leading-tight text-white/90 max-sm:text-[9px] lg:gap-1.5 lg:text-[12px]"
-            data-testid="text-ordering-company"
-          >
-            <ShoppingCart aria-hidden="true" className="h-3 w-3 shrink-0 lg:h-3.5 lg:w-3.5" />
-            {isHome ? (
-              <span>주문할 회사를 선택하세요</span>
-            ) : (
-              <span>
-                <span className="font-semibold text-white text-[14px]">{selectedCompany}</span>
-                <span className="max-sm:block sm:before:content-['_']">현재 주문중</span>
-              </span>
-            )}
-          </div>
-          </div>
-
-        </div>
-
-        {/* Centered company brand, independent of the width of either control group. */}
-        {!isHome && <button
-          type="button"
-          onClick={() => openLogoEditor(selectedCompany, "header")}
-          aria-label={`${selectedCompany} 헤더 로고 편집`}
-          title="클릭하여 헤더용 흰색 PNG 로고 업로드"
-          className="absolute left-1/2 top-1/2 z-10 flex h-12 w-[120px] -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-visible px-1.5 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white max-sm:w-[96px] max-[380px]:w-[76px]"
-        >
-          {currentHeaderLogo
-            ? <img src={currentHeaderLogo} alt={`${selectedCompany} 헤더 로고`} className="max-h-10 max-w-full scale-[1.4] object-contain" />
-            : <span className="truncate text-center text-sm font-semibold text-white max-[380px]:text-xs">{selectedMeta.logoLabel}</span>}
-        </button>}
-        {editingLogo && (
-          <CompanyLogoEditor
-            company={editingLogo.company}
-            variant={editingLogo.variant}
-            standardFallback={COMPANY_META[editingLogo.company].logoImg}
-            headerFallback={COMPANY_META[editingLogo.company].headerLogoImg}
-            brandColor={COMPANY_META[editingLogo.company].hex}
-            open
-            onOpenChange={(open) => { if (!open) setEditingLogo(null); }}
-          />
-        )}
-
-        <div className="flex-1" />
-
-        {/* RIGHT */}
-        <div className={`flex items-center gap-1 max-[380px]:gap-0 shrink-0 ${isHome ? "max-md:ml-auto max-md:justify-end" : ""}`}>
-
-          {isHome ? (
-            footerItems.filter((item) => item.external).map((item) => (
-              <a
-                key={item.title}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-white/35 bg-white/10 px-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-                data-testid={`header-link-${item.title}`}
-              >
-                <item.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                <span>{item.title}</span>
-              </a>
-            ))
-          ) : (
+          {!isHome && (
             <Popover>
               <PopoverTrigger asChild>
                 <button
@@ -320,7 +257,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                   data-testid="button-contact"
                 >
                   <Phone className="h-3 w-3 text-white" />
-                  <span className="text-[11px] text-white font-medium">담당자</span>
+                  <span className="text-[13px] text-white font-medium">담당자</span>
                   <ChevronDown className="h-2.5 w-2.5 text-white" />
                 </button>
               </PopoverTrigger>
@@ -367,6 +304,72 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                 </div>
               </PopoverContent>
             </Popover>
+          )}
+          {isHome && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-1 text-[11px] leading-tight text-white/90 max-sm:text-[9px] lg:gap-1.5 lg:text-[12px]"
+            data-testid="text-ordering-company"
+          >
+            <ShoppingCart aria-hidden="true" className="h-3 w-3 shrink-0 lg:h-3.5 lg:w-3.5" />
+            {isHome ? (
+              <span>주문할 회사를 선택하세요</span>
+            ) : (
+              <span>
+                <span className="font-semibold text-white text-[14px]">{selectedCompany}</span>
+                <span className="max-sm:block sm:before:content-['_']">현재 주문중</span>
+              </span>
+            )}
+          </div>
+          )}
+          </div>
+
+        </div>
+
+        {/* Centered company brand, independent of the width of either control group. */}
+        {!isHome && <button
+          type="button"
+          onClick={() => openLogoEditor(selectedCompany, "header")}
+          aria-label={`${selectedCompany} 헤더 로고 편집`}
+          title="클릭하여 헤더용 흰색 PNG 로고 업로드"
+          className="absolute left-1/2 top-1/2 z-10 flex h-12 w-[120px] -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-visible px-1.5 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white max-sm:w-[96px] max-[380px]:w-[76px]"
+        >
+          {currentHeaderLogo
+            ? <img src={currentHeaderLogo} alt={`${selectedCompany} 헤더 로고`} className="max-h-10 max-w-full scale-[1.4] object-contain" />
+            : <span className="truncate text-center text-sm font-semibold text-white max-[380px]:text-xs">{selectedMeta.logoLabel}</span>}
+        </button>}
+        {editingLogo && (
+          <CompanyLogoEditor
+            company={editingLogo.company}
+            variant={editingLogo.variant}
+            standardFallback={COMPANY_META[editingLogo.company].logoImg}
+            headerFallback={COMPANY_META[editingLogo.company].headerLogoImg}
+            brandColor={COMPANY_META[editingLogo.company].hex}
+            open
+            onOpenChange={(open) => { if (!open) setEditingLogo(null); }}
+          />
+        )}
+
+        <div className="flex-1" />
+
+        {/* RIGHT */}
+        <div className={`flex items-center gap-1 max-[380px]:gap-0 shrink-0 ${isHome ? "max-md:ml-auto max-md:justify-end" : ""}`}>
+
+          {(
+            footerItems.filter((item) => item.external).map((item) => (
+              <a
+                key={item.title}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-white/35 bg-white/10 px-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                data-testid={`header-link-${item.title}`}
+              >
+                <item.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                <span>{item.title}</span>
+              </a>
+            ))
           )}
 
           {/* Cart */}

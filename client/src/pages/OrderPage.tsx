@@ -45,6 +45,17 @@ import { StockChip } from "@/components/StockChip";
 import { substitutes, type Substitute } from "@/lib/order-demo";
 
 const mockProducts = [
+  { id: "a1", code: "661900010", badges: ["전문", "비급여"], name: "가나릴정50mg", packaging: "100정(병)", manufacturer: "영풍제약", price: 10800, stock: 26, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", returnInfo: "반품불가", std: "8806619000125", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a2", code: "658600010", badges: ["전문", "급여"], name: "가나모티정5mg", packaging: "500정(병)", manufacturer: "이연제약", price: 51500, stock: 5, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a3", code: "658600010", badges: ["전문", "급여"], name: "가나모티정5mg", packaging: "30정(병)", manufacturer: "이연제약", price: 3090, stock: 24, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a4", code: "644900310", badges: ["전문", "급여"], name: "가나칸정50mg", packaging: "100정(병)", manufacturer: "JW중외제", price: 10500, stock: 90, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a5", code: "644900310", badges: ["전문", "급여"], name: "가나칸정50mg", packaging: "100정(PTP)", manufacturer: "JW중외제", price: 10500, stock: 45, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a6", code: "644900310", badges: ["전문", "급여"], name: "가나칸정50mg", packaging: "500정(병)", manufacturer: "JW중외제", price: 52500, stock: 34, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a7", code: "644900310", badges: ["전문", "급여"], name: "가나칸정50mg", packaging: "1,000정(병)", manufacturer: "JW중외제", price: 105000, stock: 114, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a8", code: "650300010", badges: ["전문", "급여"], name: "가나티란정5mg", packaging: "30정(병)", manufacturer: "진양제약", price: 3090, stock: 38, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a9", code: "052700060", badges: ["전문", "급여"], name: "가나프리드정", packaging: "30정(병)", manufacturer: "크리스탈생", price: 3240, stock: 12, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a10", code: "052700060", badges: ["전문", "급여"], name: "가나프리드정", packaging: "500정(병)", manufacturer: "크리스탈생", price: 54000, stock: 19, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
+  { id: "a11", code: "644206410", badges: ["전문", "급여"], name: "가나플럭스정40/1100mg", packaging: "30정(병)", manufacturer: "애보트", price: 29550, stock: 51, quantity: "", returned: "단가", discount: "반품", history: "이력", favorite: false, returnStatus: "", std: "-", upper: "0", form: "-", ingCode: "-", cls: "-", note: "" },
   { 
     id: "1", 
     code: "", 
@@ -174,38 +185,6 @@ const mockProducts = [
     favorite: false,
     returnStatus: ""
   },
-  { 
-    id: "9", 
-    code: "", 
-    badges: ["일반", "비급여"],
-    name: "가나칸정50MG(급여산제)", 
-    packaging: "100정(병)", 
-    manufacturer: "제이더블유중외제약", 
-    price: 103000, 
-    stock: 0, 
-    quantity: "",
-    returned: "단가",
-    discount: "품절",
-    history: "이력",
-    favorite: false,
-    returnStatus: ""
-  },
-  { 
-    id: "10", 
-    code: "", 
-    badges: ["전문", "비급여"],
-    name: "가나칸정50MG(급여산제)", 
-    packaging: "100정(병)", 
-    manufacturer: "제이더블유중외제약", 
-    price: 103000, 
-    stock: 0, 
-    quantity: "",
-    returned: "단가",
-    discount: "품절",
-    history: "이력",
-    favorite: false,
-    returnStatus: ""
-  },
 ];
 
 const mockCartItems: any[] = [];
@@ -272,7 +251,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
   const [leftMonth, setLeftMonth] = useState(new Date(today.getFullYear(), today.getMonth() - 1, 1));
   const [rightMonth, setRightMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [historyViewMode, setHistoryViewMode] = useState<"date" | "manufacture">("date");
-  const [historyPeriod, setHistoryPeriod] = useState<"thisMonth" | "lastMonth" | "6months" | "1year" | "2years">("6months");
+  const [historyPeriod, setHistoryPeriod] = useState<"thisMonth" | "lastMonth" | "6months" | "1year" | "2years">("thisMonth");
   
   const [isFrequentOrderOpen, setIsFrequentOrderOpen] = useState(false);
   const [frequentCart, setFrequentCart] = useState<any[]>([]);
@@ -280,7 +259,13 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
   const [frequentCartTab, setFrequentCartTab] = useState("all");
   const [frequentHistoryPeriod, setFrequentHistoryPeriod] = useState("6months");
   const [selectedFrequentProduct, setSelectedFrequentProduct] = useState<any>(mockFrequentProducts[0]);
-  const [mainCart, setMainCart] = useState<any[]>([]);
+  const [mainCart, setMainCart] = useState<any[]>([
+    { id: "c1", name: "미드론정2.5mg / 100정(병)", manufacturer: "명문제약", packaging: "100정(병)", price: 10700, stock: 50, qty: 1 },
+    { id: "c2", name: "노바스크정5mg / 30정(PTP)", manufacturer: "화이자", packaging: "30정(PTP)", price: 10890, stock: 50, qty: 1 },
+    { id: "c3", name: "아마릴멕스서방정2/500mg / 30정(병)", manufacturer: "한독", packaging: "30정(병)", price: 8700, stock: 50, qty: 1 },
+    { id: "c4", name: "가나릴정50mg / 100정(병)", manufacturer: "영풍제약", packaging: "100정(병)", price: 10800, stock: 26, qty: 1 },
+    { id: "c5", name: "아달라트오로스정30 / 70정(PTP)", manufacturer: "바이엘코", packaging: "70정(PTP)", price: 25410, stock: 50, qty: 10 },
+  ]);
   const [cartChecked, setCartChecked] = useState<Set<string>>(new Set());
   const [isReturnInfoOpen, setIsReturnInfoOpen] = useState(false);
   const [returnInfoProduct, setReturnInfoProduct] = useState<any>(null);
@@ -455,64 +440,50 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         {/* 제품품목 */}
         <Card className="rounded-xl flex flex-col overflow-hidden flex-1 bg-[#ffffff]">
         <CardHeader className="pb-2 pt-3 px-3 border-b flex flex-row items-center justify-between space-y-0 gap-2">
-          <CardTitle className="text-[18px] font-extrabold">제품품목<span className="text-[10px] font-normal text-gray-500 ml-1.5">총 {mockProducts.length} 개 상품</span></CardTitle>
+          <CardTitle className="text-[18px] font-extrabold">제품품목<span className="text-[13px] font-normal text-gray-600 ml-2">총 <b className="font-bold text-gray-900">{mockProducts.length}</b> 개 상품</span></CardTitle>
           {favoriteLoadState === "error" && (
             <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => void loadFavorites()}>
               즐겨찾기 다시 불러오기
             </Button>
           )}
-          <div className="flex items-center gap-1">
-            <Button variant="outline" size="sm" className="h-7 px-3 text-xs" data-testid="button-recent-order">
+          <div className="flex items-center gap-1.5">
+            <Button variant="outline" size="sm" className="h-8 px-3 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-recent-order">
               최근주문
             </Button>
-            <Button variant="outline" size="sm" className="h-7 px-3 text-xs" data-testid="button-favorites">
+            <Button variant="outline" size="sm" className="h-8 px-3 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-favorites">
               관심
             </Button>
-            <Button variant="outline" size="sm" className="h-7 px-3 text-xs" data-testid="button-special-price">
+            <Button variant="outline" size="sm" className="h-8 px-3 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-special-price">
               특가
             </Button>
-            <Button variant="outline" size="sm" className="h-7 px-3 text-xs" data-testid="button-price-reduction">
+            <Button variant="outline" size="sm" className="h-8 px-3 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-price-reduction">
               약가인하
             </Button>
-            <Button variant="outline" size="sm" className="h-7 px-3 text-xs" data-testid="button-smart-wos">
+            <Button variant="outline" size="sm" className="h-8 px-3 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-smart-wos">
               스마트WOS
             </Button>
-            <Button size="sm" className="h-7 px-3 text-xs text-white hover-elevate" data-testid="button-frequent-order" onClick={() => setIsFrequentOrderOpen(true)} style={{ backgroundColor: selectedColor || "#ef4444" }}>다빈도주문</Button>
+            <Button size="sm" className="h-8 px-3 text-[14px] font-medium rounded-sm text-white hover-elevate" data-testid="button-frequent-order" onClick={() => setIsFrequentOrderOpen(true)} style={{ backgroundColor: selectedColor || "#ef4444" }}>다빈도주문</Button>
           </div>
         </CardHeader>
         
         {/* 필터 영역 */}
-        <div className="p-3 border-b bg-gray-50">
-          <div className="flex items-center gap-2">
-            <Select defaultValue="all">
-              <SelectTrigger className="h-9 w-24 text-sm" data-testid="select-category">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">전체</SelectItem>
-                <SelectItem value="category">분류</SelectItem>
-              </SelectContent>
-            </Select>
-            
-            <Input 
+        <div className="px-3 pt-3 pb-2">
+          <div className="flex items-center gap-2 rounded border border-gray-200 p-2.5">
+            <Input
               placeholder="품목명/보험코드 입력"
-              className="h-9 text-sm flex-1 min-w-0"
+              className="h-9 text-[15px] flex-1 min-w-0 rounded-sm"
               data-testid="input-product-name"
             />
-            
-            <Input 
-              placeholder="제약사명 입력"
-              className="h-9 text-sm w-40 shrink-0"
+            <Input
+              placeholder="제조사"
+              className="h-9 text-[15px] w-40 shrink-0 rounded-sm"
               data-testid="input-manufacturer"
             />
-            
-            <div className="flex items-center gap-2 ml-auto shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <Checkbox id="soldout" className="h-4 w-4" data-testid="checkbox-soldout" />
-              <span className="text-sm whitespace-nowrap">품절제외</span>
+              <label htmlFor="soldout" className="text-[14px] whitespace-nowrap">품절제외</label>
             </div>
-            
-            <Button className="h-9 px-6 text-sm bg-blue-600 hover:bg-blue-700 shrink-0" data-testid="button-search">
-              <Search className="h-4 w-4 mr-1" />
+            <Button className="h-9 px-6 text-[15px] font-bold rounded-sm text-white shrink-0 hover-elevate" style={{ backgroundColor: selectedColor || "#d90000" }} data-testid="button-search">
               검색
             </Button>
           </div>
@@ -521,37 +492,37 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         {/* 제품 목록 테이블 */}
         <div className="overflow-auto flex-1">
         <Table>
-            <TableHeader className="sticky top-0 bg-gray-50 z-10">
-              <TableRow className="h-9 border-b">
+            <TableHeader className="sticky top-0 bg-white z-10">
+              <TableRow className="h-10 border-b-0">
                 <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[90px]">보험코드</TableHead>
-                <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[90px]">제약사</TableHead>
-                <TableHead className="h-9 py-1 font-semibold text-foreground text-[14px] w-[295px]">품목</TableHead>
+                <TableHead className="h-9 py-1 text-center font-bold text-foreground text-[14px] w-[90px] whitespace-nowrap">제약사 <span className="text-[10px] text-gray-700">▲</span></TableHead>
+                <TableHead className="h-9 py-1 font-bold text-foreground text-[14px] w-[295px] whitespace-nowrap">품목 <span className="text-[10px] text-gray-700">▲</span></TableHead>
                 <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[90px]">규격</TableHead>
-                <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[72px]">단가</TableHead>
+                <TableHead className="h-9 py-1 text-center font-bold text-foreground text-[14px] w-[72px] whitespace-nowrap">단가 <span className="text-[10px] text-gray-700">▲</span></TableHead>
                 <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[52px]">재고</TableHead>
                 <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[65px]">수량</TableHead>
                 <TableHead className="h-9 py-1 text-center font-semibold text-foreground text-[14px] w-[24px] pl-[10px] pr-[10px] whitespace-nowrap">반품</TableHead>
-                <TableHead className="h-9 py-1 text-right font-semibold text-foreground text-[14px] whitespace-nowrap w-[60px] pl-[4px] pr-[20px]">비고</TableHead>
+                <TableHead className="h-9 py-1 text-right font-semibold text-foreground text-[14px] whitespace-nowrap w-[60px] pl-[4px] pr-[20px]"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {mockProducts.map((product, idx) => (
                 <TableRow 
                   key={product.id} 
-                  className={`h-9 cursor-pointer hover:bg-blue-50 border-b ${selectedProduct?.id === product.id ? 'bg-blue-100' : idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
+                  className={`h-[52px] cursor-pointer hover:bg-[#ececec] border-b ${selectedProduct?.id === product.id ? 'bg-[#e4e4e4]' : idx % 2 === 0 ? 'bg-white' : 'bg-[#f7f7f7]'}`}
                   onClick={() => setSelectedProduct(product)}
                   data-testid={`row-product-${product.id}`}
                 >
-                  <TableCell className="py-0.5 px-2 text-center text-[12px]">
+                  <TableCell className="py-0.5 px-2 text-center text-[13px] text-gray-700">
                     {product.code || '-'}
                   </TableCell>
-                  <TableCell className="py-0.5 px-2 text-left text-[14px] whitespace-nowrap">{product.manufacturer}</TableCell>
+                  <TableCell className="py-0.5 px-2 text-left text-[14px] whitespace-nowrap text-gray-700">{product.manufacturer}</TableCell>
                   <TableCell className="py-0.5 px-2 text-[16px]">
                     <div className="flex items-center gap-1">
-                      <span className="ml-0.5 text-[14px]">{product.name}</span>
+                      <span className="ml-0.5 text-[15px] font-bold">{product.name}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="py-0.5 px-2 text-left text-[14px]">{product.packaging}</TableCell>
+                  <TableCell className="py-0.5 px-2 text-center text-[14px] text-gray-700">{product.packaging}</TableCell>
                   <TableCell className="py-0.5 px-2 text-right text-[14px]">
                     {product.discount === "2,100" ? (
                       <span className="text-black-600 font-semibold">2,100</span>
@@ -576,7 +547,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                           }}
                           onFocus={() => setFocusedQuantityId(product.id)}
                           onBlur={() => setFocusedQuantityId(null)}
-                          className="h-6 w-16 text-xs text-center pr-5"
+                          className="h-8 w-16 text-sm text-center pr-5 rounded-sm"
                           data-testid={`input-quantity-${product.id}`}
                         />
                         <div
@@ -639,7 +610,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                     <div className="flex items-center justify-end gap-1">
                       {product.stock > 0 && (
                         <button
-                          className="h-6 w-6 border border-gray-300 rounded flex items-center justify-center hover:border-red-400"
+                          className="h-8 w-8 border border-gray-300 rounded flex items-center justify-center hover:border-red-400"
                           onClick={(e) => {
                             e.stopPropagation();
                             addToCart(product);
@@ -659,7 +630,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                             e.stopPropagation();
                             void toggleProductFavorite(product.id);
                           }}
-                          className="h-6 w-6 border border-gray-300 rounded flex items-center justify-center hover:border-red-400 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="h-8 w-8 border border-gray-300 rounded flex items-center justify-center hover:border-red-400 disabled:cursor-not-allowed disabled:opacity-50"
                           data-testid={`button-favorite-${product.id}`}
                         >
                           <Heart
@@ -703,8 +674,8 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             </div>
             <Button
               size="sm"
-              variant="outline"
-              className="h-8 px-3 text-[14px]"
+              className="h-8 px-3 text-[14px] rounded-sm text-white hover-elevate"
+              style={{ backgroundColor: selectedColor || "#d90000" }}
               onClick={(e) => e.stopPropagation()}
               data-testid="button-delete-selected"
             >
@@ -810,13 +781,13 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
           </CardContent>
 
           {/* 하단 바: 공지 텍스트(좌) + 주문메모 + 주문하기(우) */}
-          <div className="border-t px-2 py-1.5 flex items-center gap-2">
+          <div className="border-t px-2.5 py-2.5 flex items-center gap-2">
             {/* 주문 품목수 / 금액 영역 */}
             <div className="flex items-center gap-1 flex-1 min-w-0 overflow-hidden" data-testid="text-order-summary">
               <span className="text-[13px] text-gray-700 shrink-0">총 주문 품목</span>
               <span className="text-[13px] font-bold text-gray-900 shrink-0" data-testid="text-order-count">{mainCart.length}</span>
               <span className="text-[13px] text-gray-700 shrink-0">건</span>
-              <span className="text-[22px] font-extrabold text-red-500 ml-1 shrink-0 tabular-nums" data-testid="text-order-total">{cartTotal.toLocaleString()}</span>
+              <span className="text-[26px] font-extrabold text-[#d90000] ml-1 shrink-0 tabular-nums" data-testid="text-order-total">{cartTotal.toLocaleString()}</span>
               <span className="text-[13px] text-gray-700 shrink-0">원</span>
             </div>
             {/* 주문메모 + 주문하기 */}
@@ -832,7 +803,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                 />
                 <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[12px] text-gray-400 pointer-events-none">50/50</span>
               </div>
-              <Button className="h-10 px-6 text-base font-bold bg-red-500 hover:bg-red-600 rounded" data-testid="button-order-submit">
+              <Button className="h-11 px-7 text-lg font-bold text-white rounded hover-elevate" style={{ backgroundColor: selectedColor || "#d90000" }} data-testid="button-order-submit">
                 주문하기 &gt;
               </Button>
             </div>
@@ -845,91 +816,99 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         <Card className="rounded-sm flex flex-col overflow-hidden flex-1 min-h-0 font-semibold text-[16px] bg-[#ffffff]" style={{ borderColor: '#ededed', borderWidth: '2px' }}>
           <CardHeader className="pb-2 pt-2 px-3 border-b flex flex-row items-center justify-between space-y-0 gap-2">
             <div className="flex items-center gap-2">
-              <Link2 className="h-4 w-4 text-blue-500" />
               <CardTitle className="text-[18px] font-extrabold">제품정보</CardTitle>
             </div>
             <div className="flex gap-1.5">
-              <Button size="sm" className="h-4 px-2 text-[12px] text-white hover-elevate" data-testid="button-same-ingredient" style={{ backgroundColor: selectedColor || "#3b82f6" }}>
-                동일성분
-              </Button>
-              <Button size="sm" className="h-4 px-2 text-[12px] hover-elevate text-[#3b82f6] bg-[#ffffff] border border-primary-border border-t-[#0000001a] border-r-[#0000001a] border-b-[#0000001a] border-l-[#0000001a]" data-testid="button-same-efficacy">
-                동일효능
-              </Button>
-              <Button size="sm" variant="outline" className="h-4 px-2 border-blue-500 text-blue-500 hover:bg-blue-50 text-[12px]" data-testid="button-same-name">주문문의</Button>
+              <Button size="sm" variant="outline" className="h-8 px-2.5 rounded-sm border-gray-300 text-[14px] font-medium" data-testid="button-same-ingredient">동일성분</Button>
+              <Button size="sm" variant="outline" className="h-8 px-2.5 rounded-sm border-gray-300 text-[14px] font-medium" data-testid="button-same-efficacy">동일효능</Button>
+              <Button size="sm" variant="outline" className="h-8 px-2.5 rounded-sm border-gray-300 text-[14px] font-medium" data-testid="button-same-name">주문문의</Button>
             </div>
           </CardHeader>
-          <div className="px-3 py-2 border-b">
-            <div className="flex items-center gap-3 rounded border border-gray-200 bg-white px-2.5 py-2">
-              <div className="min-w-0 flex-1">
-                {selectedProduct && (
-                  <div className="truncate text-left font-medium text-gray-500 text-[14px]">
-                    {selectedProduct.manufacturer}
-                  </div>
-                )}
-                <div className="mt-1 break-words text-left font-extrabold text-[#3d3d3d] text-[18px]">
-                  {selectedProduct ? selectedProduct.name : "품목 및 규격"}
-                </div>
+          <div className="px-3 py-3 border-b">
+            <div className="flex items-center justify-center gap-2 rounded border border-gray-200 bg-white px-2.5 py-3">
+              <div className="break-words text-center font-extrabold text-[#3d3d3d] text-[18px]">
+                {selectedProduct ? selectedProduct.name : "품목 및 규격"}
               </div>
-              <div className="flex w-[116px] shrink-0 flex-col gap-1">
-                {selectedProduct?.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => setIsDrugImageOpen(true)}
-                    aria-label={`${selectedProduct.name} 약품 이미지 크게 보기`}
-                    data-testid="button-drug-image-preview"
-                    className="group relative h-[72px] w-full overflow-hidden rounded border border-gray-200 bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    <img
-                      src={selectedProduct.imageUrl}
-                      alt={`${selectedProduct.name} 약품 이미지`}
-                      className="h-full w-full object-contain p-1"
-                    />
-                    <span className="absolute right-1 top-1 rounded bg-white/90 p-0.5 text-gray-600 opacity-0 transition-opacity group-hover:opacity-100">
-                      <ZoomIn className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
-                ) : (
-                  <div
-                    aria-label="약품 이미지 없음"
-                    className="flex h-[72px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-gray-300 bg-gray-50 text-[12px] font-medium text-gray-400"
-                  >
-                    <ImageOff className="h-4 w-4" />
-                    이미지 없음
-                  </div>
-                )}
-                <div className="flex items-center justify-center gap-1">
-                  <button
-                    type="button"
-                    disabled={!selectedProduct}
-                    onClick={() => setIsDrugDetailsOpen(true)}
-                    data-testid="button-drug-details"
-                    className="h-5 w-fit self-center rounded border border-blue-200 bg-white px-2 py-0 text-[12px] font-medium leading-none text-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:text-gray-400"
-                  >
-                    상세보기
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={isSelectedProductFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가"}
-                    aria-pressed={isSelectedProductFavorite}
-                    title={isSelectedProductFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가"}
-                    disabled={!selectedProduct || favoriteLoadState !== "ready" || pendingFavoriteIds.has(selectedProduct?.id)}
-                    onClick={() => selectedProduct && void toggleProductFavorite(selectedProduct.id)}
-                    data-testid="button-selected-product-favorite"
-                    className={`flex h-6 w-6 items-center justify-center rounded border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:cursor-not-allowed disabled:opacity-50 ${
-                      isSelectedProductFavorite
-                        ? "border-red-300 bg-red-50 text-red-500"
-                        : "border-gray-300 bg-white text-gray-500 hover:border-red-300 hover:text-red-500"
-                    }`}
-                  >
-                    <Heart className={`h-3.5 w-3.5 ${isSelectedProductFavorite ? "fill-red-500 text-red-500" : ""}`} />
-                  </button>
-                </div>
-              </div>
+              <button
+                type="button"
+                aria-label={isSelectedProductFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가"}
+                aria-pressed={isSelectedProductFavorite}
+                title={isSelectedProductFavorite ? "즐겨찾기 해제" : "즐겨찾기 추가"}
+                disabled={!selectedProduct || favoriteLoadState !== "ready" || pendingFavoriteIds.has(selectedProduct?.id)}
+                onClick={() => selectedProduct && void toggleProductFavorite(selectedProduct.id)}
+                data-testid="button-selected-product-favorite"
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:cursor-not-allowed disabled:opacity-50 ${
+                  isSelectedProductFavorite
+                    ? "border-red-300 bg-red-50 text-red-500"
+                    : "border-gray-300 bg-white text-gray-500 hover:border-red-300 hover:text-red-500"
+                }`}
+              >
+                <Heart className={`h-4 w-4 ${isSelectedProductFavorite ? "fill-red-500 text-red-500" : ""}`} />
+              </button>
             </div>
           </div>
           <CardContent className="p-0 overflow-auto flex-1 flex flex-col">
             {selectedProduct ? (
               <>
+              <table className="w-full text-[14px] border-collapse">
+                <tbody>
+                  {/* 제품비고 행 - 상단 테두리 없음 */}
+                  <tr className="border-b border-[#e0e0e0]">
+                    <td className="text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] w-[72px] whitespace-nowrap bg-[#ffffff00]">제품비고</td>
+                    <td className="px-2.5 py-2.5 text-blue-600 font-medium" colSpan={3}>{selectedProduct.note ?? "본제품은[생산중지생산미정]입니다"}</td>
+                  </tr>
+                  {/* 보험코드 / 규격구분 행 */}
+                  <tr className="border-b border-[#e0e0e0]">
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">보험코드</td>
+                    <td className="px-2.5 py-2.5 border-r border-[#e0e0e0]">{selectedProduct.code || '658600010'}</td>
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">규격구분</td>
+                    <td className="px-2.5 py-2.5">
+                      <div className="flex items-center gap-1">
+                        <span>{selectedProduct.packaging}</span>
+                        <Badge variant="outline" className="h-4 px-1 rounded inline-flex items-center justify-center border-blue-500 text-blue-600 bg-blue-50 text-[12px]">전문</Badge>
+                        <Badge variant="outline" className="h-4 px-1 rounded inline-flex items-center justify-center border-green-500 text-green-600 bg-green-50 text-[12px]">급여</Badge>
+                      </div>
+                    </td>
+                  </tr>
+                  {/* 주문단가 / 상위포장 행 */}
+                  <tr className="border-b border-[#e0e0e0]">
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">주문단가</td>
+                    <td className="px-2.5 py-2.5 border-r border-[#e0e0e0]">{selectedProduct.price?.toLocaleString() || '3,090'}원</td>
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">상위포장</td>
+                    <td className="px-2.5 py-2.5">{selectedProduct.upper ?? "10"}</td>
+                  </tr>
+                  {/* 재고수량 / 표준코드 행 */}
+                  <tr className="border-b border-[#e0e0e0]">
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">재고수량</td>
+                    <td className="px-2.5 py-2.5 border-r border-[#e0e0e0]">{selectedProduct.stock || '9'}</td>
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">표준코드</td>
+                    <td className="px-2.5 py-2.5">{selectedProduct.std ?? "8800570013934"}</td>
+                  </tr>
+                  {/* 제형구분 / 성분코드 행 */}
+                  <tr className="border-b border-[#e0e0e0]">
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">제형구분</td>
+                    <td className="px-2.5 py-2.5 border-r border-[#e0e0e0]">{selectedProduct.form ?? "내복제"}</td>
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">성분코드</td>
+                    <td className="px-2.5 py-2.5">{selectedProduct.ingCode ?? "179001ATB"}</td>
+                  </tr>
+                  {/* 성분분류 행 */}
+                  <tr className="border-b border-[#e0e0e0]">
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">성분분류</td>
+                    <td className="px-2.5 py-2.5" colSpan={3}>{selectedProduct.cls ?? "239 - 기타의 소화기관용약"}</td>
+                  </tr>
+                  {/* 반품 행 */}
+                  <tr className="border-t border-[#e0e0e0]">
+                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2.5 py-2.5 border-r border-[#e0e0e0] whitespace-nowrap">반품정보</td>
+                    <td className="px-2.5 py-2.5" colSpan={3}>
+                      {selectedProduct.returnInfo || selectedProduct.returnStatus === "불가" || selectedProduct.returnStatus === "조건" || selectedProduct.returnStatus === "제한" ? (
+                        <span className="text-[13px] font-medium text-[#fa0000]" data-testid="text-return-policy">반품불가</span>
+                      ) : (
+                        <span className="text-[13px] text-gray-400">-</span>
+                      )}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
               {(substitutes[selectedProduct.id] ?? []).length > 0 && selectedProduct.stock < 10 && (
                 <div className="m-2 rounded-md border border-blue-200 bg-blue-50/60 p-2.5" data-testid="panel-substitutes">
                   <div className="flex items-center justify-between gap-2">
@@ -956,65 +935,6 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                   <p className="mt-1.5 text-[12px] font-normal leading-snug text-gray-600">대체 가능 여부와 처방 확인은 약사님이 판단합니다. 시스템이 자동으로 바꾸지 않습니다.</p>
                 </div>
               )}
-              <table className="w-full text-[14px] border-collapse">
-                <tbody>
-                  {/* 제품비고 행 - 상단 테두리 없음 */}
-                  <tr className="border-b border-[#e0e0e0]">
-                    <td className="text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] w-[72px] whitespace-nowrap bg-[#ffffff00]">제품비고</td>
-                    <td className="px-2 py-1.5 text-blue-600 font-medium" colSpan={3}>본제품은[생산중지생산미정]입니다</td>
-                  </tr>
-                  {/* 보험코드 / 규격구분 행 */}
-                  <tr className="border-b border-[#e0e0e0]">
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">보험코드</td>
-                    <td className="px-2 py-1.5 border-r border-[#e0e0e0]">{selectedProduct.code || '658600010'}</td>
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">규격구분</td>
-                    <td className="px-2 py-1.5">
-                      <div className="flex items-center gap-1">
-                        <span>{selectedProduct.packaging}</span>
-                        <Badge variant="outline" className="h-4 px-1 rounded inline-flex items-center justify-center border-blue-500 text-blue-600 bg-blue-50 text-[12px]">전문</Badge>
-                        <Badge variant="outline" className="h-4 px-1 rounded inline-flex items-center justify-center border-green-500 text-green-600 bg-green-50 text-[12px]">급여</Badge>
-                      </div>
-                    </td>
-                  </tr>
-                  {/* 주문단가 / 상위포장 행 */}
-                  <tr className="border-b border-[#e0e0e0]">
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">주문단가</td>
-                    <td className="px-2 py-1.5 border-r border-[#e0e0e0]">{selectedProduct.price?.toLocaleString() || '3,090'}</td>
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">상위포장</td>
-                    <td className="px-2 py-1.5">10</td>
-                  </tr>
-                  {/* 재고수량 / 표준코드 행 */}
-                  <tr className="border-b border-[#e0e0e0]">
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">재고수량</td>
-                    <td className="px-2 py-1.5 border-r border-[#e0e0e0]">{selectedProduct.stock || '9'}</td>
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">표준코드</td>
-                    <td className="px-2 py-1.5">8800570013934</td>
-                  </tr>
-                  {/* 제형구분 / 성분코드 행 */}
-                  <tr className="border-b border-[#e0e0e0]">
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">제형구분</td>
-                    <td className="px-2 py-1.5 border-r border-[#e0e0e0]">내복제</td>
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">성분코드</td>
-                    <td className="px-2 py-1.5">179001ATB</td>
-                  </tr>
-                  {/* 성분분류 행 */}
-                  <tr className="border-b border-[#e0e0e0]">
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">성분분류</td>
-                    <td className="px-2 py-1.5" colSpan={3}>239 - 기타의 소화기관용약</td>
-                  </tr>
-                  {/* 반품 행 */}
-                  <tr className="border-t border-[#e0e0e0]">
-                    <td className="bg-[#f0f0f0] text-gray-600 font-medium px-2 py-1.5 border-r border-[#e0e0e0] whitespace-nowrap">반품정보</td>
-                    <td className="px-2 py-1.5" colSpan={3}>
-                      {selectedProduct.returnStatus === "불가" || selectedProduct.returnStatus === "조건" || selectedProduct.returnStatus === "제한" ? (
-                        <span className="text-[13px] font-medium text-[#fa0000]" data-testid="text-return-policy">반품불가</span>
-                      ) : (
-                        <span className="text-[13px] text-gray-400">-</span>
-                      )}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
               </>
             ) : (
               <div className="flex items-center justify-center h-full text-sm text-muted-foreground">
@@ -1053,33 +973,33 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <div className="flex items-center gap-1 shrink-0">
               <div className="flex items-center border rounded overflow-hidden shrink-0">
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("thisMonth")}
                   data-testid="button-history-this-month"
                 >
                   당월
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("lastMonth")}
                   data-testid="button-history-last-month"
                 >3개월</button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("6months")}
                   data-testid="button-history-6months"
                 >
                   6개월
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("1year")}
                   data-testid="button-history-1year"
                 >
                   1년
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-[#d90000] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("2years")}
                   data-testid="button-history-2years"
                 >더보기</button>
@@ -1098,14 +1018,14 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {[
+                {(historyPeriod === "thisMonth" ? [] : [
                   { date: "2026-01-16", unitPrice: 521400, qty: 1, detail: { purchaseDate: "2026.01.16", productName: "리트모놈SR서방캡셀225mg 50C 한국에보트", qty: 1, expiryDate: "2028.03.31", lotNo: "1250370" } },
                   { date: "2026-01-15", unitPrice: 521400, qty: 4, detail: { purchaseDate: "2026.01.15", productName: "리트모놈SR서방캡셀225mg 50C 한국에보트", qty: 4, expiryDate: "2028.01.20", lotNo: "1250210" } },
                   { date: "2026-01-07", unitPrice: 521400, qty: 2, detail: { purchaseDate: "2026.01.07", productName: "리트모놈SR서방캡셀225mg 50C 한국에보트", qty: 2, expiryDate: "2027.09.15", lotNo: "1240891" } },
                   { date: "2025-12-29", unitPrice: 521400, qty: 1, detail: { purchaseDate: "2025.12.29", productName: "리트모놈SR서방캡셀225mg 50C 한국에보트", qty: 1, expiryDate: "2027.06.20", lotNo: "1240512" } },
                   { date: "2025-12-18", unitPrice: 521400, qty: 1, detail: { purchaseDate: "2025.12.18", productName: "리트모놈SR서방캡셀225mg 50C 한국에보트", qty: 1, expiryDate: "2027.05.10", lotNo: "1240330" } },
                   { date: "2025-12-12", unitPrice: 521400, qty: 1, detail: { purchaseDate: "2025.12.12", productName: "리트모놈SR서방캡셀225mg 50C 한국에보트", qty: 1, expiryDate: "2027.02.28", lotNo: "1240102" } },
-                ].map((row, idx) => (
+                ]).map((row, idx) => (
                   <TableRow key={idx} className="h-7 hover:bg-gray-50">
                     <TableCell className="py-0.5 px-2 text-center text-[12px] font-medium">{row.date}</TableCell>
                     <TableCell className="py-0.5 px-2 text-right text-[12px] font-medium">{row.unitPrice.toLocaleString()}</TableCell>
@@ -1122,6 +1042,9 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                     </TableCell>
                   </TableRow>
                 ))}
+                {historyPeriod === "thisMonth" && (
+                  <TableRow><TableCell colSpan={5} className="py-3 text-center text-[14px] text-gray-700">최근 주문내역이 없습니다.</TableCell></TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>

@@ -32,6 +32,10 @@ export interface Substitute {
 
 // 제품 id → 동일성분 대체 후보 (참고용. 대체 가능 여부는 약사가 판단)
 export const substitutes: Record<string, Substitute[]> = {
+  a2: [
+    { id: "sa2-1", name: "가나모틴정5mg(예시)", manufacturer: "○○제약", packaging: "500정(병)", price: 49800, stock: 60 },
+    { id: "sa2-2", name: "모티나정5mg(예시)", manufacturer: "△△제약", packaging: "500정(병)", price: 50200, stock: 7 },
+  ],
   "1": [
     { id: "s1-1", name: "가나요정(예시)", manufacturer: "○○제약", packaging: "30정(병)", price: 2980, stock: 120 },
     { id: "s1-2", name: "가나요캡슐(예시)", manufacturer: "△△제약", packaging: "30캡슐", price: 3150, stock: 6 },

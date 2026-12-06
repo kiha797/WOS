@@ -29,9 +29,7 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Link, useLocation } from "wouter";
 
-import ___WOS__________ from "@assets/유팜몰WOS_배너영역- 복사본.jpg";
 
-import ___WOS____________1_ from "@assets/유팜몰WOS_배너영역- 복사본 (1).jpg";
 
 const menuItems = [
   {
@@ -107,7 +105,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                           </SidebarMenuButton>
                         </CollapsibleTrigger>
                         <CollapsibleContent className="group-data-[collapsible=icon]:hidden">
-                          <SidebarMenuSub className="ml-0 border-l-0 px-0 gap-0.5">
+                          <SidebarMenuSub className="ml-0 border-l-0 px-0 gap-0 bg-[#f3f3f3] py-1.5 mx-0">
                             {item.items.map((subItem) => {
                               const isSubActive = location === subItem.url;
                               return (
@@ -116,7 +114,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                                     asChild 
                                     isActive={isSubActive}
                                     data-testid={`sidebar-submenu-${subItem.title}`}
-                                    className="h-9 pl-12 pr-3 py-2 text-[14px]"
+                                    className="h-10 pl-14 pr-3 py-2 text-[15px]"
                                   >
                                     <Link href={subItem.url}>
                                       <span>{subItem.title}</span>
@@ -175,7 +173,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
       </SidebarContent>
       <SidebarFooter className="mt-auto p-0">
         <SidebarSeparator />
-        <SidebarMenu className="flex w-full min-w-0 flex-col gap-0.5 py-2 px-2 text-[13px]">
+        <SidebarMenu className="flex w-full min-w-0 flex-col gap-0 py-2 px-2 text-[13px] text-gray-600">
           {footerItems.map((item) => {
             const isActive = !item.external && location === item.url;
             return (
@@ -204,21 +202,6 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
           })}
         </SidebarMenu>
 
-        {/* Banner area – 공지사항/유팜몰 아래 맨 하단, 아이콘 모드 시 숨김 */}
-        <div className="flex flex-col gap-0 border-t border-sidebar-border group-data-[collapsible=icon]:hidden">
-          <a
-            href="#"
-            data-testid="sidebar-banner-1"
-            className="block w-full overflow-hidden transition-opacity hover:opacity-90"
-          >
-            <img
-              src={___WOS____________1_}
-              alt="이달의 특가 브레이닝캡슐"
-              className="w-full object-cover"
-              style={{ display: "block", maxHeight: "90px" }}
-            />
-          </a>
-        </div>
       </SidebarFooter>
     </Sidebar>
   );

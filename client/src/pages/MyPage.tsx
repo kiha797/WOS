@@ -144,7 +144,7 @@ export default function MyPage() {
                 <button
                   key={k}
                   onClick={() => setActiveTab(k)}
-                  className={`h-[53px] rounded-full border px-[24px] text-[16px] ${activeTab === k ? "border-[#3a3a3a] bg-[#3a3a3a] font-semibold text-white" : "border-[#ddd] bg-white text-[#666] hover:bg-[#fafafa]"}`}
+                  className={`h-[53px] rounded-full border px-[24px] text-[16px] ${activeTab === k ? "border-[#d90000] bg-[#d90000] font-semibold text-white" : "border-[#ddd] bg-white text-[#666] hover:bg-[#fafafa]"}`}
                   data-testid={`button-tab-${k}`}
                 >
                   {label}
@@ -189,7 +189,7 @@ export default function MyPage() {
                       />
                     </TableCell>
                     <TableCell className="text-center">
-                      <Button size="sm" className="h-[30px] bg-[#3a3a3a] px-3 text-[13px] hover:bg-[#222222]" onClick={() => setLocation("/order")} data-testid={`button-order-${i}`}>주문하기</Button>
+                      <Button size="sm" className="h-[30px] bg-[#d90000] px-3 text-[13px] hover:bg-[#b80000]" onClick={() => setLocation("/order")} data-testid={`button-order-${i}`}>주문하기</Button>
                     </TableCell>
                   </TableRow>
                 ))}

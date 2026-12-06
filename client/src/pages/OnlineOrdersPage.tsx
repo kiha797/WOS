@@ -20,7 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Search, Download, Printer, Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Download, Printer, Calendar as CalendarIcon, ChevronLeft, ChevronRight, AlertTriangle } from "lucide-react";
 
 interface OrderItem {
   orderDate: string;
@@ -73,8 +73,8 @@ export default function OnlineOrdersPage() {
   const [activeTab, setActiveTab] = useState<"list" | "cancel">("list");
   const [activePeriod, setActivePeriod] = useState("전월");
   const today = new Date();
-  const [startDate, setStartDate] = useState<Date>(startOfMonth(subMonths(today, 1)));
-  const [endDate, setEndDate] = useState<Date>(endOfMonth(subMonths(today, 1)));
+  const [startDate, setStartDate] = useState<Date>(subYears(today, 1));
+  const [endDate, setEndDate] = useState<Date>(today);
 
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [tempStartDate, setTempStartDate] = useState<Date | undefined>(startOfMonth(subMonths(today, 1)));
@@ -169,98 +169,50 @@ export default function OnlineOrdersPage() {
   return (
     <div className="wos-page h-full overflow-auto bg-white">
       <div className="p-[10px]">
-        <h1 className="text-[21px] font-semibold mb-[10px]" data-testid="text-page-title">주문내역 조회</h1>
-
-        <div className="border-b-2 border-[#3a3a3a] mb-[10px]">
-          <div className="flex">
-            <button
-              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "list" ? "bg-[#3a3a3a] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
-              onClick={() => setActiveTab("list")}
-              data-testid="tab-order-list"
-            >
-              주문목록
-            </button>
-            <button
-              className={`h-[35px] px-8 text-[14px] font-semibold rounded-t ${activeTab === "cancel" ? "bg-[#3a3a3a] text-white" : "bg-[#f5f5f5] text-[#666]"}`}
-              onClick={() => setActiveTab("cancel")}
-              data-testid="tab-order-cancel"
-            >
-              주문취소 내역
-            </button>
-          </div>
+        <div className="mb-[10px] flex items-baseline gap-3 border-b border-[#eee] pb-1">
+          <h1 className="text-[21px] font-semibold text-[#222]" data-testid="text-page-title">온라인 주문내역</h1>
+          <span className="text-[13px] text-[#999]">최근 12개월 이내 고객님께서 온라인을 통해 주문하신 내역을 확인하실 수 있습니다.</span>
         </div>
 
-        <div className="flex items-center gap-2 mb-[10px] flex-wrap border border-[#e9e9e9] bg-[#f9fafb] rounded-lg px-3 py-2.5">
-          <div className="flex items-center border rounded overflow-hidden shrink-0">
-            {["당월", "전월", "3개월", "6개월", "1년", "2년", "3년"].map((label, idx) => (
-              <button
-                key={label}
-                className={`h-[30px] px-3 text-[14px] whitespace-nowrap ${idx < 6 ? "border-r" : ""} ${activePeriod === label ? "bg-[#3a3a3a] text-white font-semibold" : "bg-white text-gray-700 hover:bg-gray-50"}`}
-                onClick={() => handlePeriodClick(label)}
-                data-testid={`button-period-${label}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center border rounded h-[30px] bg-white">
-            <button
-              className="px-2 h-full hover:bg-gray-50 text-gray-500"
-              onClick={() => navigateDates("prev")}
-              data-testid="button-date-prev"
-            >
-              <ChevronLeft className="h-4 w-4" />
+        <div className="mb-[10px] flex flex-wrap items-center gap-3 rounded border border-[#e9e9e9] bg-[#f9fafb] px-[11px] py-[7.7px]">
+          <span className="text-[14px] font-medium text-[#666]">조회기간</span>
+          <div className="flex h-[30px] items-center rounded border border-[#d9dde3] bg-white">
+            <button className="h-[28px] w-[32px] text-[#64748b] hover:bg-[#f5f5f5]" onClick={() => navigateDates("prev")} aria-label="이전 기간" data-testid="button-date-prev">
+              <ChevronLeft className="mx-auto h-4 w-4" />
             </button>
-            <button
-              className="flex items-center gap-2 px-3 text-sm hover:bg-gray-50 whitespace-nowrap"
-              onClick={handleOpenCalendar}
-              data-testid="button-open-calendar"
-            >
+            <button className="flex h-[28px] min-w-[203px] items-center justify-between gap-2 px-[10px] text-[13px] font-semibold text-[#222] hover:bg-[#fafafa]" onClick={handleOpenCalendar} data-testid="button-open-calendar">
               <span>{format(startDate, "yyyy.MM.dd.")} ~ {format(endDate, "yyyy.MM.dd.")}</span>
-              <CalendarIcon className="h-4 w-4 text-gray-400" />
+              <CalendarIcon className="h-4 w-4 text-[#888]" />
             </button>
-            <button
-              className="px-2 h-full hover:bg-gray-50 text-gray-500 border-l"
-              onClick={() => navigateDates("next")}
-              data-testid="button-date-next"
-            >
-              <ChevronRight className="h-4 w-4" />
+            <button className="h-[28px] w-[32px] text-[#64748b] hover:bg-[#f5f5f5]" onClick={() => navigateDates("next")} aria-label="다음 기간" data-testid="button-date-next">
+              <ChevronRight className="mx-auto h-4 w-4" />
             </button>
           </div>
-
-          <Select defaultValue="order">
-            <SelectTrigger className="h-[30px] w-20 text-sm bg-white" data-testid="select-order-type">
+          <span className="mx-1 h-5 w-px bg-[#ddd]" />
+          <span className="text-[14px] font-medium text-[#666]">주문상태</span>
+          <Select defaultValue="all">
+            <SelectTrigger className="h-[32px] w-[130px] bg-white text-[14px] text-[#333]" data-testid="select-order-status">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="order">주문</SelectItem>
+              <SelectItem value="all">전체</SelectItem>
+              <SelectItem value="wait">승인대기</SelectItem>
+              <SelectItem value="ing">승인중</SelectItem>
+              <SelectItem value="done">승인완료</SelectItem>
+              <SelectItem value="partial">승인완료(부분승인)</SelectItem>
+              <SelectItem value="cancel">주문취소</SelectItem>
+              <SelectItem value="approveCancel">승인취소</SelectItem>
             </SelectContent>
           </Select>
-
-          <div className="flex items-center gap-1">
-            <span className="text-sm text-gray-600">전표구분</span>
-            <Select defaultValue="normal">
-              <SelectTrigger className="h-[30px] w-20 text-sm bg-white" data-testid="select-slip-type">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="normal">정상</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <Input
-            placeholder="제품명을 입력하세요"
-            className="h-[30px] w-52 text-sm bg-white"
-            data-testid="input-product-search"
-          />
-
-          <Button className="h-[27px] px-4 bg-[#3a3a3a] hover:bg-[#222222] text-[13px]" data-testid="button-search">
-            <Search className="h-4 w-4 mr-1" />
+          <Button className="h-[27px] min-h-0 w-[44px] rounded bg-[#d90000] px-0 text-[13px] font-medium hover:bg-[#b80000]" data-testid="button-search">
             검색
           </Button>
         </div>
+
+        <p className="mb-[10px] flex items-center gap-2 text-[14px] text-[#444]" data-testid="text-cancel-notice">
+          <AlertTriangle className="h-[18px] w-[18px] shrink-0 text-[#d9534f]" aria-hidden="true" />
+          주문취소를 원하실 경우, 도매담당영업사원에게 문의주시기 바랍니다.
+        </p>
 
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-[17px] font-semibold" data-testid="text-section-title">주문 목록</h2>

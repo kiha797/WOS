@@ -96,24 +96,24 @@ export default function DepositHistoryPage() {
           <span className="text-[13px] text-[#999]">결제내역을 조회할 수 있습니다.</span>
         </div>
 
-        <div className="mb-[10px] flex flex-wrap items-center gap-3 rounded-lg border border-[#eee] bg-[#f9fafb] px-[17px] py-[10px]">
-          <span className="text-[15px] text-[#555]">조회기간</span>
-          <div className="flex h-[46px] items-center rounded border border-[#e0e0e0] bg-white">
-            <button className="h-full w-[48px] border-r border-[#e0e0e0] text-[#666] hover:bg-[#f5f5f5]" onClick={() => move(-1)} aria-label="이전 기간" data-testid="button-date-prev">
+        <div className="mb-[10px] flex flex-wrap items-center gap-3 rounded border border-[#e9e9e9] bg-[#f9fafb] px-[11px] py-[7.7px]">
+          <span className="text-[14px] font-medium text-[#666]">조회기간</span>
+          <div className="flex h-[30px] items-center rounded border border-[#d9dde3] bg-white">
+            <button className="h-[28px] w-[32px] text-[#64748b] hover:bg-[#f5f5f5]" onClick={() => move(-1)} aria-label="이전 기간" data-testid="button-date-prev">
               <ChevronLeft className="mx-auto h-4 w-4" />
             </button>
-            <button className="flex h-full items-center gap-3 px-4 text-[15px] hover:bg-[#fafafa]" onClick={() => setCalOpen(true)} data-testid="button-open-calendar">
+            <button className="flex h-[28px] min-w-[203px] items-center justify-between gap-2 px-[10px] text-[13px] font-semibold text-[#222] hover:bg-[#fafafa]" onClick={() => setCalOpen(true)} data-testid="button-open-calendar">
               <span>{startDate.replace(/-/g, ".")}. ~ {endDate.replace(/-/g, ".")}.</span>
               <CalendarIcon className="h-4 w-4 text-[#888]" />
             </button>
-            <button className="h-full w-[48px] border-l border-[#e0e0e0] text-[#666] hover:bg-[#f5f5f5]" onClick={() => move(1)} aria-label="다음 기간" data-testid="button-date-next">
+            <button className="h-[28px] w-[32px] text-[#64748b] hover:bg-[#f5f5f5]" onClick={() => move(1)} aria-label="다음 기간" data-testid="button-date-next">
               <ChevronRight className="mx-auto h-4 w-4" />
             </button>
           </div>
-          <span className="mx-1 h-6 w-px bg-[#ddd]" />
-          <span className="text-[15px] text-[#555]">기간선택</span>
+          <span className="mx-1 h-5 w-px bg-[#ddd]" />
+          <span className="text-[14px] font-medium text-[#666]">기간선택</span>
           <Select value={periodSelect} onValueChange={handlePeriodChange}>
-            <SelectTrigger className="h-[46px] w-[181px] bg-white text-[15px]" data-testid="select-period">
+            <SelectTrigger className="h-[32px] w-[130px] bg-white text-[14px] text-[#333]" data-testid="select-period">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -123,7 +123,7 @@ export default function DepositHistoryPage() {
               <SelectItem value="3개월">3개월</SelectItem>
             </SelectContent>
           </Select>
-          <Button className="h-[40px] bg-[#3a3a3a] px-4 text-[14px] font-semibold hover:bg-[#222222]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
+          <Button className="h-[27px] min-h-0 w-[44px] rounded bg-[#d90000] px-0 text-[13px] font-medium hover:bg-[#b80000]" onClick={() => apply(startDate, endDate)} data-testid="button-search">
             검색
           </Button>
         </div>
@@ -133,13 +133,13 @@ export default function DepositHistoryPage() {
             <TableHeader>
               <TableRow className="bg-[#f7f7f7] hover:bg-[#f7f7f7]">
                 {["번호", "주문번호", "결제일자", "거래명", "결제금액", "결제수단", "결제사명", "결제상태"].map((h) => (
-                  <TableHead key={h} className="h-[52px] text-center text-[15px] font-bold text-[#222]">{h}</TableHead>
+                  <TableHead key={h} className="h-[35px] text-center text-[14px] font-bold text-[#222]">{h}</TableHead>
                 ))}
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.map((row) => (
-                <TableRow key={row.no} className="h-[50px] hover:bg-[#fafafa]" data-testid={`row-payment-${row.no}`}>
+                <TableRow key={row.no} className="h-[40px] hover:bg-[#fafafa]" data-testid={`row-payment-${row.no}`}>
                   <TableCell className="text-center text-[14px] text-[#555]">{row.no}</TableCell>
                   <TableCell className="text-center text-[14px]">{row.orderNo || "-"}</TableCell>
                   <TableCell className="whitespace-nowrap text-center text-[14px]">{row.paymentDate}</TableCell>
@@ -161,9 +161,9 @@ export default function DepositHistoryPage() {
               ))}
               {data.length === 0 && (
                 <TableRow className="h-[57px] bg-[#f9fafb] hover:bg-[#f9fafb]">
-                  <TableCell colSpan={8} className="text-center text-[15px] italic text-[#888]" data-testid="text-empty">
+                  <TableCell colSpan={8} className="text-center text-[14px] italic text-[#888]" data-testid="text-empty">
                     결제 내역이 없습니다.
-                    <button className="ml-3 not-italic text-[#3a3a3a] underline" onClick={() => handlePeriodChange("3개월")}>최근 3개월 보기</button>
+                    <button className="ml-3 not-italic text-[#d90000] underline" onClick={() => handlePeriodChange("3개월")}>최근 3개월 보기</button>
                   </TableCell>
                 </TableRow>
               )}
@@ -180,10 +180,10 @@ export default function DepositHistoryPage() {
         />
 
         <div className="flex items-center justify-center gap-1 py-[14px]">
-          <Button variant="outline" size="icon" className="h-[46px] w-[48px]" disabled aria-label="이전 쪽" data-testid="button-prev-page">
+          <Button variant="outline" size="icon" className="h-[36px] w-[40px]" disabled aria-label="이전 쪽" data-testid="button-prev-page">
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <Button variant="outline" size="icon" className="h-[46px] w-[48px]" disabled aria-label="다음 쪽" data-testid="button-next-page">
+          <Button variant="outline" size="icon" className="h-[36px] w-[40px]" disabled aria-label="다음 쪽" data-testid="button-next-page">
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>

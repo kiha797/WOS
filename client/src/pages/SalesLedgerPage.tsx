@@ -265,7 +265,7 @@ export default function SalesLedgerPage() {
       </button>
     </div>
   );
-  const redBtn = "h-[27px] w-[44px] px-0 rounded text-[13px] font-bold text-white bg-[#3a3a3a] hover:bg-[#222222]";
+  const redBtn = "h-[27px] w-[44px] px-0 rounded text-[13px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]";
 
   return (
     <div className="wos-page h-full overflow-auto p-4">

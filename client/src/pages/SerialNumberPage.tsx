@@ -601,7 +601,7 @@ export default function SerialNumberPage() {
                 data-testid="input-product-query"
               />
             </div>
-            <Button className="h-[27px] w-[44px] px-0 rounded text-[13px] font-bold text-white bg-[#3a3a3a] hover:bg-[#222222]" onClick={() => setAppliedKeyword(searchKeyword)} data-testid="button-search">검색</Button>
+            <Button className="h-[27px] w-[44px] px-0 rounded text-[13px] font-bold text-white bg-[#d90000] hover:bg-[#b80000]" onClick={() => setAppliedKeyword(searchKeyword)} data-testid="button-search">검색</Button>
           </div>
 
           <Table className="mt-2 table-fixed w-full">

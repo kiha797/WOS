@@ -54,8 +54,8 @@ function MonthGrid({
                 other && "text-[#c9c9c9]",
                 !other && !edge && "text-[#333]",
                 inRange(d) && !edge && "bg-[#eaf2ff]",
-                edge && "bg-[#3a3a3a] font-bold text-white",
-                !edge && isSameDay(d, today) && "ring-1 ring-[#3a3a3a]/60",
+                edge && "bg-[#d90000] font-bold text-white",
+                !edge && isSameDay(d, today) && "ring-1 ring-[#d90000]/60",
               )}
               data-testid={`cal-day-${format(d, "yyyy-MM-dd")}`}
             >
@@ -156,7 +156,7 @@ export default function DateRangeDialog({ open, onOpenChange, start, end, onAppl
             <button
               disabled={!from || !to}
               onClick={() => { if (from && to) { onApply(from, to); onOpenChange(false); } }}
-              className="flex h-[38px] w-[130px] items-center justify-center gap-1 rounded bg-[#3a3a3a] text-[14px] font-semibold text-white hover:bg-[#222222] disabled:bg-[#b8bcc4]"
+              className="flex h-[38px] w-[130px] items-center justify-center gap-1 rounded bg-[#d90000] text-[14px] font-semibold text-white hover:bg-[#b80000] disabled:bg-[#e5b3b3]"
               data-testid="button-calendar-apply"
             >
               <Check className="h-4 w-4" /> 적용

@@ -132,9 +132,9 @@ function Router({
 const COMPANIES = COMPANY_NAMES;
 
 const COMPANY_META: Record<string, { color: string; hex: string; hexDark: string; initial: string; logoLabel: string; logoImg?: string; headerLogoImg?: string }> = {
-  "동원약품":     { color: "bg-[#B30000]",  hex: "#B30000", hexDark: "#800000", initial: "동", logoLabel: "동원약품",    logoImg: dongwonLogoImg, headerLogoImg: dongwonLogoWhiteImg },
+  "동원약품":     { color: "bg-[#D90000]",  hex: "#D90000", hexDark: "#A80000", initial: "동", logoLabel: "동원약품",    logoImg: dongwonLogoImg, headerLogoImg: dongwonLogoWhiteImg },
   "신덕약품":     { color: "bg-blue-600",   hex: "#2563eb", hexDark: "#1e40af", initial: "신", logoLabel: "신덕약품(주)", logoImg: sindukLogoImg },
-  "보덕메디팜":   { color: "bg-gray-800",   hex: "#222222", hexDark: "#111827", initial: "보", logoLabel: "보덕메디팜", logoImg: bodukLogoImg },
+  "보덕메디팜":   { color: "bg-gray-800",   hex: "#1f2937", hexDark: "#111827", initial: "보", logoLabel: "보덕메디팜", logoImg: bodukLogoImg },
   "아이팜코리아": { color: "bg-[#00B3B3]",  hex: "#00B3B3", hexDark: "#007a7a", initial: "아", logoLabel: "ipharmkorea", logoImg: ipharmLogoImg },
   "인천약품":     { color: "bg-orange-500", hex: "#f97316", hexDark: "#c2530d", initial: "인", logoLabel: "(주)인천약품", logoImg: incheonLogoImg },
   "신덕팜":       { color: "bg-purple-600", hex: "#9333ea", hexDark: "#6b21a8", initial: "신", logoLabel: "(주)신덕팜" },
@@ -357,7 +357,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
         <div className="flex-1" />
 
         {/* RIGHT */}
-        <div className={`flex items-center gap-1 max-[380px]:gap-0 shrink-0 ${isHome ? "max-md:ml-auto max-md:justify-end" : ""}`}>
+        <div className={`flex items-center gap-1 shrink-0 ${isHome ? "max-md:ml-auto max-md:justify-end" : ""}`}>
 
           {(
             footerItems.filter((item) => item.external).map((item) => (
@@ -366,10 +366,10 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-white/35 bg-white/10 px-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                className="inline-flex h-[30px] shrink-0 items-center gap-[5px] rounded-[5px] border border-white/45 bg-white/10 px-[11px] text-[12px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 data-testid={`header-link-${item.title}`}
               >
-                <item.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                <item.icon aria-hidden="true" className="h-[14px] w-[14px] shrink-0" />
                 <span>{item.title}</span>
               </a>
             ))
@@ -381,7 +381,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
               <Button
                 size="icon"
                 variant="ghost"
-                className="relative h-8 w-8 max-[380px]:h-7 max-[380px]:w-7 text-white hover:bg-white/15"
+                className="relative ml-[3px] h-[30px] min-h-0 w-[30px] rounded-full bg-white/[0.16] text-white hover:bg-white/25"
                 onClick={() => navigate("/")}
                 data-testid="button-cart"
               >
@@ -396,27 +396,20 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
             <TooltipContent side="bottom" className="text-xs">장바구니 {cartCount}개</TooltipContent>
           </Tooltip>
 
-          <div className="h-5 w-px bg-white/40 mx-1 max-sm:hidden" />
+          <div className="mx-[6px] h-[22px] w-px bg-white/[0.32] max-sm:hidden" />
 
           {/* User dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className="flex items-center gap-2 max-[380px]:gap-1 h-8 pl-1 pr-1.5 max-[380px]:pr-1 rounded-lg hover:bg-white/15 transition-colors group"
+                className="group flex h-[36px] items-center gap-1 rounded-md px-1 py-0.5 transition-colors hover:bg-white/15"
                 data-testid="button-user-menu"
               >
-                <Avatar className="h-6 w-6 max-[380px]:h-5 max-[380px]:w-5 shrink-0">
-                  <AvatarFallback
-                    className="text-[10px] font-bold text-gray-700 bg-white"
-                  >
-                    약
-                  </AvatarFallback>
-                </Avatar>
-                <div className="hidden sm:flex flex-col items-start leading-none gap-0.5">
-                  <span className="text-[12px] font-semibold text-white leading-none">OOO 약사</span>
-                  <span className="text-[10px] text-white/80 leading-none">새봄약국</span>
+                <div className="hidden sm:flex flex-col items-start">
+                  <span className="text-[14px] font-semibold leading-[18px] text-white">OOO 약사</span>
+                  <span className="text-[11px] font-semibold leading-[14px] text-white/80">새봄약국</span>
                 </div>
-                <ChevronDown className="h-3 w-3 max-[380px]:h-2.5 max-[380px]:w-2.5 text-white/80 group-hover:text-white transition-colors" />
+                <ChevronDown className="h-[14px] w-[14px] text-white/80 transition-colors group-hover:text-white" />
               </button>
             </DropdownMenuTrigger>
 

@@ -56,8 +56,8 @@ function TagBadge({ tag }: { tag: string }) {
   return null;
 }
 
-const TABLE = "[&_th]:h-[52px] [&_th]:bg-[#f7f7f7] [&_th]:text-[15px] [&_th]:font-bold [&_th]:text-[#222] [&_td]:text-[14px]";
-const BOX = "mb-[18px] rounded-xl bg-white px-[30px] pb-[28px] pt-[26px] shadow-[0_1px_4px_rgba(0,0,0,0.08)]";
+const TABLE = "[&_th]:h-[35px] [&_th]:bg-[#f5f5f5] [&_th]:text-[14px] [&_th]:font-bold [&_th]:text-[#222] [&_td]:text-[14px]";
+const BOX = "mb-[16px]";
 
 export default function MyPage() {
   const [, setLocation] = useLocation();
@@ -83,27 +83,27 @@ export default function MyPage() {
 
   return (
     <div className="wos-page h-full overflow-auto bg-[#f3f3f3] p-[10px]">
-      <div className="rounded-lg bg-white p-[18px] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+      <div className="rounded-lg bg-white p-[10px] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="mb-[10px] border-b border-[#eee] pb-1">
-          <h1 className="text-[26px] font-semibold text-[#222]" data-testid="text-page-title">내 거래현황</h1>
+          <h1 className="text-[21px] font-semibold text-[#222]" data-testid="text-page-title">내 거래현황</h1>
           <p className="sr-only" data-testid="text-welcome">새봄약국(OOO)님 환영합니다.</p>
         </div>
 
-        <div className="mb-[30px] grid grid-cols-4 gap-[22px]">
+        <div className="mb-[20px] grid grid-cols-4 gap-[16px]">
           {summary.map((c) => (
-            <div key={c.label} className="flex h-[118px] flex-col items-center justify-center rounded-xl border border-[#eee] bg-[#f9fafb] shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
-              <span className="text-[16px] text-[#333]">{c.label}</span>
-              <span className="mt-1 text-[#222]" data-testid={`text-${c.label}`}>
-                <b className="text-[28px] font-bold">{c.value.toLocaleString()}</b><span className="text-[16px]">원</span>
+            <div key={c.label} className="flex h-[79px] flex-col items-center justify-center gap-[2px] rounded-[10px] border border-[#eee] bg-[#f9fafb]">
+              <span className="rounded-[3.5px] bg-[#eceff3] px-[8px] py-[2px] text-[14px] font-bold leading-5 text-[#333]">{c.label}</span>
+              <span className="text-[#222]" data-testid={`text-${c.label}`}>
+                <b className="text-[21px] font-bold">{c.value.toLocaleString()}</b><span className="text-[14px]">원</span>
               </span>
             </div>
           ))}
         </div>
 
         <section className={BOX} data-testid="section-recent-orders">
-          <div className="mb-[24px] flex items-baseline justify-between">
-            <h2 className="text-[20px] font-semibold text-[#222]">최근 주문내역 <span className="text-[14px] font-normal text-[#999]">| 1주일</span></h2>
-            <button className="text-[14px] text-[#666] hover:underline" onClick={() => setLocation("/orders/online")} data-testid="button-order-more">더보기 &gt;</button>
+          <div className="mb-[10px] flex items-baseline justify-between">
+            <h2 className="text-[17px] font-semibold text-[#222]">최근 주문내역 <span className="text-[13px] font-normal text-[#999]">| 1주일</span></h2>
+            <button className="text-[13px] text-[#666] hover:underline" onClick={() => setLocation("/orders/online")} data-testid="button-order-more">더보기 &gt;</button>
           </div>
           <div className={`overflow-hidden border-b border-[#ddd] ${TABLE}`}>
             <Table>
@@ -118,7 +118,7 @@ export default function MyPage() {
               </TableHeader>
               <TableBody>
                 {recentOrders.map((o, i) => (
-                  <TableRow key={i} className="h-[64px]" data-testid={`row-order-${i}`}>
+                  <TableRow key={i} className="h-[79px]" data-testid={`row-order-${i}`}>
                     <TableCell className="text-center">
                       <div className="font-medium text-[#222]">{o.orderNo}</div>
                       <div className="text-[13px] text-[#999]">{o.orderDate}</div>
@@ -130,7 +130,7 @@ export default function MyPage() {
                   </TableRow>
                 ))}
                 {recentOrders.length === 0 && (
-                  <TableRow className="h-[118px] hover:bg-transparent"><TableCell colSpan={5} className="text-center text-[15px] text-[#999]">주문하신 내역이 없습니다.</TableCell></TableRow>
+                  <TableRow className="h-[79px] hover:bg-transparent"><TableCell colSpan={5} className="text-center text-[14px] text-[#999]">주문하신 내역이 없습니다.</TableCell></TableRow>
                 )}
               </TableBody>
             </Table>
@@ -138,33 +138,33 @@ export default function MyPage() {
         </section>
 
         <section className={BOX} data-testid="section-frequent">
-          <div className="mb-[24px] flex items-center justify-between">
+          <div className="mb-[10px] flex items-center justify-between">
             <div className="flex gap-2">
               {([["frequent", "다빈도 주문상품"], ["wishlist", "관심상품"]] as const).map(([k, label]) => (
                 <button
                   key={k}
                   onClick={() => setActiveTab(k)}
-                  className={`h-[53px] rounded-full border px-[24px] text-[16px] ${activeTab === k ? "border-[#d90000] bg-[#d90000] font-semibold text-white" : "border-[#ddd] bg-white text-[#666] hover:bg-[#fafafa]"}`}
+                  className={`h-[35px] rounded-full border px-[20px] text-[14px] ${activeTab === k ? "border-[#d90000] bg-[#d90000] font-semibold text-white" : "border-[#ddd] bg-white text-[#666] hover:bg-[#fafafa]"}`}
                   data-testid={`button-tab-${k}`}
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <button className="text-[14px] text-[#666] hover:underline" onClick={() => setLocation("/order")} data-testid="button-freq-more">더보기 &gt;</button>
+            <button className="text-[13px] text-[#666] hover:underline" onClick={() => setLocation("/order")} data-testid="button-freq-more">더보기 &gt;</button>
           </div>
           <div className={`overflow-hidden border-b border-[#ddd] ${TABLE}`}>
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-[#f7f7f7]">
                   {["제조사명", "상품명", "규격", "판매가", "재고", "총수량", "주문횟수", "평균수량", "주문수량", "비고"].map((h) => (
-                    <TableHead key={h} className="h-[52px] text-center">{h}</TableHead>
+                    <TableHead key={h} className="h-[35px] text-center">{h}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {list.map((p, i) => (
-                  <TableRow key={i} className="h-[56px]" data-testid={`row-freq-${i}`}>
+                  <TableRow key={i} className="h-[48px]" data-testid={`row-freq-${i}`}>
                     <TableCell className="text-center text-[#555]">{p.manufacturer}</TableCell>
                     <TableCell>
                       <div className="flex flex-wrap items-center justify-center gap-1">
@@ -195,7 +195,7 @@ export default function MyPage() {
                 ))}
                 {list.length === 0 && (
                   <TableRow className="h-[56px] hover:bg-transparent">
-                    <TableCell colSpan={10} className="text-center text-[15px] text-[#999]" data-testid="text-empty-products">
+                    <TableCell colSpan={10} className="text-center text-[14px] text-[#999]" data-testid="text-empty-products">
                       {activeTab === "frequent" ? "등록된 다빈도 주문상품이 없습니다." : "등록된 관심상품이 없습니다."}
                     </TableCell>
                   </TableRow>
@@ -206,7 +206,7 @@ export default function MyPage() {
         </section>
 
         <section className={BOX} data-testid="section-inquiry">
-          <h2 className="mb-[24px] text-[20px] font-semibold text-[#222]">나의 상담현황</h2>
+          <h2 className="mb-[10px] text-[17px] font-semibold text-[#222]">나의 상담현황</h2>
           <div className={`overflow-hidden border-b border-[#ddd] ${TABLE}`}>
             <Table>
               <TableHeader>
@@ -218,7 +218,7 @@ export default function MyPage() {
               </TableHeader>
               <TableBody>
                 {[["1:1문의", 0, 0], ["주문문의", 0, 0]].map(([k, w, d]) => (
-                  <TableRow key={k as string} className="h-[64px]">
+                  <TableRow key={k as string} className="h-[48px]">
                     <TableCell className="text-center">{k}</TableCell>
                     <TableCell className="text-center font-medium">{w}</TableCell>
                     <TableCell className="text-center font-medium">{d}</TableCell>

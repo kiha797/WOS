@@ -30,7 +30,7 @@ const won = (n: number) => n.toLocaleString() + "원";
 
 function SectionTitle({ icon: Icon, children }: { icon: typeof Wallet; children: string }) {
   return (
-    <div className="flex items-center gap-2 border-b-2 border-[#d90000] pb-3">
+    <div className="flex items-center gap-2 border-b-2 border-[#d90000] pb-2">
       <Icon className="h-[22px] w-[22px] text-[#d90000]" aria-hidden="true" />
       <h2 className="text-[19px] font-semibold text-[#222]">{children}</h2>
     </div>
@@ -39,8 +39,8 @@ function SectionTitle({ icon: Icon, children }: { icon: typeof Wallet; children:
 
 function FormRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center border-b border-[#eee] py-[13px] last:border-b-0">
-      <span className="w-[178px] shrink-0 pl-[2px] text-[15px] text-[#444]">{label}</span>
+    <div className="flex items-center border-b border-[#eee] h-[59px] last:border-b-0">
+      <span className="w-[140px] shrink-0 text-[15px] font-medium text-[#444]">{label}</span>
       <div className="flex items-center gap-2">{children}</div>
     </div>
   );
@@ -86,21 +86,21 @@ export default function BalancePaymentPage() {
     setYear("");
   };
 
-  const selectCls = "h-[46px] bg-white text-[15px]";
+  const selectCls = "h-[38px] bg-white text-[15px]";
 
   return (
     <div className="wos-page h-full overflow-auto bg-[#f3f3f3] p-[10px]">
-      <div className="rounded-lg bg-white p-[30px] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+      <div className="rounded-lg bg-white p-[25px] shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="mb-3 flex items-baseline gap-3 border-b border-[#eee] pb-2">
-          <h1 className="text-[26px] font-semibold text-[#222]" data-testid="text-page-title">온라인 결제</h1>
-          <span className="text-[14px] text-[#999]">거래하신 잔고 결제를 진행합니다.</span>
+          <h1 className="text-[21px] font-semibold text-[#222]" data-testid="text-page-title">온라인 결제</h1>
+          <span className="text-[13px] text-[#999]">거래하신 잔고 결제를 진행합니다.</span>
         </div>
 
         {/* 잔고금액 */}
-        <section className="rounded-xl border border-[#eee] px-[30px] pb-[30px] pt-[26px]" data-testid="section-balance">
+        <section className="rounded-xl border border-[#eee] px-[25px] pb-[25px] pt-[22px]" data-testid="section-balance">
           <SectionTitle icon={Wallet}>잔고금액</SectionTitle>
-          <div className="mt-[26px] overflow-hidden bg-[#f7f8fa]">
-            <div className="grid grid-cols-[235px_1fr_300px] border-b border-[#e3e3e3] bg-[#f7f8fa] py-[18px] text-center text-[15px] font-medium text-[#333]">
+          <div className="mt-[18px] overflow-hidden bg-[#f7f8fa]">
+            <div className="grid grid-cols-[1fr_2fr_1fr] border-b border-[#e3e3e3] bg-[#f7f8fa] h-[47px] items-center text-center text-[15px] font-semibold text-[#333]">
               <span>목록</span>
               <span>금액</span>
               <span>선택</span>
@@ -108,12 +108,12 @@ export default function BalancePaymentPage() {
             {balanceRows.map((row) => (
               <div
                 key={row.id}
-                className="grid cursor-pointer grid-cols-[235px_1fr_300px] items-center border-b border-[#e3e3e3] bg-white py-[18px] text-[15px] hover:bg-[#fcfcfc]"
+                className="grid cursor-pointer grid-cols-[1fr_2fr_1fr] items-center h-[48px] border-b border-[#e3e3e3] bg-white text-[15px] hover:bg-[#fcfcfc]"
                 onClick={() => pickRow(row.id, row.amount)}
                 data-testid={`row-balance-${row.id}`}
               >
                 <span className="bg-[#f7f8fa] py-[2px] text-center text-[#444]">{row.label}</span>
-                <span className="pr-[230px] text-right font-semibold text-[#222]">{won(row.amount)}</span>
+                <span className="pr-[33px] text-right font-semibold text-[#222]">{won(row.amount)}</span>
                 <span className="flex justify-center">
                   <input
                     type="radio"
@@ -127,9 +127,9 @@ export default function BalancePaymentPage() {
                 </span>
               </div>
             ))}
-            <div className="grid grid-cols-[235px_1fr_300px] items-center bg-white py-[14px] text-[15px]">
-              <span className="bg-[#f7f8fa] py-[16px] text-center font-semibold text-[#222]">결제금액</span>
-              <div className="flex items-center justify-end gap-2 pr-[230px]">
+            <div className="grid grid-cols-[1fr_2fr_1fr] items-center bg-white py-[6px] text-[15px]">
+              <span className="bg-[#f7f8fa] py-[8px] text-center font-semibold text-[#222]">결제금액</span>
+              <div className="flex items-center justify-end gap-2 pr-[33px]">
                 <Input
                   value={amountText}
                   onChange={(e) => {
@@ -138,7 +138,7 @@ export default function BalancePaymentPage() {
                   }}
                   placeholder="0"
                   inputMode="numeric"
-                  className={`h-[54px] w-[280px] rounded-lg bg-[#f7f8fa] text-right text-[17px] font-semibold ${over ? "border-[#d90000] text-[#d90000]" : "text-[#d90000]"}`}
+                  className={`h-[39px] w-[220px] rounded-md bg-[#f7f8fa] text-right text-[17px] font-semibold ${over ? "border-[#d90000] text-[#d90000]" : "text-[#d90000]"}`}
                   data-testid="input-payment-amount"
                 />
                 <span className="text-[15px]">원</span>
@@ -155,17 +155,17 @@ export default function BalancePaymentPage() {
         </section>
 
         {/* 결제 수단 선택 */}
-        <section className="mt-[30px] rounded-xl border border-[#eee] px-[30px] pb-[30px] pt-[26px]" data-testid="section-method">
+        <section className="mt-[24px] rounded-xl border border-[#eee] px-[25px] pb-[25px] pt-[22px]" data-testid="section-method">
           <SectionTitle icon={CreditCard}>결제 수단 선택</SectionTitle>
-          <div className="mt-[26px] flex border-b border-[#ddd]">
-            <span className="-mb-px rounded-t-lg border border-b-white border-[#ddd] bg-white px-8 py-[17px] text-[15px] font-semibold text-[#d90000]">
+          <div className="mt-[18px] flex border-b border-[#ddd]">
+            <span className="-mb-px block rounded-t-lg border border-b-white border-[#ddd] bg-white h-[49px] w-[172px] items-center justify-center text-center leading-[47px] text-[15px] font-semibold text-[#d90000]">
               신용카드(신용, 체크)
             </span>
           </div>
-          <div className="mt-[30px] rounded-xl border border-[#eee] bg-[#f9fafb] px-8 py-[18px]">
+          <div className="mt-[24px] rounded-lg border border-[#eee] bg-[#f9fafb] px-[24px] py-[10px]">
             <FormRow label="카드 선택">
               <Select value={card} onValueChange={setCard}>
-                <SelectTrigger className={`${selectCls} w-[255px]`} data-testid="select-card">
+                <SelectTrigger className={`${selectCls} w-[200px]`} data-testid="select-card">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -186,14 +186,14 @@ export default function BalancePaymentPage() {
                   maxLength={4}
                   autoComplete="off"
                   aria-label={`카드번호 ${i + 1}번째 4자리`}
-                  className="h-[46px] w-[76px] bg-white text-center text-[16px]"
+                  className="h-[38px] w-[60px] bg-white text-center text-[15px]"
                   data-testid={`input-card-number-${i + 1}`}
                 />
               ))}
             </FormRow>
             <FormRow label="유효기간 (월/년)">
               <Select value={month} onValueChange={setMonth}>
-                <SelectTrigger className={`${selectCls} w-[101px]`} data-testid="select-expiry-month">
+                <SelectTrigger className={`${selectCls} w-[80px]`} data-testid="select-expiry-month">
                   <SelectValue placeholder="월" />
                 </SelectTrigger>
                 <SelectContent>
@@ -204,7 +204,7 @@ export default function BalancePaymentPage() {
               </Select>
               <span className="px-1 text-[#666]">/</span>
               <Select value={year} onValueChange={setYear}>
-                <SelectTrigger className={`${selectCls} w-[101px]`} data-testid="select-expiry-year">
+                <SelectTrigger className={`${selectCls} w-[80px]`} data-testid="select-expiry-year">
                   <SelectValue placeholder="년" />
                 </SelectTrigger>
                 <SelectContent>
@@ -216,7 +216,7 @@ export default function BalancePaymentPage() {
             </FormRow>
             <FormRow label="할부개월">
               <Select value={installment} onValueChange={setInstallment}>
-                <SelectTrigger className={`${selectCls} w-[153px]`} data-testid="select-installment">
+                <SelectTrigger className={`${selectCls} w-[120px]`} data-testid="select-installment">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -234,7 +234,7 @@ export default function BalancePaymentPage() {
             <Button
               disabled={!canPay}
               onClick={() => setConfirmOpen(true)}
-              className="h-[50px] w-[155px] rounded-lg bg-[#d90000] text-[16px] font-semibold hover:bg-[#b80000] disabled:bg-[#e5b3b3]"
+              className="h-[50px] w-[155px] rounded-lg bg-[#d90000] text-[17px] font-semibold hover:bg-[#b80000] disabled:bg-[#e5b3b3]"
               data-testid="button-payment-submit"
             >
               결제하기

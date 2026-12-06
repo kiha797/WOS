@@ -403,7 +403,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                   <AvatarFallback
                     className="text-[10px] font-bold text-gray-700 bg-white"
                   >
-                    김
+                    약
                   </AvatarFallback>
                 </Avatar>
                 <div className="hidden sm:flex flex-col items-start leading-none gap-0.5">
@@ -423,7 +423,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                 <div className="flex items-center gap-3">
                   <Avatar className="h-10 w-10 shrink-0">
                     <AvatarFallback className="text-sm font-bold text-blue-700 bg-white">
-                      김
+                      약
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col">

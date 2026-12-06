@@ -41,6 +41,8 @@ import { Heart, Search, ChevronUp, ChevronDown, Calendar as CalendarIcon, Chevro
 import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, subDays, subWeeks, subMonths, startOfYear, endOfYear } from "date-fns";
 import { ko } from "date-fns/locale";
 import drugExampleImage from "@assets/image_1790562988645.png";
+import { StockChip } from "@/components/StockChip";
+import { substitutes, type Substitute } from "@/lib/order-demo";
 
 const mockProducts = [
   { 
@@ -437,6 +439,15 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
     setIsCalendarOpen(false);
   };
 
+  const addSubstituteToCart = (sub: Substitute) => {
+    setMainCart(prev => {
+      const existing = prev.find(item => item.id === sub.id);
+      if (existing) return prev.map(item => item.id === sub.id ? { ...item, qty: item.qty + 1 } : item);
+      return [...prev, { id: sub.id, name: sub.name, manufacturer: sub.manufacturer, packaging: sub.packaging, price: sub.price, stock: sub.stock, qty: 1 }];
+    });
+    toast({ title: "장바구니에 담았습니다.", description: `${sub.name} · 대체 가능 여부는 약사님이 확인해 주세요.` });
+  };
+
   return (
     <div className="wos-order-workspace h-full flex gap-3 p-3 overflow-hidden bg-[#e6e6e6]">
       {/* 왼쪽 영역: 제품목록 (상단) + 장바구니 (하단) */}
@@ -669,7 +680,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         <Card
           className="rounded-sm flex flex-col overflow-hidden shrink-0 bg-[#ffffff]"
           style={{
-            height: isCartExpanded ? `${cartExpandedHeight}px` : '280px',
+            height: isCartExpanded ? `${cartExpandedHeight}px` : mainCart.length === 0 ? '150px' : `${Math.min(300, 150 + mainCart.length * 38)}px`,
             transition: 'height 0.3s ease',
             borderColor: '#ededed',
             borderWidth: '2px',
@@ -693,7 +704,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <Button
               size="sm"
               variant="outline"
-              className="h-7 px-3 text-xs"
+              className="h-8 px-3 text-[14px]"
               onClick={(e) => e.stopPropagation()}
               data-testid="button-delete-selected"
             >
@@ -749,7 +760,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                         <div className="inline-flex items-center border rounded overflow-hidden">
                           <button
                             type="button"
-                            className="h-5 w-5 flex items-center justify-center text-gray-600 hover:bg-gray-100 border-r text-sm font-bold"
+                            className="h-7 w-7 flex items-center justify-center text-gray-600 hover:bg-gray-100 border-r text-base font-bold"
                             onClick={() => {
                               setMainCart(prev => prev.map(c =>
                                 c.id === item.id ? { ...c, qty: Math.max(1, c.qty - 1) } : c
@@ -767,7 +778,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                           </span>
                           <button
                             type="button"
-                            className="h-5 w-5 flex items-center justify-center text-gray-600 hover:bg-gray-100 border-l text-sm font-bold"
+                            className="h-7 w-7 flex items-center justify-center text-gray-600 hover:bg-gray-100 border-l text-base font-bold"
                             onClick={() => {
                               setMainCart(prev => prev.map(c =>
                                 c.id === item.id ? { ...c, qty: c.qty + 1 } : c
@@ -805,23 +816,23 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
               <span className="text-[13px] text-gray-700 shrink-0">총 주문 품목</span>
               <span className="text-[13px] font-bold text-gray-900 shrink-0" data-testid="text-order-count">{mainCart.length}</span>
               <span className="text-[13px] text-gray-700 shrink-0">건</span>
-              <span className="text-[15px] font-extrabold text-red-500 ml-1 shrink-0" data-testid="text-order-total">{cartTotal.toLocaleString()}</span>
+              <span className="text-[22px] font-extrabold text-red-500 ml-1 shrink-0 tabular-nums" data-testid="text-order-total">{cartTotal.toLocaleString()}</span>
               <span className="text-[13px] text-gray-700 shrink-0">원</span>
             </div>
             {/* 주문메모 + 주문하기 */}
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[11px] text-gray-500 shrink-0">주문 메모 :</span>
+              <span className="text-[12px] text-gray-500 shrink-0">주문 메모 :</span>
               <div className="relative">
                 <input
                   type="text"
-                  placeholder=""
+                  placeholder="주문 메모"
                   maxLength={50}
-                  className="h-7 w-48 text-xs border rounded px-2 pr-10 outline-none focus:ring-1 focus:ring-blue-300"
+                  className="h-9 w-48 text-[14px] border rounded px-2 pr-10 outline-none focus:ring-1 focus:ring-blue-300"
                   data-testid="input-order-memo"
                 />
-                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">50/50</span>
+                <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[12px] text-gray-400 pointer-events-none">50/50</span>
               </div>
-              <Button className="h-8 px-5 text-sm font-bold bg-red-500 hover:bg-red-600 rounded" data-testid="button-order-submit">
+              <Button className="h-10 px-6 text-base font-bold bg-red-500 hover:bg-red-600 rounded" data-testid="button-order-submit">
                 주문하기 &gt;
               </Button>
             </div>
@@ -829,7 +840,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         </Card>
       </div>
       {/* 오른쪽 영역: 제품정보 (상단) + 제품출고이력 (하단) */}
-      <div className="flex flex-col gap-3 overflow-hidden shrink-0" style={{ width: '430px' }}>
+      <div className="flex flex-col gap-3 overflow-hidden shrink-0" style={{ width: '400px' }}>
         {/* 제품정보 (상단) - flex-1로 제품품목과 동일 높이 */}
         <Card className="rounded-sm flex flex-col overflow-hidden flex-1 min-h-0 font-semibold text-[16px] bg-[#ffffff]" style={{ borderColor: '#ededed', borderWidth: '2px' }}>
           <CardHeader className="pb-2 pt-2 px-3 border-b flex flex-row items-center justify-between space-y-0 gap-2">
@@ -880,7 +891,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                 ) : (
                   <div
                     aria-label="약품 이미지 없음"
-                    className="flex h-[72px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-gray-300 bg-gray-50 text-[10px] font-medium text-gray-400"
+                    className="flex h-[72px] w-full flex-col items-center justify-center gap-1 rounded border border-dashed border-gray-300 bg-gray-50 text-[12px] font-medium text-gray-400"
                   >
                     <ImageOff className="h-4 w-4" />
                     이미지 없음
@@ -892,7 +903,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                     disabled={!selectedProduct}
                     onClick={() => setIsDrugDetailsOpen(true)}
                     data-testid="button-drug-details"
-                    className="h-5 w-fit self-center rounded border border-blue-200 bg-white px-2 py-0 text-[10px] font-medium leading-none text-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:text-gray-400"
+                    className="h-5 w-fit self-center rounded border border-blue-200 bg-white px-2 py-0 text-[12px] font-medium leading-none text-blue-600 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:text-gray-400"
                   >
                     상세보기
                   </button>
@@ -918,7 +929,34 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
           </div>
           <CardContent className="p-0 overflow-auto flex-1 flex flex-col">
             {selectedProduct ? (
-              <table className="w-full text-[13px] border-collapse">
+              <>
+              {(substitutes[selectedProduct.id] ?? []).length > 0 && selectedProduct.stock < 10 && (
+                <div className="m-2 rounded-md border border-blue-200 bg-blue-50/60 p-2.5" data-testid="panel-substitutes">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] font-extrabold text-blue-800">동일성분 대체 후보</span>
+                    <span className="text-[12px] font-normal text-gray-600">참고용 · 예시 자료</span>
+                  </div>
+                  <ul className="mt-1.5 divide-y divide-blue-100">
+                    {(substitutes[selectedProduct.id] ?? []).map((sub) => (
+                      <li key={sub.id} className="flex items-center gap-2 py-1.5">
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-[14px] font-bold">{sub.name}</div>
+                          <div className="truncate text-[12px] font-normal text-gray-500">{sub.manufacturer} · {sub.packaging}</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-[14px] font-extrabold tabular-nums">{sub.price.toLocaleString()}</div>
+                          <StockChip stock={sub.stock} className="scale-90 origin-right" />
+                        </div>
+                        <Button size="sm" className="h-8 px-2.5 text-[13px] bg-blue-600 hover:bg-blue-700" onClick={() => addSubstituteToCart(sub)} data-testid={`button-add-substitute-${sub.id}`}>
+                          담기
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-[12px] font-normal leading-snug text-gray-600">대체 가능 여부와 처방 확인은 약사님이 판단합니다. 시스템이 자동으로 바꾸지 않습니다.</p>
+                </div>
+              )}
+              <table className="w-full text-[14px] border-collapse">
                 <tbody>
                   {/* 제품비고 행 - 상단 테두리 없음 */}
                   <tr className="border-b border-[#e0e0e0]">
@@ -977,6 +1015,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                   </tr>
                 </tbody>
               </table>
+              </>
             ) : (
               <div className="flex items-center justify-center h-full text-sm text-muted-foreground">
                 제품을 선택하세요
@@ -1014,33 +1053,33 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <div className="flex items-center gap-1 shrink-0">
               <div className="flex items-center border rounded overflow-hidden shrink-0">
                 <button
-                  className={`h-5 px-1.5 text-[10px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("thisMonth")}
                   data-testid="button-history-this-month"
                 >
                   당월
                 </button>
                 <button
-                  className={`h-5 px-1.5 text-[10px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("lastMonth")}
                   data-testid="button-history-last-month"
                 >3개월</button>
                 <button
-                  className={`h-5 px-1.5 text-[10px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("6months")}
                   data-testid="button-history-6months"
                 >
                   6개월
                 </button>
                 <button
-                  className={`h-5 px-1.5 text-[10px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("1year")}
                   data-testid="button-history-1year"
                 >
                   1년
                 </button>
                 <button
-                  className={`h-5 px-1.5 text-[10px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-6 px-2 text-[12px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("2years")}
                   data-testid="button-history-2years"
                 >더보기</button>
@@ -1335,7 +1374,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
                     </TableCell>
                     <TableCell className="py-1 px-2 text-center">
                       {product.returnRestricted && (
-                        <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold bg-red-500 text-white rounded-sm leading-tight" data-testid={`frequent-return-${product.id}`}>
+                        <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[12px] font-bold bg-red-500 text-white rounded-sm leading-tight" data-testid={`frequent-return-${product.id}`}>
                           불가
                         </span>
                       )}

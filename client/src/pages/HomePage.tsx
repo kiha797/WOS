@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { CalendarDays, ClipboardList, Monitor, Newspaper, ReceiptText, Wallet } from "lucide-react";
 import CompanyOrderCards, { type OrderCompany } from "@/components/CompanyOrderCards";
+import TodayTodos from "@/components/TodayTodos";
 import type { CompanyOrderState } from "@/components/use-company-order";
 
 const companyColors: Record<string, string> = {
@@ -124,6 +125,9 @@ export default function HomePage({ companies, onChooseCompany, companyOrder }: H
             </CardContent>
           </Card>
         </div>
+
+        {/* 오늘 확인할 일 */}
+        <TodayTodos />
 
         {/* 업체별 최신공지 */}
         <Card className="overflow-hidden border border-slate-200/90 bg-gradient-to-br from-white to-sky-50/50 shadow-sm">

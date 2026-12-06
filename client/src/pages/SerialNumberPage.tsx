@@ -12,6 +12,8 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import {
   Select,
   SelectContent,
@@ -356,12 +358,25 @@ const quickOptions = [
   { id: "last30Exclude", label: "최근 30일 (오늘 제외)" },
 ];
 
+// 일련번호 상태: 시안용 예시 규칙. 실제로는 공급내역 보고 결과와 대조해 정한다.
+const EXAMPLE_NEEDS_CHECK = new Set([5, 12]);
+type SerialStatus = "done" | "check" | "none";
+function serialStatus(row: StockItem, originalIdx: number): SerialStatus {
+  if (!row.hasDetail) return "none";
+  return EXAMPLE_NEEDS_CHECK.has(originalIdx) ? "check" : "done";
+}
+const serialStatusStyle: Record<SerialStatus, { label: string; className: string }> = {
+  done: { label: "✓ 보고 완료", className: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  check: { label: "⚠ 확인 필요", className: "bg-amber-50 text-amber-700 border-amber-200" },
+  none: { label: "해당 없음", className: "bg-gray-100 text-gray-600 border-gray-200" },
+};
+
 function CategoryBadge({ cat }: { cat: string }) {
-  if (cat === "전문") return <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-purple-50 text-purple-700 border-purple-200 font-normal">전문</Badge>;
-  if (cat === "일반") return <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-green-50 text-green-700 border-green-200 font-normal">일반</Badge>;
-  if (cat === "급여") return <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-blue-50 text-blue-700 border-blue-200 font-normal">급여</Badge>;
-  if (cat === "비급여") return <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-gray-50 text-gray-600 border-gray-200 font-normal">비급여</Badge>;
-  if (cat === "수급할인") return <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-orange-50 text-orange-700 border-orange-200 font-normal">수급할인</Badge>;
+  if (cat === "전문") return <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-purple-50 text-purple-700 border-purple-200 font-normal">전문</Badge>;
+  if (cat === "일반") return <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-green-50 text-green-700 border-green-200 font-normal">일반</Badge>;
+  if (cat === "급여") return <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-blue-50 text-blue-700 border-blue-200 font-normal">급여</Badge>;
+  if (cat === "비급여") return <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-gray-50 text-gray-600 border-gray-200 font-normal">비급여</Badge>;
+  if (cat === "수급할인") return <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-orange-50 text-orange-700 border-orange-200 font-normal">수급할인</Badge>;
   return null;
 }
 
@@ -387,6 +402,7 @@ export default function SerialNumberPage() {
   const [filterBigyo, setFilterBigyo] = useState(false);
   const [filterSugeup, setFilterSugeup] = useState(false);
 
+  const [onlyNeedsCheck, setOnlyNeedsCheck] = useState(false);
   const [searchCategory, setSearchCategory] = useState("all");
   const [searchKeyword, setSearchKeyword] = useState("");
   const [searchManufacturer, setSearchManufacturer] = useState("");
@@ -395,7 +411,9 @@ export default function SerialNumberPage() {
   const [appliedKeyword, setAppliedKeyword] = useState("");
   const [appliedManufacturer, setAppliedManufacturer] = useState("");
 
-  const filteredData = mockData.filter((row) => {
+  const needsCheckCount = mockData.filter((row, i) => serialStatus(row, i) === "check").length;
+  const filteredData = mockData.filter((row, rowIdx) => {
+    if (onlyNeedsCheck && serialStatus(row, rowIdx) !== "check") return false;
     if (appliedKeyword) {
       const kw = appliedKeyword.toLowerCase();
       if (appliedCategory === "product") {
@@ -414,7 +432,7 @@ export default function SerialNumberPage() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 15;
-  const totalCount = appliedKeyword || appliedManufacturer ? filteredData.length : 775;
+  const totalCount = appliedKeyword || appliedManufacturer || onlyNeedsCheck ? filteredData.length : 775;
   const totalPages = Math.ceil(totalCount / pageSize);
 
   const totalAmount = 40161860;
@@ -538,20 +556,14 @@ export default function SerialNumberPage() {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-4">
           <h1 className="text-lg font-semibold" data-testid="text-page-title">품목수불</h1>
-          <div className="flex items-center gap-3 text-sm text-gray-600">
-            <span>수불건수</span>
-            <span className="font-semibold text-gray-900">{totalCount.toLocaleString()}건</span>
-            <span className="text-gray-400">|</span>
-            <span>수불금액</span>
-            <span className="font-semibold text-blue-600">{totalAmount.toLocaleString()}원</span>
-          </div>
+          <span className="text-[14px] text-gray-500">최근 {periodOptions.find(o => o.id === activePeriod)?.label ?? ""} 기준</span>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 text-sm text-gray-600">
             <Bell className="h-4 w-4 text-blue-600" />
             <span className="font-medium">공지사항</span>
             <span className="text-gray-500">타사이트를 통한 주문 관련 공...</span>
-            <div className="flex items-center gap-1 text-gray-400 text-xs">
+            <div className="flex items-center gap-1 text-gray-400 text-[13px]">
               <span>①</span>
               <span>②</span>
             </div>
@@ -560,7 +572,7 @@ export default function SerialNumberPage() {
             {periodOptions.map((option, index) => (
               <button
                 key={option.id}
-                className={`h-5 px-1.5 text-[10px] whitespace-nowrap ${index < periodOptions.length - 1 ? "border-r" : ""} ${activePeriod === option.id ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                className={`h-7 px-2.5 text-[13px] whitespace-nowrap ${index < periodOptions.length - 1 ? "border-r" : ""} ${activePeriod === option.id ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                 onClick={() => applyPeriod(option.id)}
                 data-testid={`button-period-${option.id}`}
               >
@@ -570,44 +582,70 @@ export default function SerialNumberPage() {
           </div>
         </div>
       </div>
+      {/* 요약 */}
+      <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="summary-cards">
+        <Card className="rounded-lg"><CardContent className="px-4 py-3">
+          <div className="text-[13px] text-gray-500">수불 건수</div>
+          <div className="mt-0.5 text-2xl font-extrabold tabular-nums">{totalCount.toLocaleString()}건</div>
+        </CardContent></Card>
+        <Card className="rounded-lg"><CardContent className="px-4 py-3">
+          <div className="text-[13px] text-gray-500">수불 금액</div>
+          <div className="mt-0.5 text-2xl font-extrabold tabular-nums text-blue-600">{totalAmount.toLocaleString()}원</div>
+        </CardContent></Card>
+        <Card className={cn("rounded-lg", needsCheckCount > 0 ? "border-amber-300 bg-amber-50/60" : "")}><CardContent className="flex items-center justify-between gap-2 px-4 py-3">
+          <div>
+            <div className="text-[13px] text-gray-600">일련번호 확인 필요 <span className="text-gray-400">(예시)</span></div>
+            <div className="mt-0.5 text-2xl font-extrabold tabular-nums text-amber-700">{needsCheckCount}건</div>
+          </div>
+          <Button
+            variant={onlyNeedsCheck ? "default" : "outline"}
+            className="h-9 px-3 text-[14px] font-semibold"
+            aria-pressed={onlyNeedsCheck}
+            onClick={() => { setOnlyNeedsCheck(v => !v); setCurrentPage(1); }}
+            data-testid="button-filter-needs-check"
+          >
+            {onlyNeedsCheck ? "전체 보기" : "필터로 보기 ›"}
+          </Button>
+        </CardContent></Card>
+      </div>
       <Card className="rounded-sm">
         <CardContent className="p-4">
           {/* Filter checkboxes */}
           <div className="flex items-center gap-3 mb-3">
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterAll} onCheckedChange={(v) => setFilterAll(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-all" />
-              <span className="text-xs">전체</span>
+              <Checkbox checked={filterAll} onCheckedChange={(v) => setFilterAll(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-all" />
+              <span className="text-[13px]">전체</span>
             </label>
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterJeonmun} onCheckedChange={(v) => setFilterJeonmun(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-jeonmun" />
-              <span className="text-xs">전문</span>
+              <Checkbox checked={filterJeonmun} onCheckedChange={(v) => setFilterJeonmun(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-jeonmun" />
+              <span className="text-[13px]">전문</span>
             </label>
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterIlban} onCheckedChange={(v) => setFilterIlban(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-ilban" />
-              <span className="text-xs">일반</span>
+              <Checkbox checked={filterIlban} onCheckedChange={(v) => setFilterIlban(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-ilban" />
+              <span className="text-[13px]">일반</span>
             </label>
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterGeupyeo} onCheckedChange={(v) => setFilterGeupyeo(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-geupyeo" />
-              <span className="text-xs">급여</span>
+              <Checkbox checked={filterGeupyeo} onCheckedChange={(v) => setFilterGeupyeo(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-geupyeo" />
+              <span className="text-[13px]">급여</span>
             </label>
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterBigeupyeo} onCheckedChange={(v) => setFilterBigeupyeo(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-bigeupyeo" />
-              <span className="text-xs">비급여</span>
+              <Checkbox checked={filterBigeupyeo} onCheckedChange={(v) => setFilterBigeupyeo(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-bigeupyeo" />
+              <span className="text-[13px]">비급여</span>
             </label>
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterBigyo} onCheckedChange={(v) => setFilterBigyo(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-bigyo" />
-              <span className="text-xs">비교세</span>
+              <Checkbox checked={filterBigyo} onCheckedChange={(v) => setFilterBigyo(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-bigyo" />
+              <span className="text-[13px]">비교세</span>
             </label>
             <label className="flex items-center gap-1 cursor-pointer">
-              <Checkbox checked={filterSugeup} onCheckedChange={(v) => setFilterSugeup(v as boolean)} className="h-3 w-3" data-testid="checkbox-filter-sugeup" />
-              <span className="text-xs">수급할인</span>
+              <Checkbox checked={filterSugeup} onCheckedChange={(v) => setFilterSugeup(v as boolean)} className="h-4 w-4" data-testid="checkbox-filter-sugeup" />
+              <span className="text-[13px]">수급할인</span>
             </label>
           </div>
 
           {/* Search row */}
           <div className="flex items-center gap-2 mb-4">
             <Select value={searchCategory} onValueChange={setSearchCategory}>
-              <SelectTrigger className="h-8 w-20 text-xs" data-testid="select-search-category">
+              <SelectTrigger className="h-8 w-20 text-[13px]" data-testid="select-search-category">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -621,7 +659,7 @@ export default function SerialNumberPage() {
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); } }}
-              className="h-8 text-xs w-44"
+              className="h-8 text-[13px] w-44"
               data-testid="input-search-keyword"
             />
             <Input
@@ -629,23 +667,23 @@ export default function SerialNumberPage() {
               value={searchManufacturer}
               onChange={(e) => setSearchManufacturer(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); } }}
-              className="h-8 text-xs w-36"
+              className="h-8 text-[13px] w-36"
               data-testid="input-search-manufacturer"
             />
 
             {/* Date range */}
             <div className="flex items-center border rounded h-8">
               <button
-                className="flex items-center gap-1.5 px-2 text-xs hover:bg-gray-50 h-full"
+                className="flex items-center gap-1.5 px-2 text-[13px] hover:bg-gray-50 h-full"
                 onClick={handleOpenCalendar}
                 data-testid="button-open-calendar"
               >
                 <span>{format(startDate, "yyyy-MM-dd")}</span>
                 <CalendarIcon className="h-3.5 w-3.5 text-gray-400" />
               </button>
-              <span className="text-gray-400 text-xs px-1">~</span>
+              <span className="text-gray-400 text-[13px] px-1">~</span>
               <button
-                className="flex items-center gap-1.5 px-2 text-xs hover:bg-gray-50 h-full"
+                className="flex items-center gap-1.5 px-2 text-[13px] hover:bg-gray-50 h-full"
                 onClick={handleOpenCalendar}
                 data-testid="button-open-calendar-end"
               >
@@ -654,18 +692,18 @@ export default function SerialNumberPage() {
               </button>
             </div>
 
-            <Button size="sm" className="h-8 px-3 text-xs bg-blue-600 hover:bg-blue-700 text-white" data-testid="button-search" onClick={() => { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); }}>
+            <Button size="sm" className="h-8 px-3 text-[13px] bg-blue-600 hover:bg-blue-700 text-white" data-testid="button-search" onClick={() => { setAppliedCategory(searchCategory); setAppliedKeyword(searchKeyword); setAppliedManufacturer(searchManufacturer); setCurrentPage(1); }}>
               <Search className="h-3.5 w-3.5 mr-1" />
               조회
             </Button>
 
             <div className="flex-1" />
 
-            <Button variant="outline" size="sm" className="h-8 px-2 text-xs" data-testid="button-print">
+            <Button variant="outline" size="sm" className="h-8 px-2 text-[13px]" data-testid="button-print">
               <Printer className="h-3.5 w-3.5 mr-1" />
               출력
             </Button>
-            <Button variant="outline" size="sm" className="h-8 px-2 text-xs" data-testid="button-excel">
+            <Button variant="outline" size="sm" className="h-8 px-2 text-[13px]" data-testid="button-excel">
               <FileSpreadsheet className="h-3.5 w-3.5 mr-1" />
               엑셀
             </Button>
@@ -673,86 +711,94 @@ export default function SerialNumberPage() {
 
           {/* Table */}
           <Table>
-            <TableHeader className="bg-gray-50">
-              <TableRow className="h-8">
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-24 whitespace-nowrap">일자</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-16 whitespace-nowrap">전표번호</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-12 whitespace-nowrap">종류</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-left font-medium">품목 및 규격</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-28 whitespace-nowrap">제약회사</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-12 whitespace-nowrap">수량</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-right font-medium w-20 whitespace-nowrap">단가</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-right font-medium w-24 whitespace-nowrap">금액</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-32 whitespace-nowrap">표준코드</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-28 whitespace-nowrap">보험코드</TableHead>
-                <TableHead className="h-8 py-1 text-xs text-center font-medium w-16 whitespace-nowrap">일련번호</TableHead>
+            <TableHeader className="bg-gray-50 sticky top-0 z-10">
+              <TableRow className="h-10">
+                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-28 whitespace-nowrap">일자</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-20 whitespace-nowrap">전표번호</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-16 whitespace-nowrap">종류</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-left font-semibold">품목 및 규격 · 제약회사</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-right font-semibold w-16 whitespace-nowrap">수량</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-right font-semibold w-24 whitespace-nowrap">단가</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-right font-semibold w-28 whitespace-nowrap">금액</TableHead>
+                <TableHead className="h-10 py-1 text-[13px] text-center font-semibold w-44 whitespace-nowrap">일련번호</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredData.map((row, idx) => {
+                const originalIdx = mockData.indexOf(row);
                 const isNegative = row.amount < 0;
+                const status = serialStatus(row, originalIdx);
+                const statusStyle = serialStatusStyle[status];
                 return (
                   <TableRow
-                    key={idx}
-                    className="h-8"
+                    key={originalIdx}
+                    className={cn("h-[52px]", selectedDetailIdx === originalIdx && isDetailOpen ? "bg-blue-50" : "")}
                     data-testid={`row-stock-${idx}`}
                   >
-                    <TableCell className="py-1 text-xs text-center whitespace-nowrap">{row.date}</TableCell>
-                    <TableCell className="py-1 text-xs text-center">{row.approvalNo}</TableCell>
-                    <TableCell className="py-1 text-xs text-center">
+                    <TableCell className="py-1 text-[14px] text-center whitespace-nowrap tabular-nums">{row.date}</TableCell>
+                    <TableCell className="py-1 text-[14px] text-center tabular-nums">{row.approvalNo}</TableCell>
+                    <TableCell className="py-1 text-center">
                       {row.type === "매출" ? (
-                        <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-blue-50 text-blue-700 border-blue-200 font-normal">
+                        <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-blue-50 text-blue-700 border-blue-200 font-semibold">
                           매출
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="text-[9px] px-1 py-0 h-3.5 bg-red-50 text-red-700 border-red-200 font-normal">
+                        <Badge variant="outline" className="text-[12px] px-1.5 py-0 h-5 bg-red-50 text-red-700 border-red-200 font-semibold">
                           반품
                         </Badge>
                       )}
                     </TableCell>
-                    <TableCell className="py-1 text-xs text-left">
+                    <TableCell className="py-1 text-left">
                       <div className="flex items-center gap-1 flex-wrap">
                         {row.category.map((cat) => (
                           <CategoryBadge key={cat} cat={cat} />
                         ))}
-                        <span className={isNegative ? "text-red-600" : ""}>{row.productName}</span>
+                        <span className={cn("text-[15px] font-bold leading-snug", isNegative ? "text-red-600" : "")}>{row.productName}</span>
                       </div>
+                      <div className="mt-0.5 text-[13px] text-gray-500">{row.manufacturer}</div>
                     </TableCell>
-                    <TableCell className="py-1 text-xs text-center">{row.manufacturer}</TableCell>
-                    <TableCell className="py-1 text-xs text-center">{row.qty > 0 ? row.qty : ""}</TableCell>
-                    <TableCell className="py-1 text-xs text-right">
+                    <TableCell className="py-1 text-[14px] text-right tabular-nums">{row.qty > 0 ? row.qty : ""}</TableCell>
+                    <TableCell className="py-1 text-[14px] text-right tabular-nums">
                       {row.unitPrice > 0 ? row.unitPrice.toLocaleString() : ""}
                     </TableCell>
-                    <TableCell className={`py-1 text-xs text-right font-medium ${isNegative ? "text-red-600" : ""}`}>
+                    <TableCell className={`py-1 text-[15px] text-right font-bold tabular-nums ${isNegative ? "text-red-600" : ""}`}>
                       {row.amount.toLocaleString()}
                     </TableCell>
-                    <TableCell className="py-1 text-xs text-center text-gray-600">{row.standardCode}</TableCell>
-                    <TableCell className="py-1 text-xs text-center text-gray-600">{row.insuranceCode}</TableCell>
-                    <TableCell className="py-1 text-xs text-center">
-                      {row.hasDetail && (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="h-5 px-1.5 text-[10px]"
-                          data-testid={`button-detail-${idx}`}
-                          onClick={() => openDetail(idx)}
-                        >
-                          상세보기
-                        </Button>
-                      )}
+                    <TableCell className="py-1 text-center whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className={cn("rounded-full border px-2 py-0.5 text-[13px] font-bold", statusStyle.className)} data-testid={`status-serial-${idx}`}>
+                          {statusStyle.label}
+                        </span>
+                        {row.hasDetail && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8 px-2.5 text-[13px] font-semibold"
+                            data-testid={`button-detail-${idx}`}
+                            onClick={() => openDetail(originalIdx)}
+                          >
+                            상세
+                          </Button>
+                        )}
+                      </span>
                     </TableCell>
                   </TableRow>
                 );
               })}
+              {filteredData.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={8} className="py-10 text-center text-[15px] text-gray-400">조건에 맞는 내역이 없습니다.</TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4">
-            <div className="flex items-center gap-2 text-xs text-gray-600">
+            <div className="flex items-center gap-2 text-[13px] text-gray-600">
               <span>페이지당</span>
               <Select defaultValue="15">
-                <SelectTrigger className="h-6 w-14 text-xs" data-testid="select-page-size">
+                <SelectTrigger className="h-6 w-14 text-[13px]" data-testid="select-page-size">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -762,7 +808,7 @@ export default function SerialNumberPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex items-center gap-2 text-xs text-gray-600">
+            <div className="flex items-center gap-2 text-[13px] text-gray-600">
               <span>
                 {totalCount.toLocaleString()}건 {(currentPage - 1) * pageSize + 1}-{Math.min(currentPage * pageSize, totalCount)}
               </span>
@@ -788,43 +834,42 @@ export default function SerialNumberPage() {
           </div>
         </CardContent>
       </Card>
-      {/* Detail Dialog */}
-      <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-        <DialogContent className="max-w-2xl p-0" data-testid="dialog-detail">
-          <DialogHeader className="p-6 pb-0">
-            <DialogTitle className="text-xl font-bold">유효기간/제조번호</DialogTitle>
-          </DialogHeader>
-          <div className="px-6 pb-6">
-            <p className="text-sm font-semibold text-gray-700 mt-3 mb-3">품목수불상세</p>
-            {selectedItem && (
-              <p className="text-xs text-gray-500 mb-3">
-                {selectedItem.productName} ({selectedItem.manufacturer})
-              </p>
-            )}
+      {/* 상세: 옆 서랍 */}
+      <Sheet open={isDetailOpen} onOpenChange={setIsDetailOpen}>
+        <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-[520px]" data-testid="dialog-detail">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-xl font-bold">일련번호 상세</SheetTitle>
+            <SheetDescription className="sr-only">선택한 품목의 제조번호, 유효기간, 일련번호 목록입니다.</SheetDescription>
+          </SheetHeader>
+          {selectedItem && (
+            <div className="mt-3 space-y-1">
+              <div className="text-[16px] font-bold leading-snug">{selectedItem.productName}</div>
+              <div className="text-[13px] text-gray-500">{selectedItem.manufacturer} · 전표 {selectedItem.approvalNo} · 수량 {selectedItem.qty}</div>
+              <div className="text-[13px] text-gray-500 tabular-nums">표준코드 {selectedItem.standardCode || "-"} · 보험코드 {selectedItem.insuranceCode || "-"}</div>
+            </div>
+          )}
+          <div className="mt-4">
+            <p className="mb-2 text-[14px] font-bold text-gray-800">제조번호 · 유효기간 · 일련번호 ({selectedDetails.length}개)</p>
             <Table>
               <TableHeader className="bg-gray-50">
                 <TableRow className="h-9">
-                  <TableHead className="h-9 py-1 text-xs text-center font-medium w-20">분류</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-medium w-28">유효기간</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-medium w-32">제조번호</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-medium">일련번호</TableHead>
-                  <TableHead className="h-9 py-1 text-xs text-center font-medium w-16">수량</TableHead>
+                  <TableHead className="h-9 py-1 text-[13px] text-center font-semibold">유효기간</TableHead>
+                  <TableHead className="h-9 py-1 text-[13px] text-center font-semibold">제조번호</TableHead>
+                  <TableHead className="h-9 py-1 text-[13px] text-center font-semibold">일련번호</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {selectedDetails.length > 0 ? (
                   selectedDetails.map((detail, i) => (
-                    <TableRow key={i} className="h-9" data-testid={`row-detail-${i}`}>
-                      <TableCell className="py-1 text-xs text-center">{detail.category}</TableCell>
-                      <TableCell className="py-1 text-xs text-center">{detail.expiryDate}</TableCell>
-                      <TableCell className="py-1 text-xs text-center">{detail.lotNumber}</TableCell>
-                      <TableCell className="py-1 text-xs text-center font-mono">{detail.serialNumber}</TableCell>
-                      <TableCell className="py-1 text-xs text-center">{detail.qty}</TableCell>
+                    <TableRow key={i} className="h-10" data-testid={`row-detail-${i}`}>
+                      <TableCell className="py-1 text-[13px] text-center tabular-nums">{detail.expiryDate}</TableCell>
+                      <TableCell className="py-1 text-[13px] text-center font-mono">{detail.lotNumber}</TableCell>
+                      <TableCell className="py-1 text-[13px] text-center font-mono">{detail.serialNumber}</TableCell>
                     </TableRow>
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={5} className="py-6 text-xs text-center text-gray-400">
+                    <TableCell colSpan={3} className="py-6 text-[14px] text-center text-gray-400">
                       상세 정보가 없습니다.
                     </TableCell>
                   </TableRow>
@@ -832,13 +877,13 @@ export default function SerialNumberPage() {
               </TableBody>
             </Table>
           </div>
-          <DialogFooter className="px-6 pb-4 border-t pt-4">
-            <Button size="sm" variant="outline" onClick={() => setIsDetailOpen(false)} data-testid="button-detail-close">
+          <SheetFooter className="mt-5">
+            <Button variant="outline" className="h-10 px-5 text-[14px]" onClick={() => setIsDetailOpen(false)} data-testid="button-detail-close">
               닫기
             </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
       {/* Calendar Dialog */}
       <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
         <DialogContent className="max-w-3xl p-0">
@@ -861,7 +906,7 @@ export default function SerialNumberPage() {
             </div>
             {/* Dual calendars */}
             <div className="flex-1 p-4">
-              <div className="text-xs text-gray-500 mb-3 text-center">
+              <div className="text-[13px] text-gray-500 mb-3 text-center">
                 {tempStartDate && tempEndDate
                   ? `${format(tempStartDate, "yyyy-MM-dd")} ~ ${format(tempEndDate, "yyyy-MM-dd")} (${getDayCount()}일)`
                   : "날짜를 선택하세요"}

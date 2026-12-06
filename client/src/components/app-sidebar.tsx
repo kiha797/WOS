@@ -1,7 +1,8 @@
 import { 
   ShoppingCart, 
-  ClipboardList, 
-  RotateCcw,
+  ListChecks,
+  FileText,
+  BarChart3,
   Wallet, 
   ChevronDown,
   ChevronUp,
@@ -41,37 +42,33 @@ const menuItems = [
   },
   {
     title: "주문관리",
-    icon: ClipboardList,
+    icon: ListChecks,
     items: [
       { title: "온라인주문내역", url: "/orders/online" },
-      { title: "매출원장", url: "/orders/sales" },
-      { title: "품목수불(일련번호)", url: "/orders/serial" },
       { title: "세금계산서", url: "/orders/tax" },
       { title: "약가인하상품", url: "/orders/price-reduction" },
-      { title: "회수의약품", url: "/orders/returns" },
     ],
   },
   {
-    title: "반품",
-    icon: RotateCcw,
+    title: "매출원장",
+    icon: FileText,
     items: [
-      { title: "반품등록", url: "/returns/register" },
-      { title: "반품현황", url: "/returns/status" },
-      { title: "반품상세", url: "/returns/detail" },
+      { title: "매출원장", url: "/orders/sales" },
+      { title: "일련번호 조회", url: "/orders/serial" },
     ],
   },
   {
     title: "결제",
     icon: Wallet,
     items: [
-      { title: "잔고결제", url: "/deposit/balance" },
-      { title: "결제내역", url: "/deposit/history" },
+      { title: "온라인결제", url: "/deposit/balance" },
+      { title: "결제내역조회", url: "/deposit/history" },
     ],
   },
   {
     title: "마이페이지",
     url: "/mypage",
-    icon: UserCircle,
+    icon: BarChart3,
   },
 ];
 
@@ -95,7 +92,7 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
                 
                 if (item.items) {
                   return (
-                    <Collapsible key={item.title} asChild defaultOpen={item.items.some(sub => sub.url === location)} className="group/collapsible">
+                    <Collapsible key={item.title} asChild defaultOpen className="group/collapsible">
                       <SidebarMenuItem className="my-0">
                         <CollapsibleTrigger asChild>
                           <SidebarMenuButton 
@@ -217,18 +214,6 @@ export function AppSidebar({ selectedColor }: { selectedColor?: string }) {
             <img
               src={___WOS____________1_}
               alt="이달의 특가 브레이닝캡슐"
-              className="w-full object-cover"
-              style={{ display: "block", maxHeight: "90px" }}
-            />
-          </a>
-          <a
-            href="#"
-            data-testid="sidebar-banner-2"
-            className="block w-full overflow-hidden transition-opacity hover:opacity-90"
-          >
-            <img
-              src="/banner2.jpg"
-              alt="배너 2"
               className="w-full object-cover"
               style={{ display: "block", maxHeight: "90px" }}
             />

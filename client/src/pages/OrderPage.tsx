@@ -447,22 +447,22 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             </Button>
           )}
           <div className="flex items-center gap-1.5">
-            <Button variant="outline" size="sm" className="h-[27px] px-2.5 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-recent-order">
+            <Button variant="outline" size="sm" className="h-[27px] min-h-0 px-2.5 text-[13px] rounded-sm border-gray-300 font-medium" data-testid="button-recent-order">
               최근주문
             </Button>
-            <Button variant="outline" size="sm" className="h-[27px] px-2.5 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-favorites">
+            <Button variant="outline" size="sm" className="h-[27px] min-h-0 px-2.5 text-[13px] rounded-sm border-gray-300 font-medium" data-testid="button-favorites">
               관심
             </Button>
-            <Button variant="outline" size="sm" className="h-[27px] px-2.5 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-special-price">
+            <Button variant="outline" size="sm" className="h-[27px] min-h-0 px-2.5 text-[13px] rounded-sm border-gray-300 font-medium" data-testid="button-special-price">
               특가
             </Button>
-            <Button variant="outline" size="sm" className="h-[27px] px-2.5 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-price-reduction">
+            <Button variant="outline" size="sm" className="h-[27px] min-h-0 px-2.5 text-[13px] rounded-sm border-gray-300 font-medium" data-testid="button-price-reduction">
               약가인하
             </Button>
-            <Button variant="outline" size="sm" className="h-[27px] px-2.5 text-[14px] rounded-sm border-gray-300 font-medium" data-testid="button-smart-wos">
+            <Button variant="outline" size="sm" className="h-[27px] min-h-0 px-2.5 text-[13px] rounded-sm border-gray-300 font-medium" data-testid="button-smart-wos">
               스마트WOS
             </Button>
-            <Button size="sm" className="h-[27px] px-2.5 text-[14px] font-medium rounded-sm text-white hover-elevate" data-testid="button-frequent-order" onClick={() => setIsFrequentOrderOpen(true)} style={{ backgroundColor: "#3a3a3a" }}>다빈도주문</Button>
+            <Button size="sm" className="h-[27px] min-h-0 px-2.5 text-[13px] font-medium rounded-sm text-white hover-elevate" data-testid="button-frequent-order" onClick={() => setIsFrequentOrderOpen(true)} style={{ backgroundColor: "#3a3a3a" }}>다빈도주문</Button>
           </div>
         </CardHeader>
         
@@ -483,7 +483,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
               <Checkbox id="soldout" className="h-4 w-4" data-testid="checkbox-soldout" />
               <label htmlFor="soldout" className="text-[14px] whitespace-nowrap">품절제외</label>
             </div>
-            <Button className="h-8 px-6 text-[15px] font-bold rounded-sm text-white shrink-0 hover-elevate" style={{ backgroundColor: "#3a3a3a" }} data-testid="button-search">
+            <Button className="h-[27px] min-h-0 w-[64px] px-0 text-[13px] font-bold rounded-sm text-white shrink-0 hover-elevate" style={{ backgroundColor: "#3a3a3a" }} data-testid="button-search">
               검색
             </Button>
           </div>
@@ -495,11 +495,11 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <TableHeader className="sticky top-0 bg-[#f7f7f7] z-10">
               <TableRow className="h-[34px] border-b border-[#d0d0d0]">
                 <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[100px]">보험코드</TableHead>
-                <TableHead className="h-9 py-1 text-center font-bold text-foreground text-[14px] w-[95px] whitespace-nowrap">제약사 <span className="text-[10px] text-gray-700">▲</span></TableHead>
-                <TableHead className="h-9 py-1 font-bold text-foreground text-[14px] whitespace-nowrap">품목 <span className="text-[10px] text-gray-700">▲</span></TableHead>
+                <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[95px] whitespace-nowrap">제약사 <span className="text-[10px] text-gray-700">▲</span></TableHead>
+                <TableHead className="h-[34px] py-1 font-bold text-foreground text-[14px] whitespace-nowrap">품목 <span className="text-[10px] text-gray-700">▲</span></TableHead>
                 <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[100px]">규격</TableHead>
-                <TableHead className="h-9 py-1 text-center font-bold text-foreground text-[14px] w-[75px] whitespace-nowrap">단가 <span className="text-[10px] text-gray-700">▲</span></TableHead>
-                <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[50px]">재고</TableHead>
+                <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[75px] whitespace-nowrap">단가 <span className="text-[10px] text-gray-700">▲</span></TableHead>
+                <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[52px] whitespace-nowrap px-0">재고</TableHead>
                 <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[58px]">수량</TableHead>
                 <TableHead className="h-[34px] py-1 text-center font-bold text-foreground text-[14px] w-[43px] px-0 whitespace-nowrap">반품</TableHead>
                 <TableHead className="h-9 py-1 text-right font-semibold text-foreground text-[14px] whitespace-nowrap w-[100px] pl-[4px] pr-[10px]"></TableHead>
@@ -509,28 +509,28 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
               {mockProducts.map((product, idx) => (
                 <TableRow 
                   key={product.id} 
-                  className={`h-[38px] cursor-pointer hover:bg-[#ececec] border-b ${selectedProduct?.id === product.id ? 'bg-[#e4e4e4]' : idx % 2 === 0 ? 'bg-white' : 'bg-[#f7f7f7]'}`}
+                  className={`h-[36px] cursor-pointer hover:bg-[#ececec] border-b ${selectedProduct?.id === product.id ? 'bg-[#e4e4e4]' : idx % 2 === 0 ? 'bg-white' : 'bg-[#f7f7f7]'}`}
                   onClick={() => setSelectedProduct(product)}
                   data-testid={`row-product-${product.id}`}
                 >
                   <TableCell className="py-0.5 px-2 text-center text-[13px] text-gray-700">
                     {product.code || '-'}
                   </TableCell>
-                  <TableCell className="py-0.5 px-2 text-left text-[14px] whitespace-nowrap text-gray-700">{product.manufacturer}</TableCell>
+                  <TableCell className="py-0.5 px-2 text-left text-[13px] whitespace-nowrap text-gray-700">{product.manufacturer}</TableCell>
                   <TableCell className="py-0.5 px-2 text-[16px]">
                     <div className="flex items-center gap-1">
-                      <span className="ml-0.5 text-[15px] font-bold">{product.name}</span>
+                      <span className="ml-0.5 text-[14px] font-bold">{product.name}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="py-0.5 px-2 text-center text-[14px] text-gray-700">{product.packaging}</TableCell>
-                  <TableCell className="py-0.5 px-2 text-right text-[14px]">
+                  <TableCell className="py-0.5 px-2 text-center text-[13px] text-gray-700">{product.packaging}</TableCell>
+                  <TableCell className="py-0.5 px-2 text-right text-[13px]">
                     {product.discount === "2,100" ? (
                       <span className="text-black-600 font-semibold">2,100</span>
                     ) : (
                       product.price.toLocaleString()
                     )}
                   </TableCell>
-                  <TableCell className="py-0.5 px-2 text-center text-[14px]">
+                  <TableCell className="py-0.5 px-2 text-center text-[13px]">
                     {product.stock === 0 ? <span className="font-semibold text-[12px] text-[#ff0000]">품절</span> : product.stock}
                   </TableCell>
                   <TableCell className="py-0.5 px-2 text-center">
@@ -662,7 +662,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             data-testid="button-cart-header-toggle"
           >
             <div className="flex items-center gap-2">
-              <CardTitle className="text-[21px] font-semibold">장바구니</CardTitle>
+              <CardTitle className="text-[18px] font-bold">장바구니</CardTitle>
             </div>
             <div className="flex-1 flex justify-center items-center gap-1 text-gray-400 text-xs select-none">
               {isCartExpanded
@@ -672,7 +672,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             </div>
             <Button
               size="sm"
-              className="h-[27px] px-3 text-[14px] rounded-sm text-white hover-elevate"
+              className="h-[27px] min-h-0 px-3 text-[13px] rounded-sm text-white hover-elevate"
               style={{ backgroundColor: "#3a3a3a" }}
               onClick={(e) => e.stopPropagation()}
               data-testid="button-delete-selected"
@@ -966,38 +966,38 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         <Card className="border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-lg flex flex-col overflow-hidden shrink-0 bg-[#ffffff]" style={{ height: '300px' }}>
           <CardHeader className="pb-1 pt-2 px-3 border-b flex flex-row items-center justify-between space-y-0 gap-1">
             <div className="flex items-center gap-2">
-              <CardTitle className="whitespace-nowrap text-[21px] font-semibold">최근 주문내역</CardTitle>
+              <CardTitle className="whitespace-nowrap text-[17.6px] font-semibold">최근 주문내역</CardTitle>
             </div>
             <div className="flex items-center gap-1 shrink-0">
               <div className="flex items-center border rounded overflow-hidden shrink-0">
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-[22px] px-2 text-[11px] font-semibold border-r whitespace-nowrap ${historyPeriod === "thisMonth" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("thisMonth")}
                   data-testid="button-history-this-month"
                 >
                   당월
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-[22px] px-2 text-[11px] font-semibold border-r whitespace-nowrap ${historyPeriod === "lastMonth" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("lastMonth")}
                   data-testid="button-history-last-month"
                 >3개월</button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-[22px] px-2 text-[11px] font-semibold border-r whitespace-nowrap ${historyPeriod === "6months" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("6months")}
                   data-testid="button-history-6months"
                 >
                   6개월
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-[22px] px-2 text-[11px] font-semibold border-r whitespace-nowrap ${historyPeriod === "1year" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("1year")}
                   data-testid="button-history-1year"
                 >
                   1년
                 </button>
                 <button
-                  className={`h-6 px-2 text-[12px] whitespace-nowrap ${historyPeriod === "2years" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
+                  className={`h-[22px] px-2 text-[11px] font-semibold whitespace-nowrap ${historyPeriod === "2years" ? "bg-[#3a3a3a] text-white" : "bg-white text-gray-700 hover:bg-gray-50"}`}
                   onClick={() => setHistoryPeriod("2years")}
                   data-testid="button-history-2years"
                 >더보기</button>
@@ -1008,11 +1008,11 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
             <Table>
               <TableHeader className="bg-gray-50 sticky top-0">
                 <TableRow className="h-7">
-                  <TableHead className="h-7 py-1 text-xs text-center font-extrabold">주문일자</TableHead>
-                  <TableHead className="h-7 py-1 text-xs text-center font-extrabold">판매단가</TableHead>
-                  <TableHead className="h-7 py-1 text-xs text-center font-extrabold">수량</TableHead>
-                  <TableHead className="h-7 py-1 text-xs text-center font-extrabold">금액</TableHead>
-                  <TableHead className="h-7 py-1 text-xs text-center font-extrabold">상세</TableHead>
+                  <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold">주문일자</TableHead>
+                  <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold">판매단가</TableHead>
+                  <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold">수량</TableHead>
+                  <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold">금액</TableHead>
+                  <TableHead className="h-[34px] py-1 text-[14px] text-center font-bold">상세</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

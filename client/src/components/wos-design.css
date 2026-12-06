@@ -232,7 +232,7 @@ main button:not([data-slot="sidebar-menu-button"]):not([data-slot="sidebar-menu-
 
 .wos-order-workspace [data-testid="input-product-name"],
 .wos-order-workspace [data-testid="input-manufacturer"] {
-  min-height: 2.35rem;
+  min-height: 2rem;
 }
 
 .wos-page {

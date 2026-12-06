@@ -1,10 +1,10 @@
 import { useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 
-// 매출원장 계열 화면 공통 탭: 전표일자 기준 · 상품기준 · 일련번호 조회
+// 매출원장 계열 화면 공통 탭: 날짜별 거래내역 · 상품별 거래내역 · 일련번호 조회
 const tabs = [
-  { label: "전표일자 기준", url: "/orders/sales", testId: "button-criteria-voucher" },
-  { label: "상품기준", url: "/orders/sales-product", testId: "button-criteria-product" },
+  { label: "날짜별 거래내역", url: "/orders/sales", testId: "button-criteria-voucher" },
+  { label: "상품별 거래내역", url: "/orders/sales-product", testId: "button-criteria-product" },
   { label: "일련번호 조회", url: "/orders/serial", testId: "button-criteria-serial" },
 ];
 

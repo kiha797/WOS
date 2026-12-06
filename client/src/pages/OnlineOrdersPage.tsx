@@ -4,7 +4,7 @@ import { ko } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Calendar } from "@/components/ui/calendar";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
+import DateRangeDialog from "@/components/DateRangeDialog";
 import {
   Select,
   SelectContent,
@@ -343,97 +343,13 @@ export default function OnlineOrdersPage() {
         </div>
       </div>
 
-      <DialogPrimitive.Root open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-        <DialogPrimitive.Portal>
-          <DialogPrimitive.Content
-            aria-describedby={undefined}
-            className="fixed left-[50%] top-[50%] z-50 translate-x-[-50%] translate-y-[-50%] bg-white border border-gray-200 rounded-lg shadow-xl p-0 focus:outline-none"
-            style={{ width: 700 }}
-          >
-            <div className="flex items-center justify-between px-4 py-3 border-b">
-              <DialogPrimitive.Title className="text-base font-semibold">기간 선택</DialogPrimitive.Title>
-              <DialogPrimitive.Close className="rounded-sm opacity-70 hover:opacity-100 focus:outline-none">
-                <X className="h-4 w-4" />
-              </DialogPrimitive.Close>
-            </div>
-
-            <div className="flex">
-              <div className="w-40 border-r py-2">
-                {quickOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    className={`w-full text-left px-4 py-2 text-sm hover:bg-blue-50 ${selectedQuickOption === option.label ? "text-blue-600 font-medium" : "text-gray-600"}`}
-                    onClick={() => applyQuickOption(option.id)}
-                    data-testid={`quick-option-${option.id}`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex-1 p-4">
-                <div className="flex gap-8 justify-center">
-                  <div>
-                    <div className="text-center text-sm text-gray-500 mb-2">시작일</div>
-                    <div className="flex items-center justify-center gap-4 mb-2">
-                      <button onClick={() => setCalStartMonth(new Date(calStartMonth.getFullYear(), calStartMonth.getMonth() - 1, 1))} className="p-1 hover:bg-gray-100 rounded">
-                        <ChevronLeft className="h-5 w-5 text-gray-400" />
-                      </button>
-                      <span className="text-lg font-semibold">{format(calStartMonth, "yyyy.M.", { locale: ko })}</span>
-                      <button onClick={() => setCalStartMonth(new Date(calStartMonth.getFullYear(), calStartMonth.getMonth() + 1, 1))} className="p-1 hover:bg-gray-100 rounded">
-                        <ChevronRight className="h-5 w-5 text-gray-400" />
-                      </button>
-                    </div>
-                    <Calendar
-                      mode="single"
-                      selected={tempStartDate}
-                      onSelect={(date) => { setTempStartDate(date); setSelectedQuickOption(""); }}
-                      month={calStartMonth}
-                      onMonthChange={setCalStartMonth}
-                      locale={ko}
-                      className="rounded-md"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="text-center text-sm text-gray-500 mb-2">종료일</div>
-                    <div className="flex items-center justify-center gap-4 mb-2">
-                      <button onClick={() => setCalEndMonth(new Date(calEndMonth.getFullYear(), calEndMonth.getMonth() - 1, 1))} className="p-1 hover:bg-gray-100 rounded">
-                        <ChevronLeft className="h-5 w-5 text-gray-400" />
-                      </button>
-                      <span className="text-lg font-semibold">{format(calEndMonth, "yyyy.M.", { locale: ko })}</span>
-                      <button onClick={() => setCalEndMonth(new Date(calEndMonth.getFullYear(), calEndMonth.getMonth() + 1, 1))} className="p-1 hover:bg-gray-100 rounded">
-                        <ChevronRight className="h-5 w-5 text-gray-400" />
-                      </button>
-                    </div>
-                    <Calendar
-                      mode="single"
-                      selected={tempEndDate}
-                      onSelect={(date) => { setTempEndDate(date); setSelectedQuickOption(""); }}
-                      month={calEndMonth}
-                      onMonthChange={setCalEndMonth}
-                      locale={ko}
-                      className="rounded-md"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mt-4 pt-4 border-t">
-                  <div className="text-sm text-gray-600">
-                    {tempStartDate && tempEndDate && (
-                      <>{format(tempStartDate, "yyyy.MM.dd.")} ~ {format(tempEndDate, "yyyy.MM.dd.")} ({getDayCount()}일)</>
-                    )}
-                  </div>
-                  <div className="flex gap-2">
-                    <Button variant="outline" onClick={handleCancelDates} data-testid="button-calendar-cancel">취소</Button>
-                    <Button className="bg-blue-600 hover:bg-blue-700" onClick={handleConfirmDates} data-testid="button-calendar-confirm">확인</Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </DialogPrimitive.Content>
-        </DialogPrimitive.Portal>
-      </DialogPrimitive.Root>
+      <DateRangeDialog
+        open={isCalendarOpen}
+        onOpenChange={setIsCalendarOpen}
+        start={startDate}
+        end={endDate}
+        onApply={(s, e) => { setStartDate(s); setEndDate(e); setActivePeriod(""); }}
+      />
     </div>
   );
 }

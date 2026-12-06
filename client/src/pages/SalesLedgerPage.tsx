@@ -272,7 +272,7 @@ export default function SalesLedgerPage() {
       <Card className="border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-lg">
         <CardContent className="p-3">
           <div className="flex items-end gap-3 pb-[5px] border-b mb-[10px]">
-            <h1 className="text-[21px] font-semibold leading-none text-[#333]" data-testid="text-page-title">매출원장조회</h1>
+            <h1 className="text-[21px] font-semibold leading-none text-[#333]" data-testid="text-page-title">거래내역 조회 (매출원장)</h1>
             <span className="text-[14px] text-[#666]">한 번에 조회 가능한 기간은 최대 12개월이며, 전체 매출원장은 최대 60개월 전까지 확인하실 수 있습니다.</span>
           </div>
 
@@ -408,7 +408,7 @@ export default function SalesLedgerPage() {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b">
               <div className="flex items-center gap-3">
-                <DialogPrimitive.Title className="text-sm font-bold">매출원장조회</DialogPrimitive.Title>
+                <DialogPrimitive.Title className="text-sm font-bold">거래내역 조회 (매출원장)</DialogPrimitive.Title>
                 <span className="text-xs text-gray-500">최근 12개월 이내 고객님께서 온라인을 통해 주문하신 내역을 확인하실 수 있습니다.</span>
               </div>
               <DialogPrimitive.Close className="rounded-sm opacity-70 hover:opacity-100 focus:outline-none">

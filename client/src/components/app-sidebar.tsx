@@ -48,11 +48,11 @@ const menuItems = [
     ],
   },
   {
-    title: "매출원장",
+    title: "거래내역 (매출원장)",
     icon: FileText,
     items: [
-      { title: "전표일자 기준", url: "/orders/sales" },
-      { title: "상품기준", url: "/orders/sales-product" },
+      { title: "날짜별 거래내역", url: "/orders/sales" },
+      { title: "상품별 거래내역", url: "/orders/sales-product" },
       { title: "일련번호 조회", url: "/orders/serial" },
     ],
   },

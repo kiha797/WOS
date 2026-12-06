@@ -163,6 +163,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
     setCompanyMenuOpen(false);
     setEditingLogo({ company, variant });
   };
+  // 어두운 헤더 위에는 각 도매의 흰색 로고를 쓴다. (없으면 원래 로고)
   const customHeaderLogo = companyLogos.findLogo(selectedCompany, "header")?.url;
   const currentHeaderLogo = customHeaderLogo
     || selectedMeta.headerLogoImg
@@ -172,7 +173,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
   return (
     <header
       className="shrink-0 z-50 transition-all duration-500"
-      style={{ background: headerBg }}
+      style={{ background: "linear-gradient(180deg, #38414f 0%, #272e39 100%)" }}
       data-testid="header-main"
     >
       {/* ── Main nav bar ── */}
@@ -183,7 +184,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
           {!isHome && <Button
             size="icon"
             variant="ghost"
-            className="h-8 w-8 text-white hover:bg-black/20"
+            className="h-8 w-8 text-white hover:bg-white/15"
             onClick={toggleSidebar}
             data-testid="button-sidebar-toggle"
           >
@@ -205,7 +206,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
           <DropdownMenu open={companyMenuOpen} onOpenChange={setCompanyMenuOpen}>
             <DropdownMenuTrigger asChild>
               <button
-                className="flex items-center gap-1.5 h-8 px-2 max-[400px]:gap-1 max-[400px]:px-1 rounded border border-white/50 bg-black/20 hover:bg-black/30 transition-colors"
+                className="flex items-center gap-1.5 h-8 px-2 max-[400px]:gap-1 max-[400px]:px-1 rounded border border-white/40 bg-white/10 hover:bg-white/20 transition-colors"
                 data-testid="button-company-select"
               >
                 <span className="text-[14px] max-[400px]:text-[11px] font-bold text-white">{isHome ? "주문회사 이동" : selectedCompany}</span>
@@ -254,7 +255,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
             <Popover>
               <PopoverTrigger asChild>
                 <button
-                  className="hidden md:flex items-center gap-1 h-8 px-2 rounded border border-white/50 bg-black/20 hover:bg-black/30 transition-colors"
+                  className="hidden md:flex items-center gap-1 h-8 px-2 rounded border border-white/40 bg-white/10 hover:bg-white/20 transition-colors"
                   data-testid="button-contact"
                 >
                   <Phone className="h-3 w-3 text-white" />
@@ -364,7 +365,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-white/35 bg-white/10 px-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-white/35 bg-white/10 px-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                 data-testid={`header-link-${item.title}`}
               >
                 <item.icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
@@ -379,13 +380,13 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
               <Button
                 size="icon"
                 variant="ghost"
-                className="relative h-8 w-8 max-[380px]:h-7 max-[380px]:w-7 text-white hover:bg-black/20"
+                className="relative h-8 w-8 max-[380px]:h-7 max-[380px]:w-7 text-white hover:bg-white/15"
                 onClick={() => navigate("/")}
                 data-testid="button-cart"
               >
                 <ShoppingCart className="h-4 w-4" />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white text-[8px] font-bold text-blue-600 leading-none">
+                  <span className="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#d90000] text-[8px] font-bold text-white leading-none">
                     {cartCount}
                   </span>
                 )}
@@ -400,7 +401,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className="flex items-center gap-2 max-[380px]:gap-1 h-8 pl-1 pr-1.5 max-[380px]:pr-1 rounded-lg hover:bg-black/20 transition-colors group"
+                className="flex items-center gap-2 max-[380px]:gap-1 h-8 pl-1 pr-1.5 max-[380px]:pr-1 rounded-lg hover:bg-white/15 transition-colors group"
                 data-testid="button-user-menu"
               >
                 <Avatar className="h-6 w-6 max-[380px]:h-5 max-[380px]:w-5 shrink-0">

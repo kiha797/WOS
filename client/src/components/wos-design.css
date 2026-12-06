@@ -78,7 +78,7 @@
   }
 
 [data-testid="header-main"] {
-  box-shadow: 0 2px 14px hsl(213 34% 12% / 0.12);
+  box-shadow: 0 1px 4px hsl(213 34% 12% / 0.10);
 }
 
 [data-testid="header-main"] > div:first-child {
@@ -87,14 +87,14 @@
 
 [data-testid="button-company-select"],
 [data-testid="button-contact"] {
-  border-color: rgb(255 255 255 / 0.26);
+  border-color: rgb(255 255 255 / 0.3);
   border-radius: 0.55rem;
-  background: rgb(14 28 43 / 0.16);
+  background: rgb(255 255 255 / 0.10);
 }
 
 [data-testid="button-company-select"]:hover,
 [data-testid="button-contact"]:hover {
-  background: rgb(14 28 43 / 0.28);
+  background: rgb(255 255 255 / 0.20);
 }
 
 main {

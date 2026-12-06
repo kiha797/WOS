@@ -15,7 +15,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, CalendarIcon } from "lucide-react";
+import DateRangeDialog from "@/components/DateRangeDialog";
 
 interface PaymentRecord {
   no: number;
@@ -54,6 +55,7 @@ export default function DepositHistoryPage() {
   const [startDate, setStartDate] = useState(fmt(new Date(today.getFullYear(), today.getMonth(), 1)));
   const [endDate, setEndDate] = useState(fmt(today));
   const [periodSelect, setPeriodSelect] = useState("오늘");
+  const [calOpen, setCalOpen] = useState(false);
   const [applied, setApplied] = useState({ s: startDate, e: endDate });
 
   const apply = (s: string, e: string) => setApplied({ s, e });
@@ -85,7 +87,6 @@ export default function DepositHistoryPage() {
     return d >= applied.s && d <= applied.e;
   });
 
-  const dateBox = "h-[30px] w-[118px] bg-transparent text-center text-[14px] outline-none";
 
   return (
     <div className="wos-page flex h-full flex-col overflow-y-auto bg-[#f3f3f3] p-[10px]">
@@ -101,11 +102,10 @@ export default function DepositHistoryPage() {
             <button className="h-full w-[48px] border-r border-[#e0e0e0] text-[#666] hover:bg-[#f5f5f5]" onClick={() => move(-1)} aria-label="이전 기간" data-testid="button-date-prev">
               <ChevronLeft className="mx-auto h-4 w-4" />
             </button>
-            <div className="flex items-center px-2">
-              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={dateBox} aria-label="시작일" data-testid="input-start-date" />
-              <span className="text-[#666]">~</span>
-              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={dateBox} aria-label="종료일" data-testid="input-end-date" />
-            </div>
+            <button className="flex h-full items-center gap-3 px-4 text-[15px] hover:bg-[#fafafa]" onClick={() => setCalOpen(true)} data-testid="button-open-calendar">
+              <span>{startDate.replace(/-/g, ".")}. ~ {endDate.replace(/-/g, ".")}.</span>
+              <CalendarIcon className="h-4 w-4 text-[#888]" />
+            </button>
             <button className="h-full w-[48px] border-l border-[#e0e0e0] text-[#666] hover:bg-[#f5f5f5]" onClick={() => move(1)} aria-label="다음 기간" data-testid="button-date-next">
               <ChevronRight className="mx-auto h-4 w-4" />
             </button>
@@ -170,6 +170,14 @@ export default function DepositHistoryPage() {
             </TableBody>
           </Table>
         </div>
+
+        <DateRangeDialog
+          open={calOpen}
+          onOpenChange={setCalOpen}
+          start={new Date(startDate + "T00:00:00")}
+          end={new Date(endDate + "T00:00:00")}
+          onApply={(sd, ed) => { const a = fmt(sd), b = fmt(ed); setStartDate(a); setEndDate(b); apply(a, b); }}
+        />
 
         <div className="flex items-center justify-center gap-1 py-[14px]">
           <Button variant="outline" size="icon" className="h-[46px] w-[48px]" disabled aria-label="이전 쪽" data-testid="button-prev-page">

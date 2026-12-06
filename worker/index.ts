@@ -30,7 +30,7 @@ async function sameText(a: string, b: string) {
   return x.reduce((diff, byte, i) => diff | (byte ^ y[i]), 0) === 0;
 }
 
-// 사이트 전체를 접속 비밀번호로 잠근다. 비밀번호가 설정되지 않았으면 아무도 못 들어온다.
+// 화면은 누구나 보고, 회사 로고 변경·삭제만 비밀번호를 묻는다. (기획 단계)
 async function authorized(request: Request, password: string) {
   const header = request.headers.get("Authorization") ?? "";
   if (!header.startsWith("Basic ")) return false;
@@ -137,13 +137,14 @@ export default {
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
-    if (!env.SITE_PASSWORD || !(await authorized(request, env.SITE_PASSWORD))) {
-      return new Response("접속 비밀번호가 필요합니다.", {
+    // 비밀번호가 설정되지 않았으면 아무도 로고를 바꿀 수 없다.
+    const changesLogo = url.pathname.startsWith("/api/company-logos") && !["GET", "HEAD"].includes(request.method);
+    if (changesLogo && (!env.SITE_PASSWORD || !(await authorized(request, env.SITE_PASSWORD)))) {
+      return new Response(JSON.stringify({ message: "관리자 비밀번호가 필요합니다." }), {
         status: 401,
         headers: {
           "WWW-Authenticate": 'Basic realm="WOS", charset="UTF-8"',
-          "Content-Type": "text/plain; charset=utf-8",
-          "X-Robots-Tag": "noindex, nofollow",
+          "Content-Type": "application/json; charset=utf-8",
         },
       });
     }

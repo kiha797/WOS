@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LedgerTabs from "@/components/LedgerTabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -552,6 +553,7 @@ export default function SerialNumberPage() {
 
   return (
     <div className="wos-page h-full overflow-auto p-4">
+      <LedgerTabs className="mb-3" />
       {/* Page header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-4">

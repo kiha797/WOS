@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import LedgerTabs from "@/components/LedgerTabs";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
@@ -275,18 +276,7 @@ export default function SalesLedgerPage() {
             <span className="text-[14px] text-gray-500">한 번에 조회 가능한 기간은 최대 12개월이며, 전체 매출원장은 최대 60개월 전까지 확인하실 수 있습니다.</span>
           </div>
 
-          <div className="flex items-end gap-0.5 pl-6">
-            <button
-              className={cn("h-11 px-8 text-[17px] font-bold rounded-t", criteriaMode === "voucher" ? "bg-[#d90000] text-white" : "bg-[#f0f0f0] text-gray-600 hover:bg-gray-200")}
-              onClick={() => navigate("/orders/sales")}
-              data-testid="button-criteria-voucher"
-            >전표일자 기준</button>
-            <button
-              className={cn("h-11 px-8 text-[17px] font-bold rounded-t", criteriaMode === "product" ? "bg-[#d90000] text-white" : "bg-[#f0f0f0] text-gray-600 hover:bg-gray-200")}
-              onClick={() => navigate("/orders/sales-product")}
-              data-testid="button-criteria-product"
-            >상품기준</button>
-          </div>
+          <LedgerTabs />
 
           {criteriaMode === "voucher" ? (
             <>

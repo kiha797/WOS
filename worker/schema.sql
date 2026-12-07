@@ -12,3 +12,10 @@ CREATE TABLE IF NOT EXISTS company_logos (
   updated_at TEXT NOT NULL,
   PRIMARY KEY (company, variant)
 );
+
+CREATE TABLE IF NOT EXISTS delivery_notices (
+  company TEXT PRIMARY KEY,
+  memo TEXT NOT NULL,
+  enabled INTEGER NOT NULL DEFAULT 1,
+  updated_at TEXT NOT NULL
+);

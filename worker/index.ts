@@ -2,6 +2,7 @@
 import { Buffer } from "node:buffer";
 import { COMPANY_NAMES, LOGO_VARIANTS } from "../shared/company-branding";
 import { LogoInputError, parseLogoDataUrl } from "../server/company-logo-input";
+import { limitDeliveryNotice } from "../shared/delivery-notice";
 
 interface Statement {
   bind(...values: unknown[]): Statement;
@@ -60,6 +61,31 @@ async function logos(env: Env) {
   });
 }
 
+// 배송 마감 안내 메모: 회사별 1건. 표가 없으면 처음 쓸 때 만든다.
+let noticeTableReady = false;
+async function ensureNoticeTable(env: Env) {
+  if (noticeTableReady) return;
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS delivery_notices (company TEXT PRIMARY KEY, memo TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL)",
+  ).run();
+  noticeTableReady = true;
+}
+
+async function notices(env: Env) {
+  await ensureNoticeTable(env);
+  const { results } = await env.DB.prepare(
+    "SELECT company, memo, enabled, updated_at FROM delivery_notices ORDER BY company",
+  ).all<{ company: string; memo: string; enabled: number; updated_at: string }>();
+  return json({
+    notices: results.map((row) => ({
+      company: row.company,
+      memo: row.memo,
+      enabled: row.enabled === 1,
+      updatedAt: row.updated_at,
+    })),
+  });
+}
+
 async function api(request: Request, env: Env, url: URL): Promise<Response> {
   const method = request.method;
   // 다른 사이트가 로그인된 브라우저를 이용해 값을 바꾸지 못하게 막는다.
@@ -83,6 +109,30 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
         : "DELETE FROM user_favorites WHERE user_id = ? AND product_id = ?";
       await env.DB.prepare(query).bind(DEMO_USER, first).run();
       return favorites(env);
+    }
+  }
+
+  if (resource === "delivery-notices") {
+    if (parts.length === 1 && method === "GET") return notices(env);
+    if (parts.length === 2 && method === "PUT") {
+      if (!(COMPANY_NAMES as readonly string[]).includes(first)) return json({ message: "올바른 회사를 선택해 주세요." }, 400);
+      const text = await request.text();
+      if (text.length > 8 * 1024) return json({ message: "내용이 너무 깁니다." }, 413);
+      let body: { memo?: unknown; enabled?: unknown } | null;
+      try {
+        body = JSON.parse(text) as { memo?: unknown; enabled?: unknown } | null;
+      } catch {
+        return json({ message: "올바르지 않은 요청입니다." }, 400);
+      }
+      if (typeof body?.memo !== "string" || typeof body?.enabled !== "boolean") {
+        return json({ message: "안내 내용과 표시 여부를 확인해 주세요." }, 400);
+      }
+      await ensureNoticeTable(env);
+      await env.DB.prepare(
+        "INSERT INTO delivery_notices (company, memo, enabled, updated_at) VALUES (?, ?, ?, ?) "
+        + "ON CONFLICT (company) DO UPDATE SET memo = excluded.memo, enabled = excluded.enabled, updated_at = excluded.updated_at",
+      ).bind(first, limitDeliveryNotice(body.memo), body.enabled ? 1 : 0, new Date().toISOString()).run();
+      return notices(env);
     }
   }
 
@@ -138,8 +188,9 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     // 비밀번호가 설정되지 않았으면 아무도 로고를 바꿀 수 없다.
-    const changesLogo = url.pathname.startsWith("/api/company-logos") && !["GET", "HEAD"].includes(request.method);
-    if (changesLogo && (!env.SITE_PASSWORD || !(await authorized(request, env.SITE_PASSWORD)))) {
+    const needsPassword = (url.pathname.startsWith("/api/company-logos") || url.pathname.startsWith("/api/delivery-notices"))
+      && !["GET", "HEAD"].includes(request.method);
+    if (needsPassword && (!env.SITE_PASSWORD || !(await authorized(request, env.SITE_PASSWORD)))) {
       return new Response(JSON.stringify({ message: "관리자 비밀번호가 필요합니다." }), {
         status: 401,
         headers: {

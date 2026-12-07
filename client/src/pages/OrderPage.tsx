@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DeliveryNoticeChip } from "@/components/DeliveryNoticeChip";
 import { DrugDetailsDialog } from "@/components/DrugDetailsDialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Calendar } from "@/components/ui/calendar";
@@ -229,7 +230,7 @@ function isFavoriteResponse(value: unknown): value is { favoriteProductIds: stri
   );
 }
 
-export default function OrderPage({ selectedColor }: { selectedColor?: string }) {
+export default function OrderPage({ selectedColor, selectedCompany = "동원약품" }: { selectedColor?: string; selectedCompany?: string }) {
   const [selectedProduct, setSelectedProduct] = useState<any>(mockProducts[0]);
   const [favoriteProductIds, setFavoriteProductIds] = useState<Set<string>>(new Set());
   const [favoriteLoadState, setFavoriteLoadState] = useState<"loading" | "ready" | "error">("loading");
@@ -441,6 +442,7 @@ export default function OrderPage({ selectedColor }: { selectedColor?: string })
         <Card className="border-0 shadow-[0_1px_3px_rgba(0,0,0,0.08)] rounded-lg flex flex-col overflow-hidden flex-1 bg-[#ffffff]">
         <CardHeader className="pb-2 pt-3 px-3 border-b flex flex-row items-center justify-between space-y-0 gap-2">
           <CardTitle className="text-[21px] font-semibold">제품품목<span className="text-[13px] font-normal text-gray-600 ml-2">총 <b className="font-bold text-gray-900">{mockProducts.length}</b> 개 상품</span></CardTitle>
+          <DeliveryNoticeChip company={selectedCompany} />
           {favoriteLoadState === "error" && (
             <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => void loadFavorites()}>
               즐겨찾기 다시 불러오기

@@ -12,6 +12,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 import { AppSidebar, footerItems } from "@/components/app-sidebar";
 import { CompanyLogoEditor } from "@/components/CompanyLogoEditor";
+import { DeliveryNoticeEditor } from "@/components/DeliveryNoticeEditor";
+import { OPEN_DELIVERY_NOTICE_EDITOR } from "@/hooks/use-delivery-notice";
 import { useCompanyLogos } from "@/hooks/use-company-logos";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -41,6 +43,7 @@ import {
   User,
   LogOut,
   Settings,
+  Clock,
   FileText,
   Building2,
   Phone,
@@ -51,7 +54,7 @@ import {
 import { COMPANY_NAMES } from "@shared/company-branding";
 import type { OrderCompany } from "@/components/CompanyOrderCards";
 import { useCompanyOrder, type CompanyOrderState } from "@/components/use-company-order";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import HomePage from "@/pages/HomePage";
 import OrderPage from "@/pages/OrderPage";
 import OnlineOrdersPage from "@/pages/OnlineOrdersPage";
@@ -73,11 +76,13 @@ import NotFound from "@/pages/not-found";
 
 function Router({
   selectedColor,
+  selectedCompany,
   companies,
   onCompanyChange,
   companyOrder,
 }: {
   selectedColor?: string;
+  selectedCompany: string;
   companies: OrderCompany[];
   onCompanyChange: (company: string) => void;
   companyOrder: CompanyOrderState;
@@ -94,7 +99,7 @@ function Router({
         {() => <HomePage companies={companies} onChooseCompany={chooseCompany} companyOrder={companyOrder} />}
       </Route>
       <Route path="/order">
-        {() => <OrderPage selectedColor={selectedColor} />}
+        {() => <OrderPage selectedColor={selectedColor} selectedCompany={selectedCompany} />}
       </Route>
       <Route path="/quick-order">
         {() => <PlaceholderPage title="바로결제주문" description="바로 결제하여 주문하세요" />}
@@ -160,6 +165,12 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
   const companyLogos = useCompanyLogos();
   const [companyMenuOpen, setCompanyMenuOpen] = useState(false);
   const [editingLogo, setEditingLogo] = useState<{ company: string; variant: "standard" | "header" } | null>(null);
+  const [noticeEditorOpen, setNoticeEditorOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setNoticeEditorOpen(true);
+    window.addEventListener(OPEN_DELIVERY_NOTICE_EDITOR, open);
+    return () => window.removeEventListener(OPEN_DELIVERY_NOTICE_EDITOR, open);
+  }, []);
   const openLogoEditor = (company: string, variant: "standard" | "header") => {
     setCompanyMenuOpen(false);
     setEditingLogo({ company, variant });
@@ -461,6 +472,14 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
                     주문내역
                   </DropdownMenuItem>
                   <DropdownMenuItem
+                    onClick={() => setNoticeEditorOpen(true)}
+                    className="rounded-lg text-[13px] text-gray-600 hover:text-gray-900 focus:text-gray-900 focus:bg-blue-50 gap-2.5 px-2.5 py-2"
+                    data-testid="menu-item-delivery-notice"
+                  >
+                    <Clock className="h-3.5 w-3.5 text-blue-400" />
+                    배송 마감 안내 관리
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
                     className="rounded-lg text-[13px] text-gray-600 hover:text-gray-900 focus:text-gray-900 focus:bg-blue-50 gap-2.5 px-2.5 py-2"
                     data-testid="menu-item-settings"
                   >
@@ -489,6 +508,7 @@ function AppHeader({ selectedCompany, onCompanyChange, companyNames }: { selecte
           </DropdownMenu>
         </div>
       </div>
+    <DeliveryNoticeEditor company={selectedCompany} open={noticeEditorOpen} onOpenChange={setNoticeEditorOpen} />
     </header>
   );
 }
@@ -517,6 +537,7 @@ export default function App() {
               <main className="flex-1 overflow-hidden bg-gray-50">
                 <Router
                   selectedColor={COMPANY_META[selectedCompany]?.hex || "#2563eb"}
+                  selectedCompany={selectedCompany}
                   companies={ORDER_COMPANIES}
                   companyOrder={companyOrder}
                   onCompanyChange={setSelectedCompany}
